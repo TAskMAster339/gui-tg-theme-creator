@@ -1,0 +1,73 @@
+@import "../design/fonts.css";
+
+:root {
+  color-scheme: light;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  --paper: #f7f3e8;
+  --ink: #111;
+  --panel: #fffaf1;
+  --border: #1116;
+  --muted: #55504a;
+  --accent: #990034;
+  --texture: url("../design/washi-fiber-texture.webp");
+  color: var(--ink);
+  background: var(--paper);
+}
+:root[data-editor-dark] {
+  color-scheme: dark;
+  --paper: #111;
+  --ink: #f7f3e8;
+  --panel: #211e1e;
+  --border: #f7f3e866;
+  --muted: #cbc1b4;
+  --accent: #ff829f;
+  --texture: url("../design/washi-fiber-texture-dark.webp");
+}
+body {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  min-height: 100vh;
+  background: linear-gradient(color-mix(in srgb,var(--paper) 90%,transparent), color-mix(in srgb,var(--paper) 90%,transparent)), var(--texture);
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-height: 100vh;
+  padding: 1.25rem;
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #ad003c;
+  color: white;
+}
+.topbar nav { display: flex; flex-direction: column; gap: .65rem; }
+.brand, h1, .component-header h2 { font-family: Oswald, system-ui, sans-serif; }
+.brand { font-size: 1.45rem; text-decoration: none; }
+.topbar a { color: inherit; }
+.topbar button { margin-top: auto; }
+main { min-width: 0; margin-block: 2rem; }
+article, .theme-controls, .cloud-metadata, .palette-catalog, .preview-frame {
+  border-color: var(--border);
+  border-radius: 0;
+  background: var(--panel);
+}
+.properties input, .properties select, .theme-controls input, .theme-controls button,
+.component-search input, #scene-group, .palette-catalog button, .palette-catalog input,
+#telegram-library input, #telegram-library button, #telegram-session dialog {
+  color: inherit;
+  background: var(--panel);
+  border-color: var(--border);
+  border-radius: 0;
+}
+.topbar button { background: transparent; border: 1px solid currentColor; color: inherit; font: inherit; padding: .5rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.topbar :focus-visible { outline-color: white; }
+.scene-navigation { margin: 1.5rem 0; max-width: 20rem; }
+#draft-status:empty { display: none; }
+@media (max-width: 740px) {
+  body { display: block; }
+  .topbar { position: static; min-height: 0; flex-direction: row; align-items: center; padding: .75rem 1rem; }
+  .topbar nav { flex-direction: row; flex-wrap: wrap; }
+  .topbar button { margin: 0; }
+}

@@ -6,7 +6,9 @@ import extraFields from "../catalog/fields.tsv?raw";
 import statuses from "../catalog/status.tsv?raw";
 import { Palette, readDefaults } from "./palette.ts";
 import { exportTheme, readTheme, readWallpaper, wallpaperBlob, type ImportedTheme, type Wallpaper } from "./theme.ts";
+import { loadDraft, saveDraft } from "./editor-draft.ts";
 import "./style.css";
+import "./workspace.css";
 
 function getElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -20,6 +22,8 @@ const defaults = readDefaults(palette);
 const basePalette = new Palette(defaults);
 let activeTheme: ImportedTheme | undefined;
 let currentPalette = basePalette;
+let edited = false;
+let draftWrite = Promise.resolve();
 
 const catalogBindings = bindings.trimEnd().split("\n").slice(1).map((row) => {
   const [key, component, state, property, description, source, implementation] = row.split("\t");
@@ -92,7 +96,10 @@ function applyColor(key: string, value: string) {
   if (currentPalette.color(key) === value.toUpperCase()) {
     return;
   }
-  currentPalette = currentPalette.withColor(key, value);
+  const next = currentPalette.withColor(key, value);
+  rememberEdit();
+  currentPalette = next;
+  queueDraft();
   getElement<HTMLButtonElement>("reset-theme").disabled = false;
   updatePreview();
   updateCatalogEditor();
@@ -226,7 +233,9 @@ function showMetadata() {
 for (const [key, input] of metadataInputs) {
   input.addEventListener("input", () => {
     if (input.validity.valid) {
+      rememberEdit();
       currentPalette = currentPalette.withCloudField(key, input.value.trim());
+      queueDraft();
     }
     updateOnlineLink();
     resetTheme.disabled = false;
@@ -280,6 +289,7 @@ function currentWallpaper() {
 }
 
 function showWallpaper() {
+  queueDraft();
   const wallpaper = currentWallpaper();
   if (wallpaperUrl) {
     URL.revokeObjectURL(wallpaperUrl);
@@ -324,6 +334,7 @@ wallpaperInput.addEventListener("change", async () => {
   wallpaperTiled.disabled = wallpaperRemove.disabled = true;
   try {
     const wallpaper = await readWallpaper(file);
+    rememberEdit();
     wallpaperOverride = wallpaperTiled.checked
       ? { ...wallpaper, name: wallpaper.name.replace(/^background/, "tiled") }
       : wallpaper;
@@ -341,17 +352,20 @@ wallpaperTiled.addEventListener("change", () => {
   const wallpaper = currentWallpaper();
   if (wallpaper) {
     const extension = wallpaper.name.split(".").at(-1)?.toLowerCase();
+    rememberEdit();
     wallpaperOverride = { ...wallpaper, name: `${wallpaperTiled.checked ? "tiled" : "background"}.${extension}` };
     showWallpaper();
   }
 });
 
 wallpaperRemove.addEventListener("click", () => {
+  rememberEdit();
   wallpaperOverride = activeTheme?.wallpaper ? null : undefined;
   showWallpaper();
 });
 
 function openImportedTheme(theme: ImportedTheme, name: string) {
+  rememberEdit();
   activeTheme = theme;
   wallpaperOverride = undefined;
   currentPalette = theme.palette;
@@ -452,6 +466,7 @@ exportButton.addEventListener("click", async () => {
 });
 
 resetTheme.addEventListener("click", () => {
+  rememberEdit();
   activeTheme = undefined;
   wallpaperOverride = undefined;
   currentPalette = basePalette;
@@ -512,7 +527,9 @@ function selectCatalogKey(key: string) {
 
 catalogRestore.addEventListener("click", () => {
   if (catalogSelection) {
+    rememberEdit();
     currentPalette = currentPalette.restoreColor(catalogSelection.key, activeTheme?.palette ?? basePalette);
+    queueDraft();
     updatePreview();
     updateCatalogEditor();
     catalogSelection.hex.focus();
@@ -579,6 +596,15 @@ paletteCatalog.addEventListener("toggle", () => {
 });
 
 const search = getElement<HTMLInputElement>("component-search");
+const sceneGroup = getElement<HTMLSelectElement>("scene-group");
+const sceneGroups = {
+  chats: ["unread-dot", "unread-badge", "active-button", "chat-folder", "chat-archive", "chat-search"],
+  messages: ["reply", "service-message", "message-status", "photo-media", "video-media", "file-media", "audio-media", "voice-media", "link-preview", "poll", "reaction", "bot-keyboard", "compose", "comments", "message-notification"],
+  menus: ["menu-action", "toast"],
+} as const;
+sceneGroup.addEventListener("change", filterSearch);
+document.querySelector('a[href="#palette-catalog"]')?.addEventListener("click", () => { paletteCatalog.open = true; });
+
 
 function filterSearch() {
   const query = search.value.trim().toLocaleLowerCase();
@@ -587,7 +613,10 @@ function filterSearch() {
     const title = example.card.querySelector(".component-header")?.textContent ?? "";
     const matches = example.bindings.some(({ key, description }) =>
       key.toLocaleLowerCase().includes(query) || description.toLocaleLowerCase().includes(query));
-    example.card.hidden = !title.toLocaleLowerCase().includes(query) && !matches;
+    const component = example.card.dataset.component ?? "";
+    const group = Object.entries(sceneGroups).find(([, keys]) => (keys as readonly string[]).includes(component))?.[0] ?? "settings";
+    example.card.hidden = (sceneGroup.value !== "all" && sceneGroup.value !== group)
+      || (!title.toLocaleLowerCase().includes(query) && !matches);
     if (!example.card.hidden) {
       visible++;
     }
@@ -620,3 +649,93 @@ if (location.origin === "http://127.0.0.1:4174") {
     },
   );
 }
+
+type Snapshot = {
+  palette: Palette;
+  theme?: ImportedTheme;
+  wallpaper?: Wallpaper | null;
+};
+const undo = getElement<HTMLButtonElement>("undo-edit");
+const redo = getElement<HTMLButtonElement>("redo-edit");
+const draftStatus = getElement("draft-status");
+const past: Snapshot[] = [];
+const future: Snapshot[] = [];
+
+
+function snapshot(): Snapshot {
+  return { palette: currentPalette, theme: activeTheme, wallpaper: wallpaperOverride };
+}
+
+function updateHistory() {
+  undo.disabled = !past.length;
+  redo.disabled = !future.length;
+}
+
+function rememberEdit() {
+  edited = true;
+  past.push(snapshot());
+  if (past.length > 50) past.shift();
+  future.length = 0;
+  updateHistory();
+}
+
+function renderSnapshot(next: Snapshot) {
+  currentPalette = next.palette;
+  activeTheme = next.theme;
+  wallpaperOverride = next.wallpaper;
+  showMetadata();
+  updatePreview();
+  updateCatalogEditor();
+  showWallpaper();
+}
+
+function queueDraft() {
+  if (!edited) return;
+  // Queue each change immediately so refreshing does not lose a debounced edit.
+  const pending = snapshot();
+  draftWrite = draftWrite.then(() => saveDraft(pending.palette.fields, pending.theme, pending.wallpaper)).then(() => {}, () => {
+    draftStatus.textContent = "Не удалось сохранить черновик в браузере.";
+  });
+}
+
+function moveHistory(from: Snapshot[], to: Snapshot[]) {
+  if (fileInput.disabled || wallpaperInput.disabled) return;
+  const next = from.pop();
+  if (!next) return;
+  to.push(snapshot());
+  renderSnapshot(next);
+  updateHistory();
+  themeStatus.textContent = "Черновик обновлён.";
+}
+undo.addEventListener("click", () => moveHistory(past, future));
+redo.addEventListener("click", () => moveHistory(future, past));
+
+void (async () => {
+  try {
+    const draft = await loadDraft();
+    if (!draft || edited) return;
+    const theme = draft.imported ? await readTheme(draft.imported.source, defaults) : undefined;
+    if (edited) return;
+    if (theme && draft.imported) theme.palette = new Palette(defaults, draft.imported.fields);
+    renderSnapshot({ palette: new Palette(defaults, draft.fields), theme, wallpaper: draft.wallpaper });
+    draftStatus.textContent = "Черновик восстановлен.";
+  } catch {
+    draftStatus.textContent = "Не удалось восстановить черновик.";
+  }
+})();
+
+const appearance = getElement<HTMLButtonElement>("editor-appearance");
+function showAppearance(dark: boolean) {
+  document.documentElement.toggleAttribute("data-editor-dark", dark);
+  appearance.setAttribute("aria-pressed", String(dark));
+}
+try {
+  showAppearance(localStorage.getItem("editor-appearance") === "dark");
+} catch {
+  showAppearance(false);
+}
+appearance.addEventListener("click", () => {
+  const dark = !document.documentElement.hasAttribute("data-editor-dark");
+  showAppearance(dark);
+  try { localStorage.setItem("editor-appearance", dark ? "dark" : "light"); } catch { /* Appearance remains usable. */ }
+});
