@@ -31,87 +31,100 @@
         <summary>Мои темы Telegram</summary>
         <div id="telegram-library"></div>
       </details>
-      <section class="theme-controls" aria-label="Тема">
-        <div class="theme-actions">
+      <section class="theme-controls" aria-labelledby="theme-controls-title">
+        <header class="theme-command-bar">
+          <h2 id="theme-controls-title">Текущая тема</h2>
+          <div class="theme-actions">
+            <label class="theme-import" for="theme-file">Импортировать
+              <input type="file" id="theme-file" accept=".tdesktop-theme,.tdesktop-palette,.zip,.txt">
+            </label>
+            <button type="button" id="export-theme">Скачать тему</button>
+          </div>
+        </header>
+        <div class="theme-actions theme-history" role="group" aria-label="История правок">
           <button type="button" id="undo-edit" disabled>Отменить</button>
           <button type="button" id="redo-edit" disabled>Повторить</button>
-          <label for="theme-file">Открыть тему</label>
-          <input type="file" id="theme-file" accept=".tdesktop-theme,.tdesktop-palette,.zip,.txt">
           <button type="button" id="reset-theme" disabled>Базовая палитра</button>
-          <button type="button" id="export-theme">Скачать .tdesktop-theme</button>
-          <button type="button" id="copy-theme">Скопировать палитру для онлайн-редактора</button>
-          <a id="online-theme" href="https://themes.contest.com/" target="_blank" rel="noopener">Открыть онлайн-редактор</a>
         </div>
         <p id="draft-status" role="status"></p>
         <p id="theme-status" role="status">Используется базовая палитра Telegram Desktop.</p>
-        <label id="copy-theme-fallback" hidden>
-          Текст палитры
-          <textarea id="copy-theme-text" rows="6" readonly></textarea>
-        </label>
-        <fieldset class="cloud-metadata">
-          <legend>Облачная тема</legend>
-          <label for="cloud-name">Название</label>
-          <input id="cloud-name" type="text" pattern="[^;]*" title="Название без точки с запятой">
-          <label for="cloud-shortname">Короткое имя</label>
-          <input id="cloud-shortname" type="text" pattern="[A-Za-z0-9_]+" spellcheck="false" aria-describedby="cloud-shortname-help">
-          <small id="cloud-shortname-help">Латинские буквы, цифры и подчёркивания. При публикации можно оставить поле пустым.</small>
-          <label for="cloud-wallpaper">Ссылка на облачные обои</label>
-          <input id="cloud-wallpaper" type="text" inputmode="url" spellcheck="false" placeholder="t.me/bg/…" pattern="(?:https://)?t[.]me/bg/[^\s;]+">
-          <section id="telegram-session" aria-label="Подключение Telegram" hidden>
-            <p id="telegram-status" role="status"></p>
-            <img id="telegram-qr" alt="QR-код для входа в Telegram" width="240" height="240" hidden>
-            <form id="telegram-password-form" aria-label="Двухэтапная проверка Telegram" hidden>
-              <label for="telegram-password">Пароль двухэтапной проверки</label>
-              <input id="telegram-password" type="password" autocomplete="current-password" required>
-              <div class="theme-actions"><button type="submit">Подтвердить вход</button></div>
-            </form>
-            <div class="theme-actions">
-              <button type="button" id="telegram-login" hidden>Войти по QR-коду</button>
-              <button type="button" id="telegram-lookup" hidden>Проверить тему в Telegram</button>
-              <button type="button" id="telegram-update" hidden>Обновить файл для Desktop</button>
-              <button type="button" id="telegram-publish" hidden>Опубликовать новую тему</button>
-              <button type="button" id="telegram-publication-check" hidden>Проверить публикацию</button>
-              <button type="button" id="telegram-logout" hidden>Отключить Telegram</button>
-            </div>
-            <p id="telegram-result" role="status"></p>
-            <p id="telegram-publication-links" hidden>
-              <a id="telegram-published-theme" target="_blank" rel="noopener">Открыть в Telegram</a>
-              · <a id="telegram-published-editor" target="_blank" rel="noopener">Открыть онлайн-редактор</a>
-            </p>
-            <dialog id="telegram-publish-dialog" aria-labelledby="telegram-publish-title">
-              <h2 id="telegram-publish-title">Опубликовать новую тему</h2>
-              <p id="telegram-publish-target"></p>
-              <form method="dialog" class="theme-actions">
-                <button value="cancel" autofocus>Отмена</button>
-                <button value="publish">Опубликовать</button>
+        <div class="theme-settings-grid">
+          <fieldset class="cloud-metadata">
+            <legend>Облачная тема</legend>
+            <label for="cloud-name">Название</label>
+            <input id="cloud-name" type="text" pattern="[^;]*" title="Название без точки с запятой">
+            <label for="cloud-shortname">Короткое имя</label>
+            <input id="cloud-shortname" type="text" pattern="[A-Za-z0-9_]+" spellcheck="false" aria-describedby="cloud-shortname-help">
+            <small id="cloud-shortname-help">Латинские буквы, цифры и подчёркивания. При публикации можно оставить поле пустым.</small>
+            <label for="cloud-wallpaper">Ссылка на облачные обои</label>
+            <input id="cloud-wallpaper" type="text" inputmode="url" spellcheck="false" placeholder="t.me/bg/…" pattern="(?:https://)?t[.]me/bg/[^\s;]+">
+            <section id="telegram-session" aria-label="Подключение Telegram" hidden>
+              <p id="telegram-status" role="status"></p>
+              <img id="telegram-qr" alt="QR-код для входа в Telegram" width="240" height="240" hidden>
+              <form id="telegram-password-form" aria-label="Двухэтапная проверка Telegram" hidden>
+                <label for="telegram-password">Пароль двухэтапной проверки</label>
+                <input id="telegram-password" type="password" autocomplete="current-password" required>
+                <div class="theme-actions"><button type="submit">Подтвердить вход</button></div>
               </form>
-            </dialog>
-            <dialog id="telegram-update-dialog" aria-labelledby="telegram-update-title">
-              <h2 id="telegram-update-title">Обновить тему Telegram</h2>
-              <p id="telegram-update-target"></p>
-              <p>Текущая палитра и обои заменят файл темы для Telegram Desktop.</p>
-              <form method="dialog">
-                <label id="telegram-rename-option" hidden>
-                  <input type="checkbox" id="telegram-rename"> <span id="telegram-rename-label"></span>
-                </label>
-                <div class="theme-actions">
+              <div class="theme-actions">
+                <button type="button" id="telegram-login" hidden>Войти по QR-коду</button>
+                <button type="button" id="telegram-lookup" hidden>Проверить тему в Telegram</button>
+                <button type="button" id="telegram-update" hidden>Обновить файл для Desktop</button>
+                <button type="button" id="telegram-publish" hidden>Опубликовать новую тему</button>
+                <button type="button" id="telegram-publication-check" hidden>Проверить публикацию</button>
+                <button type="button" id="telegram-logout" hidden>Отключить Telegram</button>
+              </div>
+              <p id="telegram-result" role="status"></p>
+              <p id="telegram-publication-links" hidden>
+                <a id="telegram-published-theme" target="_blank" rel="noopener">Открыть в Telegram</a>
+                · <a id="telegram-published-editor" target="_blank" rel="noopener">Открыть онлайн-редактор</a>
+              </p>
+              <dialog id="telegram-publish-dialog" aria-labelledby="telegram-publish-title">
+                <h2 id="telegram-publish-title">Опубликовать новую тему</h2>
+                <p id="telegram-publish-target"></p>
+                <form method="dialog" class="theme-actions">
                   <button value="cancel" autofocus>Отмена</button>
-                  <button value="update">Обновить тему</button>
-                </div>
-              </form>
-            </dialog>
-          </section>
-        </fieldset>
-        <details class="wallpaper-settings">
-          <summary>Обои чата</summary>
+                  <button value="publish">Опубликовать</button>
+                </form>
+              </dialog>
+              <dialog id="telegram-update-dialog" aria-labelledby="telegram-update-title">
+                <h2 id="telegram-update-title">Обновить тему Telegram</h2>
+                <p id="telegram-update-target"></p>
+                <p>Текущая палитра и обои заменят файл темы для Telegram Desktop.</p>
+                <form method="dialog">
+                  <label id="telegram-rename-option" hidden>
+                    <input type="checkbox" id="telegram-rename"> <span id="telegram-rename-label"></span>
+                  </label>
+                  <div class="theme-actions">
+                    <button value="cancel" autofocus>Отмена</button>
+                    <button value="update">Обновить тему</button>
+                  </div>
+                </form>
+              </dialog>
+            </section>
+          </fieldset>
+          <details class="wallpaper-settings">
+            <summary>Обои чата</summary>
+            <div class="theme-actions">
+              <label for="wallpaper-file">Изображение PNG или JPEG</label>
+              <input type="file" id="wallpaper-file" accept="image/png,image/jpeg">
+              <label><input type="checkbox" id="wallpaper-tiled" disabled> Повторять</label>
+              <button type="button" id="wallpaper-remove" disabled>Убрать обои</button>
+            </div>
+            <p id="wallpaper-status" role="status"></p>
+            <div id="wallpaper-preview" role="img" aria-label="Предпросмотр обоев чата" hidden></div>
+          </details>
+        </div>
+        <details class="theme-extra">
+          <summary>Онлайн-редактор Telegram</summary>
           <div class="theme-actions">
-            <label for="wallpaper-file">Изображение PNG или JPEG</label>
-            <input type="file" id="wallpaper-file" accept="image/png,image/jpeg">
-            <label><input type="checkbox" id="wallpaper-tiled" disabled> Повторять</label>
-            <button type="button" id="wallpaper-remove" disabled>Убрать обои</button>
+            <button type="button" id="copy-theme">Скопировать палитру</button>
+            <a id="online-theme" href="https://themes.contest.com/" target="_blank" rel="noopener">Открыть онлайн-редактор</a>
           </div>
-          <p id="wallpaper-status" role="status"></p>
-          <div id="wallpaper-preview" role="img" aria-label="Предпросмотр обоев чата" hidden></div>
+          <label id="copy-theme-fallback" hidden>
+            Текст палитры
+            <textarea id="copy-theme-text" rows="6" readonly></textarea>
+          </label>
         </details>
         <details id="theme-details" hidden>
           <summary>Дополнительные поля и обои</summary>
@@ -119,21 +132,24 @@
         </details>
       </section>
 
-      <div class="scene-navigation">
-        <label for="scene-group">Группа сцен</label>
-        <select id="scene-group">
-          <option value="all">Все сцены</option>
-          <option value="chats">Чаты</option>
-          <option value="messages">Сообщения</option>
-          <option value="menus">Меню</option>
-          <option value="settings">Настройки</option>
-        </select>
-      </div>
-      <div class="component-search">
-        <label for="component-search">Поиск по компонентам и ключам</label>
-        <input id="component-search" type="search" placeholder="Например, комментарии или boxBg">
-        <p id="no-components" role="status" hidden>Подходящих компонентов нет. Другие ключи можно найти в каталоге.</p>
-      </div>
+      <section class="scene-tools" aria-labelledby="scene-tools-title">
+        <h2 id="scene-tools-title">Сцены Telegram</h2>
+        <div class="scene-navigation">
+          <label for="scene-group">Группа сцен</label>
+          <select id="scene-group">
+            <option value="all">Все сцены</option>
+            <option value="chats">Чаты</option>
+            <option value="messages">Сообщения</option>
+            <option value="menus">Меню</option>
+            <option value="settings">Настройки</option>
+          </select>
+        </div>
+        <div class="component-search">
+          <label for="component-search">Поиск по компонентам и ключам</label>
+          <input id="component-search" type="search" placeholder="Например, комментарии или boxBg">
+          <p id="no-components" role="status" hidden>Подходящих компонентов нет. Другие ключи можно найти в каталоге.</p>
+        </div>
+      </section>
       <article class="component-example" data-component="unread-dot" aria-labelledby="component-title">
         <header class="component-header">
           <p>Список чатов</p>
