@@ -235,3 +235,38 @@ activeButtonBg	lock-screen	error	action	Фон кнопки	Telegram/lib_ui/ui/w
 activeButtonFg	lock-screen	error	action-text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
 activeLineFgError	lock-screen	error	border	Линия поля	Telegram/lib_ui/ui/widgets/widgets.style:1048	index.html	-
 boxTextFgError	lock-screen	error	error	Текст ошибки	Telegram/SourceFiles/window/window_lock_widgets.cpp:280	index.html	-
+mediaviewBg	media-viewer	normal	background	Фон медиапросмотра	Telegram/SourceFiles/media/view/media_view_overlay_raster.cpp:86	index.html	-
+mediaviewControlFg	media-viewer	normal	control	Значок скачивания	Telegram/SourceFiles/media/view/media_view.style:122	index.html	-
+mediaviewCaptionBg	media-viewer	normal	caption-bg	Фон подписи	Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp:2209	index.html	-
+mediaviewCaptionFg	media-viewer	normal	caption	Текст подписи	Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp:2221	index.html	-
+mediaviewVideoBg	media-viewer	video	background	Фон медиапросмотра	Telegram/SourceFiles/media/view/media_view_overlay_raster.cpp:85	index.html	-
+mediaviewControlFg	media-viewer	video	control	Значок скачивания	Telegram/SourceFiles/media/view/media_view.style:122	index.html	-
+mediaviewCaptionBg	media-viewer	video	caption-bg	Фон подписи	Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp:2209	index.html	-
+mediaviewCaptionFg	media-viewer	video	caption	Текст подписи	Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp:2221	index.html	-
+mediaviewPlaybackIconFg	video-playback	normal	icon	Значок воспроизведения	Telegram/SourceFiles/media/view/media_view.style:63	index.html	-
+mediaviewPlaybackProgressFg	video-playback	normal	time	Время воспроизведения	Telegram/SourceFiles/media/view/media_view.style:49	index.html	-
+mediaviewPlaybackActive	video-playback	normal	played	Просмотренный отрезок	Telegram/SourceFiles/media/view/media_view.style:22	index.html	-
+mediaviewPlaybackInactiveOver	video-playback	normal	buffer	Загруженный отрезок	Telegram/SourceFiles/media/view/media_view.style:28	index.html	-
+mediaviewPlaybackInactive	video-playback	normal	rest	Оставшийся отрезок	Telegram/SourceFiles/media/view/media_view.style:23	index.html	-
+mediaviewPlaybackIconFgOver	video-playback	hover	icon	Значок воспроизведения	Telegram/SourceFiles/media/view/media_view.style:64	index.html	-
+mediaviewPlaybackProgressFg	video-playback	hover	time	Время воспроизведения	Telegram/SourceFiles/media/view/media_view.style:49	index.html	-
+mediaviewPlaybackActiveOver	video-playback	hover	played	Просмотренный отрезок	Telegram/SourceFiles/media/view/media_view.style:24	index.html	-
+mediaviewPlaybackInactiveOver	video-playback	hover	buffer	Загруженный отрезок	Telegram/SourceFiles/media/view/media_view.style:28	index.html	-
+mediaviewPlaybackInactive	video-playback	hover	rest	Оставшийся отрезок	Telegram/SourceFiles/media/view/media_view.style:23	index.html	-
+mediaPlayerBg	audio-player	normal	background	Фон плеера	Telegram/SourceFiles/media/player/media_player_widget.cpp:295	index.html	-
+mediaPlayerActiveFg	audio-player	normal	played	Прослушанный отрезок	Telegram/SourceFiles/media/player/media_player.style:307	index.html	-
+mediaPlayerInactiveFg	audio-player	normal	rest	Оставшийся отрезок	Telegram/SourceFiles/media/player/media_player.style:308	index.html	-
+callBgOpaque	call-panel	normal	background	Фон окна звонка	Telegram/SourceFiles/calls/calls_panel.cpp:1717	index.html	-
+callNameFg	call-panel	normal	name	Имя собеседника	Telegram/SourceFiles/calls/calls.style:353	index.html	-
+callStatusFg	call-panel	normal	status	Статус звонка	Telegram/SourceFiles/calls/calls.style:362	index.html	-
+callHangupBg	call-panel	normal	hangup	Фон кнопки завершения	Telegram/SourceFiles/calls/calls.style:151	index.html	-
+callIconFg	call-panel	normal	icon	Значки кнопок звонка	Telegram/SourceFiles/calls/calls.style:146	index.html	-
+callAnswerBg	call-panel	normal	answer	Фон кнопки ответа	Telegram/SourceFiles/calls/calls.style:128	index.html	-
+callBgOpaque	call-panel	connected	background	Фон окна звонка	Telegram/SourceFiles/calls/calls_panel.cpp:1717	index.html	-
+callNameFg	call-panel	connected	name	Имя собеседника	Telegram/SourceFiles/calls/calls.style:353	index.html	-
+callStatusFg	call-panel	connected	status	Статус звонка	Telegram/SourceFiles/calls/calls.style:362	index.html	-
+callHangupBg	call-panel	connected	hangup	Фон кнопки завершения	Telegram/SourceFiles/calls/calls.style:151	index.html	-
+callIconFg	call-panel	connected	icon	Значки кнопок звонка	Telegram/SourceFiles/calls/calls.style:146	index.html	-
+notificationBg	message-notification	normal	background	Фон уведомления	Telegram/SourceFiles/window/notifications_manager_default.cpp:660	index.html	-
+dialogsNameFg	message-notification	normal	name	Заголовок уведомления	Telegram/SourceFiles/window/notifications_manager_default.cpp:871	index.html	-
+dialogsTextFg	message-notification	normal	text	Текст уведомления	Telegram/SourceFiles/window/notifications_manager_default.cpp:885	index.html	-

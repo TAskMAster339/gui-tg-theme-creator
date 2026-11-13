@@ -741,6 +741,143 @@
           </section>
         </div>
       </article>
+      <article class="component-example" data-component="media-viewer" aria-labelledby="media-viewer-title">
+        <header class="component-header">
+          <p>Медиа</p>
+          <h2 id="media-viewer-title">Окно просмотра медиа</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="media-viewer-state">Состояние</label>
+            <select id="media-viewer-state">
+              <option value="normal">Фото</option>
+              <option value="video">Видео</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="media-viewer" data-property="background">
+                <span class="viewer-download" data-property="control">↓</span>
+                <div class="viewer-placeholder" aria-hidden="true">▧</div>
+                <div class="viewer-caption" data-property="caption-bg"><span data-property="caption">Кадр из поездки</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="video-playback" aria-labelledby="video-playback-title">
+        <header class="component-header">
+          <p>Медиа</p>
+          <h2 id="video-playback-title">Управление видео</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="video-playback-state">Состояние</label>
+            <select id="video-playback-state">
+              <option value="normal">Обычное</option>
+              <option value="hover">При наведении</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="playback-example video-playback">
+                <div class="playback-controls">
+                  <span class="playback-icon" data-property="icon">▶</span>
+                  <span class="playback-time" data-property="time">0:24 / 1:00</span>
+                </div>
+                <div class="playback-track">
+                  <span class="playback-played" data-property="played"></span>
+                  <span class="playback-buffer" data-property="buffer"></span>
+                  <span class="playback-rest" data-property="rest"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="audio-player" aria-labelledby="audio-player-title">
+        <header class="component-header">
+          <p>Медиа</p>
+          <h2 id="audio-player-title">Плеер аудио</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="playback-example audio-player" data-property="background">
+                <strong>Запись встречи</strong>
+                <div class="playback-track">
+                  <span class="playback-played" data-property="played"></span>
+                  <span class="playback-rest" data-property="rest"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="call-panel" aria-labelledby="call-panel-title">
+        <header class="component-header">
+          <p>Звонки</p>
+          <h2 id="call-panel-title">Окно личного звонка</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="call-panel-state">Состояние</label>
+            <select id="call-panel-state">
+              <option value="normal">Входящий</option>
+              <option value="connected">Разговор</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="call-preview" data-property="background">
+                <strong class="call-preview-name" data-property="name">Саша</strong>
+                <span class="call-preview-status" data-property="status"><span class="call-incoming">Входящий звонок</span><span class="call-connected">00:24</span></span>
+                <div class="call-preview-actions">
+                  <span class="call-action call-answer" data-property="answer"><span data-property="icon">☎</span></span>
+                  <span class="call-action call-hangup" data-property="hangup"><span data-property="icon">×</span></span>
+                </div>
+              </div>
+            </div>
+            <p class="preview-note">Показан фон без видео и обложки собеседника.</p>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="message-notification" aria-labelledby="message-notification-title">
+        <header class="component-header">
+          <p>Уведомления</p>
+          <h2 id="message-notification-title">Уведомление о сообщении</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="message-notification" data-property="background">
+                <strong class="notification-name" data-property="name">Саша</strong>
+                <span class="notification-text" data-property="text">Отправил запись встречи.</span>
+              </div>
+            </div>
+            <p class="preview-note">Цвета встроенного уведомления Telegram. Системное уведомление оформляет ОС.</p>
+          </section>
+        </div>
+      </article>
       <details class="palette-catalog" id="palette-catalog">
         <summary>Каталог ключей</summary>
         <section id="catalog-editor" class="catalog-editor" aria-labelledby="catalog-key" hidden>

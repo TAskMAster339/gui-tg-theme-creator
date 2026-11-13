@@ -499,3 +499,99 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   background: var(--example-action);
   color: var(--example-action-text);
 }
+
+.media-viewer, .playback-example, .call-preview, .message-notification {
+  width: min(100%, 310px);
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.media-viewer {
+  display: grid;
+  gap: 8px;
+  background: var(--example-background);
+}
+
+.viewer-download {
+  justify-self: end;
+  padding-inline: 8px;
+  color: var(--example-control);
+  font-size: 1.25rem;
+}
+
+.viewer-placeholder {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 64%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  background: #334558;
+  color: #bfcee0;
+  font-size: 1.5rem;
+}
+
+.viewer-caption {
+  justify-self: center;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--example-caption-bg);
+  color: var(--example-caption);
+}
+
+.playback-example { display: grid; gap: 12px; }
+.video-playback { background: #252e39; }
+.audio-player { background: var(--example-background); color: #64758a; }
+.playback-controls { display: flex; justify-content: space-between; gap: 10px; }
+.playback-icon { color: var(--example-icon); }
+.playback-time { color: var(--example-time); font-size: .85rem; }
+
+.playback-track {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+}
+
+.playback-played {
+  width: 40%;
+  border-radius: 5px 0 0 5px;
+  background: var(--example-played);
+}
+.playback-buffer { width: 20%; background: var(--example-buffer); }
+.playback-rest {
+  flex: 1;
+  border-radius: 0 5px 5px 0;
+  background: var(--example-rest);
+}
+
+.call-preview {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  background: var(--example-background);
+}
+.call-preview-name { color: var(--example-name); }
+.call-preview-status { color: var(--example-status); }
+.call-preview-actions { display: flex; gap: 10px; margin-top: 8px; }
+
+.call-action {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--example-icon);
+  font-size: 1.25rem;
+}
+.call-answer { background: var(--example-answer); }
+.call-hangup { background: var(--example-hangup); }
+[data-component="call-panel"][data-state="normal"] .call-connected,
+[data-component="call-panel"][data-state="connected"] :is(.call-incoming, .call-answer) { display: none; }
+
+.message-notification {
+  display: grid;
+  gap: 4px;
+  background: var(--example-background);
+}
+.notification-name { color: var(--example-name); }
+.notification-text { color: var(--example-text); }
