@@ -103,9 +103,23 @@ def check_catalog(directory, upstream):
         progress[key]["mapped"] += 1
         progress[key]["implemented"] += implemented
         progress[key]["verified"] += verified
+    statuses = {}
+    for row in read_table(directory / "status.tsv", ("key", "status", "source")):
+        key = row["key"]
+        if key not in palette_keys or key in statuses or progress[key]["mapped"]:
+            raise ValueError(f"Unexpected or duplicate audit status for {key}")
+        if row["status"] == "-" or row["source"] == "-":
+            raise ValueError(f"Audit status for {key} needs a description and source")
+        statuses[key] = row
+    missing_audit = [
+        key for key, row in coverage.items()
+        if row["task"] == "T017" and not (progress[key]["mapped"] or key in statuses)
+    ]
+    if missing_audit:
+        raise ValueError(f"Missing T017 audit for {', '.join(missing_audit)}")
     for key in palette_keys:
         progress[key]["editable"] = 1
-    return palette, fields, progress, coverage
+    return palette, fields, progress, coverage, statuses
 
 
 def main():
@@ -114,21 +128,23 @@ def main():
     parser.add_argument("--report", action="store_true", help="Print progress for every field as TSV")
     args = parser.parse_args()
     try:
-        palette, fields, progress, coverage = check_catalog(ROOT / "catalog", args.upstream)
+        palette, fields, progress, coverage, statuses = check_catalog(ROOT / "catalog", args.upstream)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 
     if args.report:
         writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
-        writer.writerow(("key", "kind", "mapped", "implemented", "verified", "task", "editable", "comment"))
+        writer.writerow(("key", "kind", "mapped", "implemented", "verified", "task", "editable", "comment", "status", "status_source"))
         for row in palette + fields:
             counts = progress[row["key"]]
             coverage_row = coverage.get(row["key"], {})
+            status = statuses.get(row["key"], {})
             writer.writerow((
                 row["key"], row.get("kind", "palette"),
                 counts["mapped"], counts["implemented"], counts["verified"],
                 coverage_row.get("task", "-"), counts["editable"],
                 coverage_row.get("comment", row.get("description", "-")),
+                status.get("status", "-"), status.get("source", "-"),
             ))
     else:
         print(f"OK: {len(palette)} palette keys, {len(fields)} additional fields")

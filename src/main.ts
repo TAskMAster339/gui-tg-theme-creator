@@ -2,6 +2,7 @@ import bindings from "../catalog/bindings.tsv?raw";
 import palette from "../catalog/palette.tsv?raw";
 import coverage from "../catalog/coverage.tsv?raw";
 import extraFields from "../catalog/fields.tsv?raw";
+import statuses from "../catalog/status.tsv?raw";
 import { Palette, readDefaults } from "./palette.ts";
 import { exportTheme, readTheme, type ImportedTheme } from "./theme.ts";
 import "./style.css";
@@ -26,6 +27,10 @@ const catalogBindings = bindings.trimEnd().split("\n").slice(1).map((row) => {
 const paletteComments = new Map(coverage.trimEnd().split("\n").slice(1).map((row) => {
   const [key, , comment] = row.split("\t");
   return [key, comment];
+}));
+const paletteStatuses = new Map(statuses.trimEnd().split("\n").slice(1).map((row) => {
+  const [key, description, source] = row.split("\t");
+  return [key, { description, source }];
 }));
 
 function sourceUrl(source: string): string {
@@ -294,6 +299,7 @@ let catalogSelection: (ReturnType<typeof createColorInputs> & { key: string }) |
 function purpose(key: string): string {
   const comment = paletteComments.get(key);
   return catalogBindings.find((binding) => binding.key === key)?.description
+    ?? paletteStatuses.get(key)?.description
     ?? (comment === "-" ? "" : comment ?? "");
 }
 
@@ -361,7 +367,15 @@ paletteCatalog.addEventListener("toggle", () => {
     term.append(button);
     const description = document.createElement("dd");
     const matches = catalogBindings.filter((binding) => binding.key === key);
-    if (!matches.length) {
+    const auditStatus = paletteStatuses.get(key);
+    if (auditStatus) {
+      const link = document.createElement("a");
+      link.href = sourceUrl(auditStatus.source);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Объявление в палитре";
+      description.append(auditStatus.description, ". ", link);
+    } else if (!matches.length) {
       description.textContent = purpose(key) || "Привязка пока не подтверждена";
     }
     for (const binding of matches) {

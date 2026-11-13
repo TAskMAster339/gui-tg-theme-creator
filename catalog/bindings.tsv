@@ -306,3 +306,15 @@ trayCounterBgMute	mac-tray-counter	muted-dark	background	Фон счётчика
 trayCounterFgMacInvert	mac-tray-counter	muted-dark	foreground	Цифры счётчика в строке меню macOS, все непрочитанные заглушены, тёмное оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:207	-	-
 trayCounterBgMacInvert	mac-tray-counter	pressed	background	Фон счётчика в строке меню macOS, значок нажат	Telegram/SourceFiles/platform/mac/tray_mac.mm:209	-	-
 trayCounterFgMacInvert	mac-tray-counter	pressed	foreground	Цифры счётчика в строке меню macOS, значок нажат	Telegram/SourceFiles/platform/mac/tray_mac.mm:209	-	-
+outdateSoonBg	os-support-warning	soon	background	Фон предупреждения об ОС, до даты окончания поддержки включительно	Telegram/SourceFiles/ui/controls/window_outdated_bar.cpp:98	-	-
+outdatedFg	os-support-warning	soon	text	Текст предупреждения об ОС, до даты окончания поддержки включительно	Telegram/SourceFiles/window/window.style:172	-	-
+outdatedFg	os-support-warning	soon	close-icon	Значок закрытия предупреждения об ОС, до даты окончания поддержки включительно	Telegram/SourceFiles/window/window.style:182	-	-
+outdatedBg	os-support-warning	outdated	background	Фон предупреждения об ОС, после даты окончания поддержки	Telegram/SourceFiles/ui/controls/window_outdated_bar.cpp:98	-	-
+outdatedFg	os-support-warning	outdated	text	Текст предупреждения об ОС, после даты окончания поддержки	Telegram/SourceFiles/window/window.style:172	-	-
+outdatedFg	os-support-warning	outdated	close-icon	Значок закрытия предупреждения об ОС, после даты окончания поддержки	Telegram/SourceFiles/window/window.style:182	-	-
+creditsBg1	credits-icon	normal	gradient-start	Начало градиента значка звёзд	Telegram/SourceFiles/ui/effects/premium_graphics.cpp:705	-	-
+creditsBg2	credits-icon	normal	gradient-end	Конец градиента значка звёзд	Telegram/SourceFiles/ui/effects/premium_graphics.cpp:706	-	-
+creditsStroke	credits-icon	normal	outline	Обводка значка звёзд	Telegram/SourceFiles/ui/effects/credits_graphics.cpp:96	-	-
+creditsBg3	paid-reaction	in-bubble	background	Фон платной реакции внутри пузыря сообщения	Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp:508	-	-
+creditsFg	premium-gift	premium-or-auction	outline	Обводка подарка с требованием Premium или аукционом	Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp:1067	-	-
+currencyFg	profile-balance	without-cover-color	icon	Тонировка значка валюты в балансе профиля без цвета обложки	Telegram/SourceFiles/info/profile/info_profile_balance_pill.cpp:171	-	-
