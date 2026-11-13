@@ -89,6 +89,19 @@ export class Palette {
     return new Palette(this.defaults, fields);
   }
 
+  withCloudField(key: string, value: string): Palette {
+    if (!cloudFields.has(key)) {
+      throw new Error(`Неизвестное поле облачной темы: ${key}`);
+    }
+    const fields = new Map(this.fields);
+    if (value) {
+      fields.set(key, value);
+    } else {
+      fields.delete(key);
+    }
+    return new Palette(this.defaults, fields);
+  }
+
   toCloudText(): string {
     const fields = new Map([...this.defaults, ...this.fields]);
     const lines: string[] = [];

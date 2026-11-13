@@ -32,13 +32,23 @@
           <button type="button" id="reset-theme" disabled>Базовая палитра</button>
           <button type="button" id="export-theme">Скачать .tdesktop-theme</button>
           <button type="button" id="copy-theme">Скопировать палитру для онлайн-редактора</button>
-          <a href="https://themes.contest.com/theme/DjbP67xxLK7h95yj?format=tdesktop" target="_blank" rel="noopener">Открыть тему в онлайн-редакторе</a>
+          <a id="online-theme" href="https://themes.contest.com/" target="_blank" rel="noopener">Открыть онлайн-редактор</a>
         </div>
         <p id="theme-status" role="status">Используется базовая палитра Telegram Desktop.</p>
         <label id="copy-theme-fallback" hidden>
           Текст палитры
           <textarea id="copy-theme-text" rows="6" readonly></textarea>
         </label>
+        <fieldset class="cloud-metadata">
+          <legend>Облачная тема</legend>
+          <label for="cloud-name">Название</label>
+          <input id="cloud-name" type="text" pattern="[^;]*" title="Название без точки с запятой">
+          <label for="cloud-shortname">Короткое имя</label>
+          <input id="cloud-shortname" type="text" pattern="[A-Za-z0-9_]+" spellcheck="false" aria-describedby="cloud-shortname-help">
+          <small id="cloud-shortname-help">Латинские буквы, цифры и подчёркивания. Для новой темы сначала создайте её на сайте.</small>
+          <label for="cloud-wallpaper">Ссылка на облачные обои</label>
+          <input id="cloud-wallpaper" type="text" inputmode="url" spellcheck="false" placeholder="t.me/bg/…" pattern="(?:https://)?t[.]me/bg/[^\s;]+">
+        </fieldset>
         <details class="wallpaper-settings">
           <summary>Обои чата</summary>
           <div class="theme-actions">

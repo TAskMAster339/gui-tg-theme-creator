@@ -668,3 +668,25 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   background-repeat: repeat;
   background-size: auto;
 }
+
+.cloud-metadata {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  max-inline-size: 36rem;
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.cloud-metadata label { margin: 6px 0 0; }
+.cloud-metadata input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #202936;
+  color: inherit;
+  font: inherit;
+}
+.cloud-metadata small { color: var(--muted); }

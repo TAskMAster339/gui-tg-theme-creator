@@ -201,10 +201,48 @@ const fileInput = getElement<HTMLInputElement>("theme-file");
 const resetTheme = getElement<HTMLButtonElement>("reset-theme");
 const exportButton = getElement<HTMLButtonElement>("export-theme");
 const themeStatus = getElement("theme-status");
+const metadataInputs = new Map(
+  ["name", "shortname", "wallpaper"].map((key) => [key, getElement<HTMLInputElement>(`cloud-${key}`)]),
+);
+const onlineTheme = getElement<HTMLAnchorElement>("online-theme");
+
+function updateOnlineLink() {
+  const shortname = currentPalette.fields.get("shortname") ?? "";
+  const validShortname = shortname && metadataInputs.get("shortname")?.validity.valid;
+  onlineTheme.href = validShortname
+    ? `https://themes.contest.com/theme/${encodeURIComponent(shortname)}?format=tdesktop`
+    : "https://themes.contest.com/";
+  onlineTheme.textContent = validShortname ? "Открыть тему в онлайн-редакторе" : "Открыть онлайн-редактор";
+}
+
+function showMetadata() {
+  for (const [key, input] of metadataInputs) {
+    input.value = currentPalette.fields.get(key) ?? "";
+  }
+  updateOnlineLink();
+}
+
+for (const [key, input] of metadataInputs) {
+  input.addEventListener("input", () => {
+    if (input.validity.valid) {
+      currentPalette = currentPalette.withCloudField(key, input.value.trim());
+    }
+    updateOnlineLink();
+    resetTheme.disabled = false;
+  });
+}
+
+function validateMetadata() {
+  return [...metadataInputs.values()].every((input) => input.reportValidity());
+}
+
 const copyTheme = getElement<HTMLButtonElement>("copy-theme");
 const copyFallback = getElement("copy-theme-fallback");
 const copyText = getElement<HTMLTextAreaElement>("copy-theme-text");
 copyTheme.addEventListener("click", async () => {
+  if (!validateMetadata()) {
+    return;
+  }
   const invalidColor = document.querySelector<HTMLInputElement>(".hex-input:invalid");
   if (invalidColor) {
     invalidColor.reportValidity();
@@ -252,14 +290,15 @@ function showWallpaper() {
   wallpaperPreview.classList.toggle("tiled", wallpaperTiled.checked);
   wallpaperStatus.textContent = wallpaper?.name ?? "";
   wallpaperTiled.disabled = wallpaperRemove.disabled = !wallpaper;
-  resetTheme.disabled = currentPalette === basePalette && wallpaperOverride === undefined;
+  resetTheme.disabled = currentPalette === basePalette && wallpaperOverride === undefined
+    && [...metadataInputs.values()].every((input) => !input.value);
   showThemeFields();
 }
 
 function showThemeFields() {
   themeFields.replaceChildren();
   const extras = new Map(
-    [...(activeTheme?.palette.fields ?? [])].filter(([key]) => !defaults.has(key)),
+    [...currentPalette.fields].filter(([key]) => !defaults.has(key) && !metadataInputs.has(key)),
   );
   const wallpaper = currentWallpaper();
   if (wallpaper) {
@@ -317,6 +356,9 @@ fileInput.addEventListener("change", async () => {
     return;
   }
   fileInput.disabled = true;
+  for (const input of metadataInputs.values()) {
+    input.disabled = true;
+  }
   wallpaperInput.disabled = wallpaperTiled.disabled = wallpaperRemove.disabled = true;
   copyTheme.disabled = true;
   exportButton.disabled = true;
@@ -326,6 +368,7 @@ fileInput.addEventListener("change", async () => {
     activeTheme = await readTheme(file, defaults);
     wallpaperOverride = undefined;
     currentPalette = activeTheme.palette;
+    showMetadata();
     updatePreview();
     updateCatalogEditor();
     themeStatus.textContent = `Открыта тема «${file.name}».`;
@@ -334,6 +377,9 @@ fileInput.addEventListener("change", async () => {
   } finally {
     fileInput.value = "";
     fileInput.disabled = false;
+    for (const input of metadataInputs.values()) {
+      input.disabled = false;
+    }
     copyTheme.disabled = false;
     wallpaperInput.disabled = false;
     exportButton.disabled = false;
@@ -342,6 +388,9 @@ fileInput.addEventListener("change", async () => {
 });
 
 exportButton.addEventListener("click", async () => {
+  if (!validateMetadata()) {
+    return;
+  }
   const invalidColor = document.querySelector<HTMLInputElement>(".hex-input:invalid");
   if (invalidColor) {
     invalidColor.reportValidity();
@@ -375,6 +424,7 @@ resetTheme.addEventListener("click", () => {
   activeTheme = undefined;
   wallpaperOverride = undefined;
   currentPalette = basePalette;
+  showMetadata();
   resetTheme.disabled = true;
   themeStatus.textContent = "Используется базовая палитра Telegram Desktop.";
   updatePreview();
