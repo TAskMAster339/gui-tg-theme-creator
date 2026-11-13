@@ -235,8 +235,13 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   gap: 6px;
   max-width: 100%;
   color: var(--accent);
-  overflow-wrap: anywhere;
   text-align: left;
+}
+.catalog-key-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .catalog-key-swatch {
   flex: 0 0 12px;

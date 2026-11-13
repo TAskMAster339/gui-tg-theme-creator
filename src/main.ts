@@ -334,12 +334,15 @@ paletteCatalog.addEventListener("toggle", () => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "catalog-key-button";
-    button.textContent = key;
+    const name = document.createElement("span");
+    name.className = "catalog-key-name";
+    name.textContent = key;
+    name.title = key;
     button.addEventListener("click", () => selectCatalogKey(key));
     const swatch = document.createElement("span");
     swatch.className = "catalog-key-swatch";
     swatch.setAttribute("aria-hidden", "true");
-    button.append(swatch);
+    button.append(name, swatch);
     catalogSwatches.set(key, swatch);
     term.append(button);
     const description = document.createElement("dd");
