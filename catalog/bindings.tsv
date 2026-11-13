@@ -110,3 +110,68 @@ historyComposeAreaBg	compose	active	background	Фон поля ввода	Telegr
 historyComposeAreaFg	compose	active	text	Текст в поле ввода	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1311	index.html	-
 placeholderFgActive	compose	active	placeholder	Подсказка поля ввода	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1316	index.html	-
 historySendIconFg	compose	active	send	Значок отправки	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1429	index.html	-
+msgDateImgBg	photo-media	normal	control	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:561	index.html	-
+historyFileThumbRadialFg	photo-media	normal	progress	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:573	index.html	-
+msgDateImgBgSelected	photo-media	selected	control	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:562	index.html	-
+historyFileThumbRadialFgSelected	photo-media	selected	progress	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:574	index.html	-
+msgDateImgBg	video-media	normal	control	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:561	index.html	-
+historyFileThumbRadialFg	video-media	normal	progress	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:573	index.html	-
+msgDateImgBgSelected	video-media	selected	control	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:562	index.html	-
+historyFileThumbRadialFgSelected	video-media	selected	progress	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:574	index.html	-
+msgInBg	file-media	normal	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:255	index.html	-
+msgFileInBg	file-media	normal	control	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:285	index.html	-
+historyFileInRadialFg	file-media	normal	progress	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:321	index.html	-
+historyFileNameInFg	file-media	normal	filename	Название файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:315	index.html	-
+mediaInFg	file-media	normal	detail	Сведения о загрузке	Telegram/SourceFiles/ui/chat/chat_style.cpp:327	index.html	-
+msgInBgSelected	file-media	selected	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:256	index.html	-
+msgFileInBgSelected	file-media	selected	control	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:286	index.html	-
+historyFileInRadialFgSelected	file-media	selected	progress	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:322	index.html	-
+historyFileNameInFgSelected	file-media	selected	filename	Название файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:316	index.html	-
+mediaInFgSelected	file-media	selected	detail	Сведения о загрузке	Telegram/SourceFiles/ui/chat/chat_style.cpp:328	index.html	-
+msgInBg	audio-media	normal	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:255	index.html	-
+msgFileInBg	audio-media	normal	control	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:285	index.html	-
+historyFileInRadialFg	audio-media	normal	progress	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:321	index.html	-
+historyFileNameInFg	audio-media	normal	filename	Название файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:315	index.html	-
+mediaInFg	audio-media	normal	detail	Сведения о загрузке	Telegram/SourceFiles/ui/chat/chat_style.cpp:327	index.html	-
+msgInBgSelected	audio-media	selected	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:256	index.html	-
+msgFileInBgSelected	audio-media	selected	control	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:286	index.html	-
+historyFileInRadialFgSelected	audio-media	selected	progress	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:322	index.html	-
+historyFileNameInFgSelected	audio-media	selected	filename	Название файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:316	index.html	-
+mediaInFgSelected	audio-media	selected	detail	Сведения о загрузке	Telegram/SourceFiles/ui/chat/chat_style.cpp:328	index.html	-
+msgInBg	voice-media	normal	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:255	index.html	-
+msgFileInBg	voice-media	normal	control	Фон кнопки воспроизведения	Telegram/SourceFiles/ui/chat/chat_style.cpp:285	index.html	-
+mediaInFg	voice-media	normal	detail	Время воспроизведения	Telegram/SourceFiles/ui/chat/chat_style.cpp:327	index.html	-
+msgWaveformInActive	voice-media	normal	played	Прослушанная волна	Telegram/SourceFiles/ui/chat/chat_style.cpp:297	index.html	-
+msgWaveformInInactive	voice-media	normal	rest	Оставшаяся волна	Telegram/SourceFiles/ui/chat/chat_style.cpp:303	index.html	-
+msgInBgSelected	voice-media	selected	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:256	index.html	-
+msgFileInBgSelected	voice-media	selected	control	Фон кнопки воспроизведения	Telegram/SourceFiles/ui/chat/chat_style.cpp:286	index.html	-
+mediaInFgSelected	voice-media	selected	detail	Время воспроизведения	Telegram/SourceFiles/ui/chat/chat_style.cpp:328	index.html	-
+msgWaveformInActiveSelected	voice-media	selected	played	Прослушанная волна	Telegram/SourceFiles/ui/chat/chat_style.cpp:298	index.html	-
+msgWaveformInInactiveSelected	voice-media	selected	rest	Оставшаяся волна	Telegram/SourceFiles/ui/chat/chat_style.cpp:304	index.html	-
+msgInBg	link-preview	normal	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:255	index.html	-
+historyTextInFg	link-preview	normal	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:309	index.html	-
+historyLinkInFg	link-preview	normal	link	Ссылка над предпросмотром	Telegram/SourceFiles/ui/chat/chat.style:115	index.html	-
+msgInBgSelected	link-preview	selected	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:256	index.html	-
+historyTextInFgSelected	link-preview	selected	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:310	index.html	-
+historyLinkInFgSelected	link-preview	selected	link	Ссылка над предпросмотром	Telegram/SourceFiles/ui/chat/chat.style:126	index.html	-
+msgInBg	poll	normal	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:255	index.html	-
+historyTextInFg	poll	normal	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:309	index.html	-
+msgFileInBg	poll	normal	result	Полоски результатов	Telegram/SourceFiles/ui/chat/chat_style.cpp:285	index.html	-
+msgInBgSelected	poll	selected	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:256	index.html	-
+historyTextInFgSelected	poll	selected	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:310	index.html	-
+msgFileInBgSelected	poll	selected	result	Полоски результатов	Telegram/SourceFiles/ui/chat/chat_style.cpp:286	index.html	-
+msgInBg	reaction	normal	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:255	index.html	-
+historyTextInFg	reaction	normal	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:309	index.html	-
+msgFileInBg	reaction	normal	chip	Фон реакции	Telegram/SourceFiles/ui/chat/chat_style.cpp:285	index.html	-
+msgInServiceFg	reaction	normal	idle-count	Счётчик чужой реакции	Telegram/SourceFiles/ui/chat/chat_style.cpp:267	index.html	-
+historyFileInIconFg	reaction	normal	chosen-count	Счётчик своей реакции	Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp:548	index.html	-
+msgInBgSelected	reaction	selected	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:256	index.html	-
+historyTextInFgSelected	reaction	selected	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:310	index.html	-
+msgFileInBgSelected	reaction	selected	chip	Фон реакции	Telegram/SourceFiles/ui/chat/chat_style.cpp:286	index.html	-
+msgInServiceFgSelected	reaction	selected	idle-count	Счётчик чужой реакции	Telegram/SourceFiles/ui/chat/chat_style.cpp:268	index.html	-
+historyFileInIconFgSelected	reaction	selected	chosen-count	Счётчик своей реакции	Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp:547	index.html	-
+msgServiceBg	bot-keyboard	normal	default	Фон обычной кнопки	Telegram/SourceFiles/history/view/history_view_element.cpp:288	index.html	-
+msgServiceFg	bot-keyboard	normal	text	Текст обычной кнопки	Telegram/SourceFiles/history/view/history_view_element.cpp:187	index.html	-
+botKbInlinePrimaryBg	bot-keyboard	normal	primary	Фон основной кнопки	Telegram/SourceFiles/history/view/history_view_element.cpp:249	index.html	-
+botKbInlineSuccessBg	bot-keyboard	normal	success	Фон кнопки подтверждения	Telegram/SourceFiles/history/view/history_view_element.cpp:252	index.html	-
+botKbInlineDangerBg	bot-keyboard	normal	danger	Фон кнопки отмены	Telegram/SourceFiles/history/view/history_view_element.cpp:251	index.html	-
