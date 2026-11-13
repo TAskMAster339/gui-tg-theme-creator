@@ -878,6 +878,60 @@
           </section>
         </div>
       </article>
+      <article class="component-example" data-component="window-title" aria-labelledby="window-title-title">
+        <header class="component-header">
+          <p>Окно и трей</p>
+          <h2 id="window-title-title">Заголовок окна</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="window-title-state">Состояние</label>
+            <select id="window-title-state">
+              <option value="normal">Активное окно</option>
+              <option value="inactive">Неактивное окно</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="window-title-example" data-property="background">
+                <span>Telegram</span>
+                <span class="window-title-shadow" data-property="shadow"></span>
+              </div>
+            </div>
+            <p class="preview-note">Цвета показаны для рамки, которую рисует Telegram. Вид системной рамки задаёт оконный менеджер. Надпись здесь обозначает окно.</p>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="tray-counter" aria-labelledby="tray-counter-title">
+        <header class="component-header">
+          <p>Окно и трей</p>
+          <h2 id="tray-counter-title">Счётчик в трее Linux</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="tray-counter-state">Состояние</label>
+            <select id="tray-counter-state">
+              <option value="normal">Есть незаглушённые непрочитанные</option>
+              <option value="muted">Все непрочитанные заглушены</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="tray-example">
+                <span class="tray-app-symbol" aria-hidden="true">➤</span>
+                <span class="tray-count" data-property="background"><span data-property="foreground">7</span></span>
+              </div>
+            </div>
+            <p class="preview-note">Счётчик появляется, когда в трее включён значок Telegram и есть учитываемые непрочитанные сообщения.</p>
+          </section>
+        </div>
+      </article>
       <details class="palette-catalog" id="palette-catalog">
         <summary>Каталог ключей</summary>
         <section id="catalog-editor" class="catalog-editor" aria-labelledby="catalog-key" hidden>

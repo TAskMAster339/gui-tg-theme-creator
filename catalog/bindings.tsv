@@ -270,3 +270,11 @@ callIconFg	call-panel	connected	icon	Значки кнопок звонка	Tele
 notificationBg	message-notification	normal	background	Фон уведомления	Telegram/SourceFiles/window/notifications_manager_default.cpp:660	index.html	-
 dialogsNameFg	message-notification	normal	name	Заголовок уведомления	Telegram/SourceFiles/window/notifications_manager_default.cpp:871	index.html	-
 dialogsTextFg	message-notification	normal	text	Текст уведомления	Telegram/SourceFiles/window/notifications_manager_default.cpp:885	index.html	-
+titleBgActive	window-title	normal	background	Фон заголовка	Telegram/lib_ui/ui/widgets/widgets.style:1584	index.html	-
+titleShadow	window-title	normal	shadow	Нижняя линия заголовка	Telegram/lib_ui/ui/platform/ui_platform_window_title.cpp:433	index.html	-
+titleBg	window-title	inactive	background	Фон заголовка	Telegram/lib_ui/ui/widgets/widgets.style:1583	index.html	-
+titleShadow	window-title	inactive	shadow	Нижняя линия заголовка	Telegram/lib_ui/ui/platform/ui_platform_window_title.cpp:433	index.html	-
+trayCounterBg	tray-counter	normal	background	Фон счётчика	Telegram/SourceFiles/platform/linux/tray_linux.cpp:211	index.html	-
+trayCounterFg	tray-counter	normal	foreground	Цифры счётчика	Telegram/SourceFiles/platform/linux/tray_linux.cpp:212	index.html	-
+trayCounterBgMute	tray-counter	muted	background	Фон счётчика	Telegram/SourceFiles/platform/linux/tray_linux.cpp:211	index.html	-
+trayCounterFg	tray-counter	muted	foreground	Цифры счётчика	Telegram/SourceFiles/platform/linux/tray_linux.cpp:212	index.html	-

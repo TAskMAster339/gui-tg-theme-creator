@@ -595,3 +595,58 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .notification-name { color: var(--example-name); }
 .notification-text { color: var(--example-text); }
+
+.window-title-example {
+  display: grid;
+  width: min(100%, 310px);
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  background: var(--example-background);
+  color: #606d80;
+}
+
+.window-title-example > span:first-child {
+  padding: 8px 12px;
+  font-size: .82rem;
+}
+
+.window-title-shadow {
+  position: relative;
+  height: 1px;
+  background: var(--example-shadow);
+}
+
+.window-title-shadow::after {
+  position: absolute;
+  inset: -4px 0;
+  content: "";
+}
+
+.tray-example {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #283240;
+}
+
+.tray-app-symbol {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #358bd1;
+  color: white;
+}
+
+.tray-count {
+  min-width: 19px;
+  padding: 1px 4px;
+  border-radius: 8px;
+  background: var(--example-background);
+  color: var(--example-foreground);
+  text-align: center;
+  font-size: .75rem;
+}
