@@ -78,3 +78,35 @@ filterInputInactiveBg	chat-search	normal	border	Граница поля поис
 filterInputActiveBg	chat-search	active	background	Фон поля поиска	Telegram/SourceFiles/dialogs/dialogs.style:316	index.html	-
 placeholderFgActive	chat-search	active	foreground	Подсказка поиска	Telegram/SourceFiles/dialogs/dialogs.style:320	index.html	-
 windowBgRipple	chat-search	active	border	Граница поля поиска	Telegram/SourceFiles/dialogs/dialogs.style:328	index.html	-
+msgInDateFg	reply	normal	time	Время сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:273	index.html	-
+historyLinkInFg	reply	normal	link	Цвет ссылки	Telegram/SourceFiles/ui/chat/chat.style:115	index.html	-
+msgInBgSelected	reply	selected	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:256	index.html	-
+historyTextInFgSelected	reply	selected	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:310	index.html	-
+msgInReplyBarSelColor	reply	selected	stripe	Цвет полоски цитаты	Telegram/SourceFiles/ui/chat/chat_style.cpp:292	index.html	-
+msgInDateFgSelected	reply	selected	time	Время сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:274	index.html	-
+historyLinkInFgSelected	reply	selected	link	Цвет ссылки	Telegram/SourceFiles/ui/chat/chat.style:126	index.html	-
+msgOutBg	reply	outgoing	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:257	index.html	-
+historyTextOutFg	reply	outgoing	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:311	index.html	-
+msgOutReplyBarColor	reply	outgoing	stripe	Цвет полоски цитаты	Telegram/SourceFiles/ui/chat/chat_style.cpp:293	index.html	-
+msgOutDateFg	reply	outgoing	time	Время сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:275	index.html	-
+historyLinkOutFg	reply	outgoing	link	Цвет ссылки	Telegram/SourceFiles/ui/chat/chat.style:131	index.html	-
+msgOutBgSelected	reply	outgoing-selected	background	Фон сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:258	index.html	-
+historyTextOutFgSelected	reply	outgoing-selected	text	Текст сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:312	index.html	-
+msgOutReplyBarSelColor	reply	outgoing-selected	stripe	Цвет полоски цитаты	Telegram/SourceFiles/ui/chat/chat_style.cpp:294	index.html	-
+msgOutDateFgSelected	reply	outgoing-selected	time	Время сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:276	index.html	-
+historyLinkOutFgSelected	reply	outgoing-selected	link	Цвет ссылки	Telegram/SourceFiles/ui/chat/chat.style:142	index.html	-
+msgServiceBg	service-message	normal	background	Фон служебного сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:565	index.html	-
+msgServiceFg	service-message	normal	foreground	Текст служебного сообщения	Telegram/SourceFiles/history/view/history_view_service_message.cpp:716	index.html	-
+msgServiceBgSelected	service-message	selected	background	Фон служебного сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:566	index.html	-
+msgServiceFg	service-message	selected	foreground	Текст служебного сообщения	Telegram/SourceFiles/history/view/history_view_service_message.cpp:716	index.html	-
+historyOutIconFg	message-status	sent	foreground	Цвет статуса отправки	Telegram/SourceFiles/ui/chat/chat_style.style:214	index.html	-
+historyOutIconFg	message-status	read	foreground	Цвет статуса отправки	Telegram/SourceFiles/ui/chat/chat_style.style:215	index.html	-
+historySendingOutIconFg	message-status	pending	foreground	Цвет статуса отправки	Telegram/SourceFiles/dialogs/dialogs.style:448	index.html	-
+historyComposeAreaBg	compose	normal	background	Фон поля ввода	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1312	index.html	-
+historyComposeAreaFg	compose	normal	text	Текст в поле ввода	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1311	index.html	-
+placeholderFg	compose	normal	placeholder	Подсказка поля ввода	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1315	index.html	-
+historySendIconFg	compose	normal	send	Значок отправки	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1429	index.html	-
+historyComposeAreaBg	compose	active	background	Фон поля ввода	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1312	index.html	-
+historyComposeAreaFg	compose	active	text	Текст в поле ввода	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1311	index.html	-
+placeholderFgActive	compose	active	placeholder	Подсказка поля ввода	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1316	index.html	-
+historySendIconFg	compose	active	send	Значок отправки	Telegram/SourceFiles/chat_helpers/chat_helpers.style:1429	index.html	-

@@ -139,6 +139,8 @@ def main():
             group["keys"] += 1
             for stage in stages:
                 group[stage] += progress[key][stage] > 0
+        implemented = sum(group["implemented"] for group in totals.values())
+        print(f"Preview coverage: {implemented}/{len(palette)} ({implemented / len(palette):.1%})")
         print("task\tkeys\t" + "\t".join(stages))
         for task in COVERAGE_TASKS:
             group = totals[task]

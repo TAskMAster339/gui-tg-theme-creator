@@ -18,6 +18,11 @@
       <div class="page-title">
         <h1>Компоненты</h1>
         <p>Нажми на элемент предпросмотра, чтобы выбрать его цвет.</p>
+        <div class="palette-coverage">
+          <label for="palette-progress">Ключи с предпросмотром</label>
+          <span id="palette-coverage-count"></span>
+          <progress id="palette-progress" value="0"></progress>
+        </div>
       </div>
 
       <section class="theme-controls" aria-label="Тема">
@@ -184,16 +189,87 @@
       <article class="component-example" data-component="reply" aria-labelledby="reply-title">
         <header class="component-header">
           <p>Переписка</p>
-          <h2 id="reply-title">Входящее сообщение с ответом</h2>
+          <h2 id="reply-title">Сообщение с ответом</h2>
         </header>
         <div class="columns">
           <section class="properties">
             <h3>Свойства</h3>
+            <label for="reply-state">Состояние</label>
+            <select id="reply-state">
+              <option value="normal">Входящее</option>
+              <option value="selected">Входящее, выделено</option>
+              <option value="outgoing">Исходящее</option>
+              <option value="outgoing-selected">Исходящее, выделено</option>
+            </select>
             <dl class="binding-properties"></dl>
           </section>
           <section class="preview">
             <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="message-example" data-property="background"><div class="quote" data-property="stripe"><strong>Маша</strong><br>Когда будет встреча?</div><p data-property="text">Завтра в 10:00.</p></div></div>
+            <div class="preview-frame"><div class="message-example" data-property="background"><div class="quote" data-property="stripe"><strong>Маша</strong><br>Когда будет встреча?</div><p data-property="text">Завтра в 10:00. <span class="message-link" data-property="link">Программа</span></p><time class="message-time" data-property="time" datetime="12:48">12:48</time></div></div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="service-message" aria-labelledby="service-message-title">
+        <header class="component-header">
+          <p>Переписка</p>
+          <h2 id="service-message-title">Служебное сообщение</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="service-message-state">Состояние</label>
+            <select id="service-message-state">
+              <option value="normal">Обычное</option>
+              <option value="selected">Выделено</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame"><div class="service-example" data-property="background"><span data-property="foreground">Маша вступила в группу</span></div></div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="message-status" aria-labelledby="message-status-title">
+        <header class="component-header">
+          <p>Переписка</p>
+          <h2 id="message-status-title">Статус отправки</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="message-status-state">Состояние</label>
+            <select id="message-status-state">
+              <option value="sent">Отправлено</option>
+              <option value="read">Прочитано</option>
+              <option value="pending">Отправляется</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame"><span class="status-example" data-property="foreground"><span class="status-sent">✓</span><span class="status-read">✓✓</span><span class="status-pending">◷</span></span></div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="compose" aria-labelledby="compose-title">
+        <header class="component-header">
+          <p>Переписка</p>
+          <h2 id="compose-title">Поле ввода сообщения</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="compose-state">Состояние</label>
+            <select id="compose-state">
+              <option value="normal">Без фокуса</option>
+              <option value="active">С фокусом</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame"><div class="compose-example" data-property="background"><div class="compose-lines"><span class="compose-placeholder" data-property="placeholder">Сообщение</span><span class="compose-text" data-property="text">Встречаемся завтра</span></div><span class="compose-send" data-property="send">➤</span></div></div>
           </section>
         </div>
       </article>

@@ -60,6 +60,16 @@ const examples = [...document.querySelectorAll<HTMLElement>(".component-example"
   controls: new Map<string, ColorControl>(),
 }));
 
+const previewKeys = new Set(examples.flatMap((example) => example.bindings
+  .filter((binding) => binding.implementation !== "-" && defaults.has(binding.key))
+  .map((binding) => binding.key)));
+const progress = getElement<HTMLProgressElement>("palette-progress");
+progress.max = defaults.size;
+progress.value = previewKeys.size;
+const percent = new Intl.NumberFormat("ru", { style: "percent", maximumFractionDigits: 1 });
+getElement("palette-coverage-count").textContent =
+  `${previewKeys.size} из ${defaults.size} · ${percent.format(previewKeys.size / defaults.size)}`;
+
 function updatePreview() {
   for (const example of examples) {
     for (const [property, control] of example.controls) {
@@ -118,6 +128,7 @@ function renderControls(example: typeof examples[number]) {
   example.controls.clear();
   example.properties.replaceChildren();
   const selected = example.state?.value ?? "normal";
+  example.card.dataset.state = selected;
   for (const binding of example.bindings.filter(({ state }) => state === selected)) {
     const label = document.createElement("dt");
     label.textContent = binding.description;
