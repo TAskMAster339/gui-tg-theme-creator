@@ -4,7 +4,7 @@ import coverage from "../catalog/coverage.tsv?raw";
 import extraFields from "../catalog/fields.tsv?raw";
 import statuses from "../catalog/status.tsv?raw";
 import { Palette, readDefaults } from "./palette.ts";
-import { exportTheme, readTheme, type ImportedTheme } from "./theme.ts";
+import { exportTheme, readTheme, readWallpaper, wallpaperBlob, type ImportedTheme, type Wallpaper } from "./theme.ts";
 import "./style.css";
 
 function getElement<T extends HTMLElement>(id: string): T {
@@ -203,14 +203,42 @@ const exportButton = getElement<HTMLButtonElement>("export-theme");
 const themeStatus = getElement("theme-status");
 const themeDetails = getElement<HTMLDetailsElement>("theme-details");
 const themeFields = getElement("theme-fields");
+const wallpaperInput = getElement<HTMLInputElement>("wallpaper-file");
+const wallpaperTiled = getElement<HTMLInputElement>("wallpaper-tiled");
+const wallpaperRemove = getElement<HTMLButtonElement>("wallpaper-remove");
+const wallpaperPreview = getElement("wallpaper-preview");
+const wallpaperStatus = getElement("wallpaper-status");
+let wallpaperOverride: Wallpaper | null | undefined;
+let wallpaperUrl: string | undefined;
+
+function currentWallpaper() {
+  return wallpaperOverride === undefined ? activeTheme?.wallpaper : wallpaperOverride;
+}
+
+function showWallpaper() {
+  const wallpaper = currentWallpaper();
+  if (wallpaperUrl) {
+    URL.revokeObjectURL(wallpaperUrl);
+  }
+  wallpaperUrl = wallpaper ? URL.createObjectURL(wallpaperBlob(wallpaper)) : undefined;
+  wallpaperPreview.style.backgroundImage = wallpaperUrl ? `url("${wallpaperUrl}")` : "";
+  wallpaperPreview.hidden = !wallpaper;
+  wallpaperTiled.checked = wallpaper?.name.toLowerCase().startsWith("tiled.") ?? false;
+  wallpaperPreview.classList.toggle("tiled", wallpaperTiled.checked);
+  wallpaperStatus.textContent = wallpaper?.name ?? "";
+  wallpaperTiled.disabled = wallpaperRemove.disabled = !wallpaper;
+  resetTheme.disabled = currentPalette === basePalette && wallpaperOverride === undefined;
+  showThemeFields();
+}
 
 function showThemeFields() {
   themeFields.replaceChildren();
   const extras = new Map(
     [...(activeTheme?.palette.fields ?? [])].filter(([key]) => !defaults.has(key)),
   );
-  if (activeTheme?.wallpaper) {
-    extras.set("Файл обоев", activeTheme.wallpaper.name);
+  const wallpaper = currentWallpaper();
+  if (wallpaper) {
+    extras.set("Файл обоев", wallpaper.name);
   }
   for (const [key, value] of extras) {
     const term = document.createElement("dt");
@@ -222,29 +250,67 @@ function showThemeFields() {
   themeDetails.hidden = !extras.size;
 }
 
+wallpaperInput.addEventListener("change", async () => {
+  const file = wallpaperInput.files?.[0];
+  if (!file) {
+    return;
+  }
+  wallpaperInput.disabled = fileInput.disabled = exportButton.disabled = resetTheme.disabled = true;
+  wallpaperTiled.disabled = wallpaperRemove.disabled = true;
+  try {
+    const wallpaper = await readWallpaper(file);
+    wallpaperOverride = wallpaperTiled.checked
+      ? { ...wallpaper, name: wallpaper.name.replace(/^background/, "tiled") }
+      : wallpaper;
+    showWallpaper();
+  } catch (error) {
+    showWallpaper();
+    wallpaperStatus.textContent = error instanceof Error ? error.message : "Не удалось открыть обои.";
+  } finally {
+    wallpaperInput.value = "";
+    wallpaperInput.disabled = fileInput.disabled = exportButton.disabled = false;
+  }
+});
+
+wallpaperTiled.addEventListener("change", () => {
+  const wallpaper = currentWallpaper();
+  if (wallpaper) {
+    const extension = wallpaper.name.split(".").at(-1)?.toLowerCase();
+    wallpaperOverride = { ...wallpaper, name: `${wallpaperTiled.checked ? "tiled" : "background"}.${extension}` };
+    showWallpaper();
+  }
+});
+
+wallpaperRemove.addEventListener("click", () => {
+  wallpaperOverride = activeTheme?.wallpaper ? null : undefined;
+  showWallpaper();
+});
+
 fileInput.addEventListener("change", async () => {
   const file = fileInput.files?.[0];
   if (!file) {
     return;
   }
   fileInput.disabled = true;
+  wallpaperInput.disabled = wallpaperTiled.disabled = wallpaperRemove.disabled = true;
   exportButton.disabled = true;
   resetTheme.disabled = true;
   themeStatus.textContent = "Читаем файл темы…";
   try {
     activeTheme = await readTheme(file, defaults);
+    wallpaperOverride = undefined;
     currentPalette = activeTheme.palette;
     updatePreview();
     updateCatalogEditor();
-    showThemeFields();
     themeStatus.textContent = `Открыта тема «${file.name}».`;
   } catch (error) {
     themeStatus.textContent = error instanceof Error ? error.message : "Не удалось открыть тему.";
   } finally {
     fileInput.value = "";
     fileInput.disabled = false;
+    wallpaperInput.disabled = false;
     exportButton.disabled = false;
-    resetTheme.disabled = currentPalette === basePalette;
+    showWallpaper();
   }
 });
 
@@ -258,7 +324,7 @@ exportButton.addEventListener("click", async () => {
   fileInput.disabled = true;
   const imported = activeTheme;
   try {
-    const file = await exportTheme(currentPalette, imported);
+    const file = await exportTheme(currentPalette, imported, wallpaperOverride);
     const originalName = imported?.source instanceof File ? imported.source.name : "telegram";
     const name = originalName.replace(/\.(tdesktop-theme|tdesktop-palette|zip|txt)$/i, "");
     const url = URL.createObjectURL(file);
@@ -280,11 +346,12 @@ exportButton.addEventListener("click", async () => {
 
 resetTheme.addEventListener("click", () => {
   activeTheme = undefined;
+  wallpaperOverride = undefined;
   currentPalette = basePalette;
   resetTheme.disabled = true;
   themeStatus.textContent = "Используется базовая палитра Telegram Desktop.";
   updatePreview();
-  showThemeFields();
+  showWallpaper();
   updateCatalogEditor();
 });
 

@@ -7,12 +7,45 @@ const paletteLimit = 1024 * 1024;
 const wallpaperLimit = 4 * paletteLimit;
 const fileLimit = 5 * paletteLimit;
 
+export interface Wallpaper {
+  name: string;
+  bytes: Uint8Array;
+}
+
+async function validateWallpaper(wallpaper: Wallpaper): Promise<Wallpaper> {
+  const png = wallpaper.name.toLowerCase().endsWith(".png");
+  const signature = png ? [137, 80, 78, 71, 13, 10, 26, 10] : [255, 216, 255];
+  if (!signature.every((byte, index) => wallpaper.bytes[index] === byte)) {
+    throw new Error(`«${wallpaper.name}» не содержит корректное изображение PNG или JPEG.`);
+  }
+  try {
+    const bitmap = await createImageBitmap(wallpaperBlob(wallpaper));
+    bitmap.close();
+  } catch {
+    throw new Error(`Не удалось прочитать изображение «${wallpaper.name}».`);
+  }
+  return wallpaper;
+}
+
+export function wallpaperBlob(wallpaper: Wallpaper): Blob {
+  const type = wallpaper.name.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg";
+  return new Blob([new Uint8Array(wallpaper.bytes)], { type });
+}
+
+export async function readWallpaper(file: Blob): Promise<Wallpaper> {
+  if (file.size > wallpaperLimit) {
+    throw new Error("Изображение превышает 4 МиБ.");
+  }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  return validateWallpaper({ name: bytes[0] === 137 ? "background.png" : "background.jpg", bytes });
+}
+
 export interface ImportedTheme {
   palette: Palette;
   source: Blob;
   paletteText: string;
   paletteEntry?: string;
-  wallpaper?: { name: string; bytes: Uint8Array };
+  wallpaper?: Wallpaper;
 }
 
 export async function readTheme(
@@ -60,7 +93,7 @@ export async function readTheme(
     content = new Uint8Array(files[paletteName]);
     const wallpaperName = wallpaperFiles.map((name) => names.get(name)).find(Boolean);
     if (wallpaperName) {
-      wallpaper = { name: wallpaperName, bytes: files[wallpaperName] };
+      wallpaper = await validateWallpaper({ name: wallpaperName, bytes: files[wallpaperName] });
     }
   }
   if (content.length > paletteLimit) {
@@ -75,18 +108,22 @@ export async function readTheme(
   return { palette: new Palette(defaults, parsePalette(paletteText)), source, paletteText, paletteEntry, wallpaper };
 }
 
-export async function exportTheme(palette: Palette, imported?: ImportedTheme): Promise<Blob> {
+export async function exportTheme(
+  palette: Palette,
+  imported?: ImportedTheme,
+  wallpaper: Wallpaper | null | undefined = undefined,
+): Promise<Blob> {
   const text = strToU8(palette.toThemeText());
   if (text.length > paletteLimit) {
     throw new Error("Палитра превышает 1 МиБ.");
   }
-  if (!imported?.paletteEntry) {
+  if (!imported?.paletteEntry && !wallpaper) {
     return new Blob([text], { type: "application/octet-stream" });
   }
 
-  const original = new Uint8Array(await imported.source.arrayBuffer());
+  const original = imported?.paletteEntry && new Uint8Array(await imported.source.arrayBuffer());
   let expandedSize = 0;
-  const entries = unzipSync(original, {
+  const entries = original ? unzipSync(original, {
     filter(entry) {
       expandedSize += Math.max(entry.originalSize, entry.size);
       if (expandedSize > 32 * paletteLimit) {
@@ -94,8 +131,18 @@ export async function exportTheme(palette: Palette, imported?: ImportedTheme): P
       }
       return true;
     },
-  });
-  entries[imported.paletteEntry] = text;
+  }) : {};
+  if (wallpaper !== undefined) {
+    for (const name of Object.keys(entries)) {
+      if (wallpaperFiles.includes(name.toLowerCase())) {
+        delete entries[name];
+      }
+    }
+    if (wallpaper) {
+      entries[wallpaper.name] = new Uint8Array(wallpaper.bytes);
+    }
+  }
+  entries[imported?.paletteEntry ?? paletteFiles[0]] = text;
   const result = zipSync(entries);
   if (result.length > fileLimit) {
     throw new Error("Архив темы превышает 5 МиБ.");

@@ -33,6 +33,17 @@
           <button type="button" id="export-theme">Скачать .tdesktop-theme</button>
         </div>
         <p id="theme-status" role="status">Используется базовая палитра Telegram Desktop.</p>
+        <details class="wallpaper-settings">
+          <summary>Обои чата</summary>
+          <div class="theme-actions">
+            <label for="wallpaper-file">Изображение PNG или JPEG</label>
+            <input type="file" id="wallpaper-file" accept="image/png,image/jpeg">
+            <label><input type="checkbox" id="wallpaper-tiled" disabled> Повторять</label>
+            <button type="button" id="wallpaper-remove" disabled>Убрать обои</button>
+          </div>
+          <p id="wallpaper-status" role="status"></p>
+          <div id="wallpaper-preview" role="img" aria-label="Предпросмотр обоев чата" hidden></div>
+        </details>
         <details id="theme-details" hidden>
           <summary>Дополнительные поля и обои</summary>
           <dl id="theme-fields"></dl>
