@@ -1,0 +1,39 @@
+  <p>Для входа по QR понадобятся ваши API ID и API Hash. Браузер передаёт их напрямую Telegram и сохраняет сессию в этом профиле браузера.</p>
+  <details id="telegram-api-help">
+    <summary>Как получить API ID и API Hash</summary>
+    <ol>
+      <li>Откройте <a href="https://my.telegram.org/" target="_blank" rel="noopener">my.telegram.org</a>. Введите номер телефона в международном формате и код, который придёт в Telegram.</li>
+      <li>Выберите <strong>API development tools</strong>. Если приложение уже создано, переходите к копированию параметров.</li>
+      <li>Если открылась форма, заполните <strong>App title</strong> (например, Theme Editor) и <strong>Short name</strong> (например, ThemeEditor). Выберите платформу <strong>Web</strong>, заполните остальные обязательные поля и нажмите <strong>Create application</strong>.</li>
+      <li>Скопируйте <strong>App api_id</strong> в поле «API ID», а <strong>App api_hash</strong> — в поле «API Hash». Вставьте только значения, без кавычек. Храните API Hash у себя.</li>
+      <li>Нажмите «Подключиться». В Telegram на телефоне откройте <strong>Настройки → Устройства → Подключить устройство</strong> и отсканируйте QR-код. Если включена двухэтапная проверка, введите пароль Telegram после сканирования.</li>
+    </ol>
+    <p>API ID — число, API Hash — строка из 32 шестнадцатеричных символов. Если Telegram отклонил параметры, скопируйте их заново из карточки приложения. Если QR истёк, дождитесь нового кода.</p>
+  </details>
+  <form id="connect" aria-label="Параметры подключения">
+    <label for="api-id">API ID</label>
+    <input id="api-id" inputmode="numeric" pattern="[0-9]+" required>
+    <label for="api-hash">API Hash</label>
+    <input id="api-hash" type="password" autocomplete="off" pattern="[a-fA-F0-9]{32}" required>
+    <button type="submit">Подключиться</button>
+  </form>
+  <p id="status" role="status"></p>
+  <img id="qr" alt="QR-код для входа в Telegram" width="220" height="220" hidden>
+  <form id="password-form" aria-label="Двухэтапная проверка" hidden>
+    <label for="password">Пароль Telegram</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Подтвердить</button>
+  </form>
+  <section id="library" aria-labelledby="library-title" hidden>
+    <h2 id="library-title">Темы Telegram Desktop</h2>
+    <button id="refresh" type="button">Обновить список</button>
+    <button id="logout" type="button">Отключить Telegram</button>
+    <label for="theme-filter">Поиск темы</label>
+    <input id="theme-filter" type="search">
+    <form id="open-theme-link">
+      <label for="theme-link">Ссылка t.me/addtheme или короткое имя</label>
+      <input id="theme-link" type="text" required>
+      <button type="submit">Открыть по ссылке</button>
+    </form>
+    <ul id="themes"></ul>
+  </section>

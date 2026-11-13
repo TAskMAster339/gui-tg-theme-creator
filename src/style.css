@@ -712,3 +712,9 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 #telegram-session dialog h2 { margin-top: 0; }
 #telegram-rename-option:not([hidden]) { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
 #telegram-rename-option input { width: auto; }
+
+#my-themes { display: block; }
+#my-themes summary { cursor: pointer; }
+#telegram-library form { display: grid; gap: .5rem; margin-block: 1rem; }
+#telegram-library li { margin-block: .5rem; overflow-wrap: anywhere; }
+#telegram-library button { max-width: 100%; white-space: normal; }

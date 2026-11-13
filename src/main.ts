@@ -351,6 +351,43 @@ wallpaperRemove.addEventListener("click", () => {
   showWallpaper();
 });
 
+function openImportedTheme(theme: ImportedTheme, name: string) {
+  activeTheme = theme;
+  wallpaperOverride = undefined;
+  currentPalette = theme.palette;
+  showMetadata();
+  updatePreview();
+  updateCatalogEditor();
+  showWallpaper();
+  themeStatus.textContent = `Открыта тема «${name}».`;
+}
+
+const myThemes = getElement<HTMLDetailsElement>("my-themes");
+let libraryLoading = false;
+function loadLibrary() {
+  if (!myThemes.open || libraryLoading) return;
+  libraryLoading = true;
+  const container = getElement("telegram-library");
+  container.textContent = "Загружаем подключение Telegram…";
+  void import("./telegram-check.ts").then(({ setupTelegramLibrary }) => {
+    setupTelegramLibrary((theme, name) => {
+      if (fileInput.disabled || wallpaperInput.disabled) {
+        throw new Error("Дождитесь завершения операции с файлом и откройте тему снова.");
+      }
+      openImportedTheme(theme, name);
+      myThemes.open = false;
+      themeStatus.tabIndex = -1;
+      themeStatus.focus();
+    });
+  }).catch(() => {
+    libraryLoading = false;
+    container.textContent = "Не удалось загрузить подключение Telegram. Откройте раздел заново.";
+  });
+}
+myThemes.addEventListener("toggle", loadLibrary);
+document.querySelector('a[href="#my-themes"]')?.addEventListener("click", () => { myThemes.open = true; });
+if (location.hash === "#my-themes") myThemes.open = true;
+
 fileInput.addEventListener("change", async () => {
   const file = fileInput.files?.[0];
   if (!file) {
@@ -366,13 +403,7 @@ fileInput.addEventListener("change", async () => {
   resetTheme.disabled = true;
   themeStatus.textContent = "Читаем файл темы…";
   try {
-    activeTheme = await readTheme(file, defaults);
-    wallpaperOverride = undefined;
-    currentPalette = activeTheme.palette;
-    showMetadata();
-    updatePreview();
-    updateCatalogEditor();
-    themeStatus.textContent = `Открыта тема «${file.name}».`;
+    openImportedTheme(await readTheme(file, defaults), file.name);
   } catch (error) {
     themeStatus.textContent = error instanceof Error ? error.message : "Не удалось открыть тему.";
   } finally {
