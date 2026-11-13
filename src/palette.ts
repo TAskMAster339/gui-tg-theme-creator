@@ -89,6 +89,22 @@ export class Palette {
     return new Palette(this.defaults, fields);
   }
 
+  toCloudText(): string {
+    const fields = new Map([...this.defaults, ...this.fields]);
+    const lines: string[] = [];
+    for (const key of cloudFields) {
+      const value = fields.get(key);
+      if (value !== undefined) {
+        lines.push(`${key}: ${value}`);
+        fields.delete(key);
+      }
+    }
+    for (const [key, value] of fields) {
+      lines.push(`${key}: ${value}`);
+    }
+    return lines.join("\n") + "\n";
+  }
+
   toThemeText(): string {
     const lines: string[] = [];
     const emitted = new Set<string>();

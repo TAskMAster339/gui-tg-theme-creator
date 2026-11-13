@@ -201,6 +201,31 @@ const fileInput = getElement<HTMLInputElement>("theme-file");
 const resetTheme = getElement<HTMLButtonElement>("reset-theme");
 const exportButton = getElement<HTMLButtonElement>("export-theme");
 const themeStatus = getElement("theme-status");
+const copyTheme = getElement<HTMLButtonElement>("copy-theme");
+const copyFallback = getElement("copy-theme-fallback");
+const copyText = getElement<HTMLTextAreaElement>("copy-theme-text");
+copyTheme.addEventListener("click", async () => {
+  const invalidColor = document.querySelector<HTMLInputElement>(".hex-input:invalid");
+  if (invalidColor) {
+    invalidColor.reportValidity();
+    return;
+  }
+  const text = currentPalette.toCloudText();
+  copyFallback.hidden = true;
+  try {
+    await navigator.clipboard.writeText(text);
+    themeStatus.textContent = "Палитра скопирована. Вставьте её в онлайн-редактор.";
+  } catch {
+    copyText.value = text;
+    copyFallback.hidden = false;
+    copyText.focus();
+    copyText.select();
+    themeStatus.textContent = "Браузер не дал доступ к буферу. Скопируйте выделенный текст вручную.";
+  }
+  if (currentWallpaper()) {
+    themeStatus.textContent += " Для локальных обоев скачайте файл .tdesktop-theme.";
+  }
+});
 const themeDetails = getElement<HTMLDetailsElement>("theme-details");
 const themeFields = getElement("theme-fields");
 const wallpaperInput = getElement<HTMLInputElement>("wallpaper-file");
@@ -293,6 +318,7 @@ fileInput.addEventListener("change", async () => {
   }
   fileInput.disabled = true;
   wallpaperInput.disabled = wallpaperTiled.disabled = wallpaperRemove.disabled = true;
+  copyTheme.disabled = true;
   exportButton.disabled = true;
   resetTheme.disabled = true;
   themeStatus.textContent = "Читаем файл темы…";
@@ -308,6 +334,7 @@ fileInput.addEventListener("change", async () => {
   } finally {
     fileInput.value = "";
     fileInput.disabled = false;
+    copyTheme.disabled = false;
     wallpaperInput.disabled = false;
     exportButton.disabled = false;
     showWallpaper();

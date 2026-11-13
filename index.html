@@ -31,8 +31,14 @@
           <input type="file" id="theme-file" accept=".tdesktop-theme,.tdesktop-palette,.zip,.txt">
           <button type="button" id="reset-theme" disabled>Базовая палитра</button>
           <button type="button" id="export-theme">Скачать .tdesktop-theme</button>
+          <button type="button" id="copy-theme">Скопировать палитру для онлайн-редактора</button>
+          <a href="https://themes.contest.com/theme/DjbP67xxLK7h95yj?format=tdesktop" target="_blank" rel="noopener">Открыть тему в онлайн-редакторе</a>
         </div>
         <p id="theme-status" role="status">Используется базовая палитра Telegram Desktop.</p>
+        <label id="copy-theme-fallback" hidden>
+          Текст палитры
+          <textarea id="copy-theme-text" rows="6" readonly></textarea>
+        </label>
         <details class="wallpaper-settings">
           <summary>Обои чата</summary>
           <div class="theme-actions">
