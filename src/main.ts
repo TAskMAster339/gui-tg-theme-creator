@@ -399,7 +399,14 @@ function loadLibrary() {
   });
 }
 myThemes.addEventListener("toggle", loadLibrary);
-document.querySelector('a[href="#my-themes"]')?.addEventListener("click", () => { myThemes.open = true; });
+for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#my-themes"]')) {
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    myThemes.open = true;
+    // Run after fragment navigation so the disclosure keeps keyboard focus.
+    requestAnimationFrame(() => myThemes.querySelector("summary")?.focus({ preventScroll: true }));
+  });
+}
 if (location.hash === "#my-themes") myThemes.open = true;
 
 fileInput.addEventListener("change", async () => {

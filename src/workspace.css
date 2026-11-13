@@ -200,6 +200,15 @@ article, .theme-controls, .cloud-metadata, .palette-catalog, .preview-frame {
   font-size: 1rem;
 }
 .theme-import:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-back {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding: .5rem .8rem;
+  color: var(--accent);
+  text-underline-offset: .2em;
+}
+.theme-back:hover { background: var(--paper); }
 .theme-import:hover { border-color: var(--accent); }
 .theme-import input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .theme-import:has(input:disabled) { opacity: .5; }
