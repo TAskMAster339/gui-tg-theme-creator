@@ -6,11 +6,17 @@ type SessionState = {
   account?: string;
 };
 
+type CloudTheme = { id: string; title: string; slug: string; owned: boolean };
+
 function element<T extends HTMLElement>(id: string) {
   return document.querySelector<T>(`#telegram-${id}`)!;
 }
 
-export async function setupTelegramSession(shortName: HTMLInputElement) {
+export async function setupTelegramSession(
+  shortName: HTMLInputElement,
+  draftName: HTMLInputElement,
+  exportDraft: () => Promise<Blob | undefined>,
+) {
   const section = element("session");
   const status = element("status");
   const result = element("result");
@@ -19,11 +25,24 @@ export async function setupTelegramSession(shortName: HTMLInputElement) {
   const password = element<HTMLInputElement>("password");
   const login = element<HTMLButtonElement>("login");
   const lookup = element<HTMLButtonElement>("lookup");
+  const update = element<HTMLButtonElement>("update");
+  const dialog = element<HTMLDialogElement>("update-dialog");
+  const target = element("update-target");
+  const renameOption = element("rename-option");
+  const rename = element<HTMLInputElement>("rename");
+  const renameLabel = element("rename-label");
   const logout = element<HTMLButtonElement>("logout");
   const confirm = form.querySelector("button")!;
   let state: SessionState;
   let pending = false;
   let refreshTimer: number | undefined;
+  let selection: { slug: string; theme: CloudTheme } | undefined;
+  let confirmation: { selection: NonNullable<typeof selection>; title: string } | undefined;
+
+  function selectTheme(next?: typeof selection) {
+    selection = next;
+    update.hidden = state?.phase !== "connected" || !next?.theme.owned;
+  }
 
   async function request<T>(path: string, options: RequestInit = {}) {
     const response = await fetch(`/api/telegram/${path}`, {
@@ -45,6 +64,7 @@ export async function setupTelegramSession(shortName: HTMLInputElement) {
     section.hidden = false;
     login.hidden = next.phase !== "idle";
     lookup.hidden = logout.hidden = next.phase !== "connected";
+    if (next.phase !== "connected") selectTheme();
     form.hidden = next.phase !== "password";
     const validQr = next.phase === "qr" && Boolean(next.expires && next.expires * 1000 > Date.now());
     qr.hidden = !validQr;
@@ -120,17 +140,68 @@ export async function setupTelegramSession(shortName: HTMLInputElement) {
   });
   lookup.addEventListener("click", () => {
     void act(lookup, async () => {
+      selectTheme();
       const slug = shortName.value.trim();
       if (!slug || !shortName.reportValidity()) {
         shortName.focus();
         result.textContent = "Укажите короткое имя темы.";
         return;
       }
-      const theme = await request<{ title: string; slug: string }>(`theme?slug=${encodeURIComponent(slug)}`);
-      result.textContent = `${theme.title} · ${theme.slug}`;
+      const theme = await request<CloudTheme>(`theme?slug=${encodeURIComponent(slug)}`);
+      if (shortName.value.trim() !== slug) return;
+      selectTheme({ slug, theme });
+      result.textContent = theme.owned ? `${theme.title} · ${theme.slug}`
+        : `${theme.title} · ${theme.slug}. Обновить тему может только её владелец.`;
     });
   });
-  shortName.addEventListener("input", () => { result.textContent = ""; });
+  shortName.addEventListener("input", () => {
+    selectTheme();
+    result.textContent = "";
+  });
+
+  update.addEventListener("click", () => {
+    if (pending || !selection) return;
+    const { slug, theme } = selection;
+    if (shortName.value.trim() !== slug) {
+      selectTheme();
+      result.textContent = "Проверьте выбранную тему заново.";
+      return;
+    }
+    const title = draftName.value.trim();
+    confirmation = { selection, title };
+    rename.checked = false;
+    renameOption.hidden = !title || title === theme.title;
+    renameLabel.textContent = `Переименовать в «${title}»`;
+    target.textContent = `${theme.title} · ${theme.slug}`;
+    dialog.returnValue = "";
+    dialog.showModal();
+  });
+  dialog.querySelector("form")!.addEventListener("submit", (event) => {
+    if ((event.submitter as HTMLButtonElement | null)?.value !== "update") return;
+    event.preventDefault();
+    dialog.close();
+    const confirmed = confirmation;
+    confirmation = undefined;
+    if (!confirmed || confirmed.selection !== selection) return;
+    const { slug, theme } = confirmed.selection;
+    if (shortName.value.trim() !== slug) return;
+    const params = new URLSearchParams({ slug, id: theme.id });
+    if (rename.checked) params.set("title", confirmed.title);
+    void act(update, async () => {
+      const file = await exportDraft();
+      if (!file) return;
+      selectTheme();
+      if (document.activeElement === document.body) lookup.focus();
+      result.textContent = "Отправляем файл темы в Telegram…";
+      const updated = await request<CloudTheme>(`theme?${params}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-tgtheme-tdesktop" },
+        body: file,
+      });
+      if (shortName.value.trim() === slug) selectTheme({ slug, theme: updated });
+      result.textContent = `Тема «${updated.title}» обновлена для Desktop · ${updated.slug}`;
+    });
+  });
 
   await refresh();
 }

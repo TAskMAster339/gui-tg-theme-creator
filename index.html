@@ -59,9 +59,24 @@
             <div class="theme-actions">
               <button type="button" id="telegram-login" hidden>Войти по QR-коду</button>
               <button type="button" id="telegram-lookup" hidden>Проверить тему в Telegram</button>
+              <button type="button" id="telegram-update" hidden>Обновить файл для Desktop</button>
               <button type="button" id="telegram-logout" hidden>Отключить Telegram</button>
             </div>
             <p id="telegram-result" role="status"></p>
+            <dialog id="telegram-update-dialog" aria-labelledby="telegram-update-title">
+              <h2 id="telegram-update-title">Обновить тему Telegram</h2>
+              <p id="telegram-update-target"></p>
+              <p>Текущая палитра и обои заменят файл темы для Telegram Desktop.</p>
+              <form method="dialog">
+                <label id="telegram-rename-option" hidden>
+                  <input type="checkbox" id="telegram-rename"> <span id="telegram-rename-label"></span>
+                </label>
+                <div class="theme-actions">
+                  <button value="cancel" autofocus>Отмена</button>
+                  <button value="update">Обновить тему</button>
+                </div>
+              </form>
+            </dialog>
           </section>
         </fieldset>
         <details class="wallpaper-settings">

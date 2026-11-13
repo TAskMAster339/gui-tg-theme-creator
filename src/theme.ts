@@ -112,8 +112,9 @@ export async function exportTheme(
   palette: Palette,
   imported?: ImportedTheme,
   wallpaper: Wallpaper | null | undefined = undefined,
+  options?: { includeDefaults?: boolean },
 ): Promise<Blob> {
-  const text = strToU8(palette.toThemeText());
+  const text = strToU8(palette.toThemeText(options));
   if (text.length > paletteLimit) {
     throw new Error("Палитра превышает 1 МиБ.");
   }

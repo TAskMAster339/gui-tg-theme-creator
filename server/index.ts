@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { preview } from "vite";
-import { TelegramSession } from "./session.ts";
+import { desktopThemeMime, TelegramSession, ThemeUpdateError } from "./session.ts";
 
 const host = "127.0.0.1";
 const port = 4174;
@@ -32,6 +32,21 @@ async function passwordFrom(request: IncomingMessage) {
   }
 }
 
+async function readThemeFile(request: IncomingMessage) {
+  if (request.headers["content-type"] !== desktopThemeMime) {
+    throw new ThemeUpdateError("Ожидается файл .tdesktop-theme.", 415);
+  }
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of request.iterator({ destroyOnReturn: false })) {
+    size += chunk.length;
+    if (size > 5 * 1024 * 1024) throw new ThemeUpdateError("Файл темы превышает 5 МиБ.", 413);
+    chunks.push(chunk);
+  }
+  if (!size) throw new ThemeUpdateError("Файл темы пуст.", 400);
+  return Buffer.concat(chunks, size);
+}
+
 async function api(request: IncomingMessage, response: ServerResponse) {
   // This custom header forces a preflight from another origin. We never enable CORS.
   if (request.headers["x-theme-editor"] !== "1" ||
@@ -53,6 +68,18 @@ async function api(request: IncomingMessage, response: ServerResponse) {
       const theme = await telegram.getTheme(slug);
       return theme ? json(response, 200, theme) : json(response, 409, { error: "Сначала войдите в Telegram." });
     }
+    if (request.method === "POST" && pathname === "/api/telegram/theme") {
+      const slug = searchParams.get("slug") ?? "";
+      const id = searchParams.get("id") ?? "";
+      const title = searchParams.get("title")?.trim();
+      if (!/^[A-Za-z0-9_]{1,128}$/.test(slug) || !/^-?\d{1,19}$/.test(id)) {
+        return json(response, 400, { error: "Сначала проверьте выбранную тему." });
+      }
+      if (title !== undefined && (!title || title.length > 128 || /[\r\n;]/.test(title))) {
+        return json(response, 400, { error: "Проверьте новое название темы." });
+      }
+      return json(response, 200, await telegram.updateTheme(slug, id, await readThemeFile(request), title));
+    }
     if (request.method === "POST" && pathname === "/api/telegram/login") {
       if (telegram.start()) return json(response, 202, telegram.state);
     } else if (request.method === "POST" && pathname === "/api/telegram/password") {
@@ -65,7 +92,8 @@ async function api(request: IncomingMessage, response: ServerResponse) {
       return json(response, 404, { error: "Действие не найдено." });
     }
     return json(response, 409, { error: "Действие недоступно в текущем состоянии." });
-  } catch {
+  } catch (error) {
+    if (error instanceof ThemeUpdateError) return json(response, error.status, { error: error.message });
     return json(response, 502, { error: "Telegram не выполнил запрос. Проверьте данные и попробуйте снова." });
   }
 }

@@ -118,10 +118,10 @@ export class Palette {
     return lines.join("\n") + "\n";
   }
 
-  toThemeText(): string {
+  toThemeText({ includeDefaults = false } = {}): string {
     const lines: string[] = [];
     const emitted = new Set<string>();
-    const fields = new Map(this.fields);
+    const fields = includeDefaults ? new Map([...this.defaults, ...this.fields]) : new Map(this.fields);
     // Telegram expects at least one color declaration in a usable palette.
     if (![...fields.keys()].some((key) => this.defaults.has(key))) {
       fields.set("windowBg", this.color("windowBg"));

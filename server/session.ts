@@ -3,6 +3,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { Api, Logger, TelegramClient } from "teleproto";
 import { StringSession } from "teleproto/sessions";
+import { CustomFile } from "teleproto/client/uploads";
 import QRCode from "qrcode";
 
 const profile = join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "gui-tg-theme-creator");
@@ -10,6 +11,20 @@ const sessionFile = join(profile, "telegram.session");
 const credentialsFile = join(profile, "telegram.json");
 
 type Credentials = { apiId: number; apiHash: string };
+export const desktopThemeMime = "application/x-tgtheme-tdesktop";
+
+export class ThemeUpdateError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function themeDetails(theme: Api.Theme) {
+  return { id: theme.id.toString(), title: theme.title, slug: theme.slug, owned: theme.creator === true };
+}
 type State =
   | { phase: "unconfigured" | "unavailable" | "idle" | "busy"; message?: string }
   | { phase: "qr"; image: string; expires: number }
@@ -39,6 +54,7 @@ export class TelegramSession {
   private credentials?: Credentials;
   private client?: TelegramClient;
   private acceptPassword?: (password: string) => void;
+  private updatingTheme = false;
 
   async restore() {
     try {
@@ -152,7 +168,7 @@ export class TelegramSession {
   }
 
   async logout() {
-    if (!this.client || this.state.phase !== "connected") return false;
+    if (!this.client || this.state.phase !== "connected" || this.updatingTheme) return false;
     const client = this.client;
     const connected = this.state;
     this.state = { phase: "busy", message: "Завершаем сессию…" };
@@ -176,11 +192,69 @@ export class TelegramSession {
 
   async getTheme(slug: string) {
     if (!this.client || this.state.phase !== "connected") return undefined;
-    const theme = await this.client.invoke(new Api.account.GetTheme({
+    return themeDetails(await this.findTheme(this.client, slug));
+  }
+
+  private async findTheme(client: TelegramClient, slug: string) {
+    const theme = await client.invoke(new Api.account.GetTheme({
       format: "tdesktop",
       theme: new Api.InputThemeSlug({ slug }),
     }));
     if (!(theme instanceof Api.Theme)) throw new Error("Missing theme");
-    return { title: theme.title, slug: theme.slug };
+    return theme;
+  }
+
+  async updateTheme(slug: string, expectedId: string, archive: Buffer, title?: string) {
+    const client = this.client;
+    if (!client || this.state.phase !== "connected") {
+      throw new ThemeUpdateError("Сначала войдите в Telegram.", 409);
+    }
+    if (this.updatingTheme) {
+      throw new ThemeUpdateError("Дождитесь завершения текущего обновления.", 409);
+    }
+    this.updatingTheme = true;
+    try {
+      const theme = await this.findTheme(client, slug);
+      if (theme.id.toString() !== expectedId) {
+        throw new ThemeUpdateError("Короткое имя теперь ведёт к другой теме. Проверьте тему заново.", 409);
+      }
+      if (!theme.creator) {
+        throw new ThemeUpdateError("Обновить тему может только её владелец.", 403);
+      }
+      const fileName = "theme.tdesktop-theme";
+      let document: Api.TypeDocument;
+      try {
+        const file = await client.uploadFile({
+          file: new CustomFile(fileName, archive.length, "", archive),
+          workers: 1,
+        });
+        document = await client.invoke(new Api.account.UploadTheme({ file, fileName, mimeType: desktopThemeMime }));
+      } catch {
+        throw new ThemeUpdateError("Не удалось загрузить файл темы. Проверьте подключение и повторите попытку.", 502);
+      }
+      if (!(document instanceof Api.Document)) {
+        throw new ThemeUpdateError("Telegram не принял файл темы.", 502);
+      }
+      try {
+        const updated = await client.invoke(new Api.account.UpdateTheme({
+          format: "tdesktop",
+          theme: new Api.InputTheme({ id: theme.id, accessHash: theme.accessHash }),
+          document: new Api.InputDocument({
+            id: document.id,
+            accessHash: document.accessHash,
+            fileReference: document.fileReference,
+          }),
+          title,
+        }));
+        if (updated instanceof Api.Theme && updated.id.toString() === expectedId) return themeDetails(updated);
+      } catch (error) {
+        if (rpcError(error) === "THEME_TITLE_INVALID") {
+          throw new ThemeUpdateError("Telegram отклонил новое название темы.", 400);
+        }
+      }
+      throw new ThemeUpdateError("Telegram не подтвердил обновление. Проверьте тему перед повторной попыткой.", 502);
+    } finally {
+      this.updatingTheme = false;
+    }
   }
 }

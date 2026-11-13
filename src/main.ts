@@ -388,15 +388,14 @@ fileInput.addEventListener("change", async () => {
   }
 });
 
-exportButton.addEventListener("click", async () => {
-  if (!validateMetadata()) {
-    return;
-  }
+function validateThemeExport() {
+  if (!validateMetadata()) return false;
   const invalidColor = document.querySelector<HTMLInputElement>(".hex-input:invalid");
-  if (invalidColor) {
-    invalidColor.reportValidity();
-    return;
-  }
+  return invalidColor?.reportValidity() ?? true;
+}
+
+exportButton.addEventListener("click", async () => {
+  if (!validateThemeExport()) return;
   exportButton.disabled = true;
   fileInput.disabled = true;
   const imported = activeTheme;
@@ -581,5 +580,12 @@ search.addEventListener("input", () => {
 });
 
 if (location.origin === "http://127.0.0.1:4174") {
-  void setupTelegramSession(getElement<HTMLInputElement>("cloud-shortname"));
+  void setupTelegramSession(
+    getElement<HTMLInputElement>("cloud-shortname"),
+    getElement<HTMLInputElement>("cloud-name"),
+    async () => {
+      if (!validateThemeExport()) return;
+      return exportTheme(currentPalette, activeTheme, wallpaperOverride, { includeDefaults: true });
+    },
+  );
 }
