@@ -1,0 +1,55 @@
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("./fonts/ibm-plex-sans-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("./fonts/ibm-plex-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Oswald"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("./fonts/oswald-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Oswald"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("./fonts/oswald-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root{--paper:#f7f3e8;--ink:#111;--obi:#e4004f;--line:#1116;--texture:url("./washi-fiber-texture.webp");font:16px/1.5 "IBM Plex Sans",sans-serif;color-scheme:light}
+:root[data-dark]{--paper:#111;--ink:#f7f3e8;--line:#f7f3e866;--texture:url("./washi-fiber-texture-dark.webp");color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;display:grid;grid-template-columns:12rem minmax(0,1fr);min-height:100vh;color:var(--ink);background:linear-gradient(color-mix(in srgb,var(--paper) 86%,transparent),color-mix(in srgb,var(--paper) 86%,transparent)),var(--texture) var(--paper)}
+a{color:inherit;text-underline-offset:.22em}
+button,input,select{font:inherit;color:inherit}
+button,select,.actions a,.import,input[type=search]{min-height:44px;border:1px solid currentColor;background:transparent;padding:.5rem .8rem}
+button,.import,select{cursor:pointer}
+button:hover,.actions a:hover,.import:hover{background:var(--ink);color:var(--paper)}
+:focus-visible,.import:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.rail{background:#ad003c;color:white;border-right:1px solid var(--obi);padding:2rem 1.25rem;display:flex;flex-direction:column;gap:2rem}
+.rail :focus-visible{outline-color:white}
+.brand,h1,h2,h3{font-family:Oswald,sans-serif;line-height:1.12;margin:0}
+.brand{font-size:1.8rem;text-transform:uppercase;text-decoration:none}
+.rail button{margin-top:auto}
+main{width:min(100%,78rem);padding:2rem clamp(1rem,5vw,5rem) 4rem}
+.demo,.heading,.actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.demo{font-size:.875rem;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:2rem}
+.heading{margin-bottom:1.5rem}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);text-transform:uppercase}
+h2{font-size:1.4rem;margin-bottom:1rem}
+.actions a{text-decoration:none}
+.actions .primary{background:var(--ink);color:var(--paper)}
+.import{position:relative}
+.import input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.search{display:grid;gap:.35rem;max-width:27rem;margin-bottom:1.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem}
+article{border:1px solid var(--line);padding:1rem;min-width:0}
+article h2{margin:.8rem 0 .35rem}
+article p{margin:0}
+.sample,.scene{background:var(--chat);color:var(--chat-ink);border:1px solid #5557}
+.sample{padding:1rem;min-height:8rem;display:grid;align-content:space-between;gap:.75rem}
+.sample span,.messages button{justify-self:end;background:var(--bubble);color:var(--bubble-ink);padding:.55rem .8rem;border-radius:.55rem}
+.workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(14rem,1fr);gap:1.5rem}
+#editor .heading{margin-top:1rem}
+.chat-title{border-bottom:1px solid #5557;padding:1rem;font-weight:600}
+.messages{display:grid;min-height:14rem;align-content:end;gap:1rem;padding:1rem}
+.messages p{margin:0;justify-self:start}
+.messages button:focus-visible{outline-color:var(--chat-ink)}
+.properties{border:1px solid var(--line);padding:1rem}
+.properties label{display:block}
+input[type=color]{height:44px;width:60px;vertical-align:middle;margin-right:.5rem}
+@media(max-width:740px){
+ body{display:block}
+ .rail{border-right:0;border-bottom:1px solid var(--obi);padding:.75rem 1rem;flex-direction:row;align-items:center;gap:1rem;flex-wrap:wrap}
+ .rail button{margin:0 0 0 auto}
+ .brand{font-size:1.15rem}
+ main{padding-top:1rem}
+ .workspace{grid-template-columns:1fr}
+}
