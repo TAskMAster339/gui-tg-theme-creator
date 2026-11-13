@@ -126,11 +126,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, help="Compare against the pinned colors.palette")
     parser.add_argument("--report", action="store_true", help="Print progress for every field as TSV")
+    parser.add_argument("--require-audit", action="store_true", help="Fail if any palette key still needs audit")
     args = parser.parse_args()
     try:
         palette, fields, progress, coverage, statuses = check_catalog(ROOT / "catalog", args.upstream)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
+
+    pending = Counter(
+        row["task"] for key, row in coverage.items()
+        if not progress[key]["mapped"] and key not in statuses
+    )
+    if args.require_audit and pending:
+        groups = ", ".join(f"{task}: {pending[task]}" for task in COVERAGE_TASKS if pending[task])
+        parser.exit(1, f"Palette keys still needing audit: {sum(pending.values())} ({groups})\n")
 
     if args.report:
         writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
@@ -144,7 +153,8 @@ def main():
                 counts["mapped"], counts["implemented"], counts["verified"],
                 coverage_row.get("task", "-"), counts["editable"],
                 coverage_row.get("comment", row.get("description", "-")),
-                status.get("status", "-"), status.get("source", "-"),
+                status.get("status", "audit-pending" if coverage_row and not counts["mapped"] else "-"),
+                status.get("source", "-"),
             ))
     else:
         print(f"OK: {len(palette)} palette keys, {len(fields)} additional fields")
@@ -157,6 +167,7 @@ def main():
                 group[stage] += progress[key][stage] > 0
         implemented = sum(group["implemented"] for group in totals.values())
         print(f"Preview coverage: {implemented}/{len(palette)} ({implemented / len(palette):.1%})")
+        print(f"Palette keys still needing audit: {sum(pending.values())}")
         print("task\tkeys\t" + "\t".join(stages))
         for task in COVERAGE_TASKS:
             group = totals[task]
