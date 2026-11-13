@@ -25,15 +25,32 @@
     <button type="submit">Подтвердить</button>
   </form>
   <section id="library" aria-labelledby="library-title" hidden>
-    <h2 id="library-title">Темы Telegram Desktop</h2>
-    <button id="refresh" type="button">Обновить список</button>
-    <button id="logout" type="button">Отключить Telegram</button>
-    <label for="theme-filter">Поиск темы</label>
-    <input id="theme-filter" type="search">
-    <form id="open-theme-link">
-      <label for="theme-link">Ссылка t.me/addtheme или короткое имя</label>
-      <input id="theme-link" type="text" required>
-      <button type="submit">Открыть по ссылке</button>
-    </form>
-    <ul id="themes"></ul>
+    <header class="library-heading">
+      <h2 id="library-title">Библиотека тем</h2>
+      <div class="library-actions">
+        <button id="refresh" type="button">Обновить</button>
+        <button id="logout" type="button">Отключить Telegram</button>
+      </div>
+    </header>
+    <div class="library-filters">
+      <label for="theme-filter">Поиск по названию или имени
+        <input id="theme-filter" type="search" placeholder="Найти тему">
+      </label>
+      <label for="theme-owner">Показать
+        <select id="theme-owner">
+          <option value="all">Все темы</option>
+          <option value="mine">Мои темы</option>
+          <option value="other">Темы других авторов</option>
+        </select>
+      </label>
+    </div>
+    <details class="library-link">
+      <summary>Открыть тему по ссылке</summary>
+      <form id="open-theme-link">
+        <label for="theme-link">Ссылка t.me/addtheme или короткое имя</label>
+        <input id="theme-link" type="text" required>
+        <button type="submit">Открыть</button>
+      </form>
+    </details>
+    <ul id="themes" class="library-grid"></ul>
   </section>

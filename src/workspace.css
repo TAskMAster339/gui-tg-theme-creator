@@ -71,3 +71,94 @@ article, .theme-controls, .cloud-metadata, .palette-catalog, .preview-frame {
   .topbar nav { flex-direction: row; flex-wrap: wrap; }
   .topbar button { margin: 0; }
 }
+
+#my-themes {
+  max-inline-size: none;
+  margin-block: 0 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+#my-themes > summary {
+  font: 600 1.35rem Oswald, system-ui, sans-serif;
+}
+#my-themes[open] > summary { margin-bottom: 1rem; }
+#telegram-library .library-heading,
+#telegram-library .library-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+#telegram-library .library-heading {
+  padding-block: .5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+#telegram-library .library-heading h2 {
+  font: 600 clamp(1.65rem, 3vw, 2.5rem)/1.1 Oswald, system-ui, sans-serif;
+}
+#telegram-library .library-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  max-width: 42rem;
+  margin-block: 1rem;
+}
+#telegram-library .library-filters label { margin: 0; }
+#telegram-library :is(input, select, button) {
+  min-height: 44px;
+  padding: .55rem .75rem;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--panel);
+}
+#telegram-library button:not(:disabled) { cursor: pointer; }
+#telegram-library button:not(:disabled):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#telegram-library .library-link { margin-block: .5rem 1rem; }
+#telegram-library .library-link form { max-width: 38rem; }
+#telegram-library .library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: .85rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#telegram-library .library-grid > li { min-width: 0; margin: 0; }
+#telegram-library .library-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .55rem;
+  height: 100%;
+  padding: 1rem;
+  background: var(--paper);
+}
+#telegram-library .library-card h3 {
+  margin: 0;
+  font: 600 1.4rem/1.15 Oswald, system-ui, sans-serif;
+  color: var(--ink);
+}
+#telegram-library .library-ownership {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+#telegram-library .library-slug {
+  color: var(--muted);
+  font-size: .85rem;
+  margin-bottom: .5rem;
+}
+#telegram-library .library-card button { margin-top: auto; }
+#telegram-library #status:not(:empty) { margin-block: 1rem; color: var(--muted); }
+#telegram-library:has(#library:not([hidden])) > :is(p:first-child, #telegram-api-help) { display: none; }
+@media (max-width: 520px) {
+  #telegram-library .library-filters { grid-template-columns: minmax(0, 1fr); }
+}
+
+#telegram-library [hidden] { display: none; }
+#telegram-library :is(#connect, #password-form) { max-inline-size: 32rem; }

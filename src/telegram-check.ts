@@ -26,6 +26,7 @@ export function setupTelegramLibrary(openInEditor?: (theme: ImportedTheme, name:
   const logout = document.querySelector<HTMLButtonElement>("#logout")!;
   const writeForm = document.querySelector<HTMLFormElement>("#write-theme");
   const diagnostics = document.querySelector<HTMLElement>("#telegram-diagnostics");
+  const owner = document.querySelector<HTMLSelectElement>("#theme-owner")!;
   const filter = document.querySelector<HTMLInputElement>("#theme-filter")!;
   const linkForm = document.querySelector<HTMLFormElement>("#open-theme-link")!;
   const linkInput = document.querySelector<HTMLInputElement>("#theme-link")!;
@@ -69,13 +70,26 @@ export function setupTelegramLibrary(openInEditor?: (theme: ImportedTheme, name:
     const result = await tg.call({ _: "account.getThemes", format: "tdesktop", hash: Long.ZERO });
     if (result._ !== "account.themes") throw new Error("Telegram не вернул список тем.");
     themes.replaceChildren();
-    for (const theme of result.themes) {
+    for (const theme of [...result.themes].sort((a, b) => Number(Boolean(b.creator)) - Number(Boolean(a.creator)))) {
       const row = document.createElement("li");
+      const card = document.createElement("article");
+      card.className = "library-card";
+      const label = document.createElement("p");
+      label.className = "library-ownership";
+      label.textContent = theme.creator ? "Моя тема" : "Другой автор";
+      const title = document.createElement("h3");
+      title.textContent = theme.title;
+      const slug = document.createElement("p");
+      slug.className = "library-slug";
+      slug.textContent = theme.slug;
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = openInEditor && !theme.creator ? `${theme.title} — открыть копию` : theme.title;
+      button.textContent = openInEditor && !theme.creator ? "Открыть копию" : "Открыть тему";
+      button.setAttribute("aria-label", `${button.textContent} «${theme.title}»`);
       row.dataset.search = `${theme.title} ${theme.slug}`.toLocaleLowerCase();
-      row.append(button, theme.creator ? " · Моя тема" : " · Чужая тема");
+      row.dataset.owner = theme.creator ? "mine" : "other";
+      card.append(label, title, slug, button);
+      row.append(card);
       button.addEventListener("click", () => void run(() => openTheme(tg, theme.slug)));
       themes.append(row);
     }
@@ -86,11 +100,12 @@ export function setupTelegramLibrary(openInEditor?: (theme: ImportedTheme, name:
     const query = filter.value.trim().toLocaleLowerCase();
     let count = 0;
     for (const row of themes.querySelectorAll("li")) {
-      row.hidden = !row.dataset.search?.includes(query);
+      row.hidden = !row.dataset.search?.includes(query) ||
+        (owner.value !== "all" && row.dataset.owner !== owner.value);
       count += Number(!row.hidden);
     }
     status.textContent = count ? `Тем найдено: ${count}.`
-      : query ? "По этому запросу тем нет." : "В Telegram нет тем для показа.";
+      : query || owner.value !== "all" ? "Подходящих тем нет." : "В Telegram нет тем для показа.";
   }
 
   async function openTheme(tg: TelegramClient, slug: string) {
@@ -119,6 +134,7 @@ export function setupTelegramLibrary(openInEditor?: (theme: ImportedTheme, name:
   }
 
   filter.addEventListener("input", filterThemes);
+  owner.addEventListener("change", filterThemes);
   linkForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const tg = client;
@@ -268,6 +284,7 @@ export function setupTelegramLibrary(openInEditor?: (theme: ImportedTheme, name:
     }
     if (diagnostics) diagnostics.hidden = true;
     filter.value = linkInput.value = "";
+    owner.value = "all";
     themes.replaceChildren();
     library.hidden = true;
     connect.hidden = false;
