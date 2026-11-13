@@ -38,7 +38,6 @@ function sourceUrl(source: string): string {
 }
 
 const state = getElement<HTMLSelectElement>("state");
-const chatRow = getElement("chat-row");
 const badgeState = getElement<HTMLSelectElement>("badge-state");
 for (const option of state.options) {
   badgeState.add(new Option(option.text, option.value));
@@ -62,11 +61,6 @@ const examples = [...document.querySelectorAll<HTMLElement>(".component-example"
 }));
 
 function updatePreview() {
-  const suffix = state.value.endsWith("active") ? "Active" : state.value.endsWith("hover") ? "Over" : "";
-  chatRow.style.backgroundColor = currentPalette.color(`dialogsBg${suffix}`);
-  chatRow.style.color = currentPalette.color(`dialogsNameFg${suffix}`);
-  chatRow.style.setProperty("--message-color", currentPalette.color(`dialogsTextFg${suffix}`));
-  chatRow.style.setProperty("--time-color", currentPalette.color(`dialogsDateFg${suffix}`));
   for (const example of examples) {
     for (const [property, control] of example.controls) {
       const color = currentPalette.color(control.key);
@@ -135,6 +129,15 @@ function renderControls(example: typeof examples[number]) {
     link.rel = "noopener";
     const { picker, hex } = createColorInputs(binding.key, binding.description);
     value.append(link, picker, hex);
+    const linkedComponents = new Set(catalogBindings
+      .filter(({ key }) => key === binding.key)
+      .map(({ component }) => component));
+    if (linkedComponents.size > 1) {
+      const usage = document.createElement("span");
+      usage.className = "shared-color";
+      usage.textContent = `Примеров с этим ключом: ${linkedComponents.size}`;
+      value.append(usage);
+    }
     example.properties.append(label, value);
     example.controls.set(binding.property, { key: binding.key, label, value, picker, hex });
   }

@@ -64,14 +64,14 @@
             <div class="preview-frame">
               <div class="chat-window">
                 <div class="chat-header"><span class="menu-icon" aria-hidden="true"></span>Чаты</div>
-                <div class="chat-row" id="chat-row">
+                <div class="chat-row" data-property="row-bg">
                   <div class="avatar" aria-hidden="true">С</div>
                   <div class="chat-text">
-                    <strong>Студия</strong>
-                    <span>Отправил новую версию</span>
+                    <strong data-property="name">Студия</strong>
+                    <span data-property="message">Отправил новую версию</span>
                   </div>
                   <div class="chat-meta">
-                    <time datetime="12:48">12:48</time>
+                    <time datetime="12:48" data-property="time">12:48</time>
                     <span id="unread-dot" data-property="background"></span>
                   </div>
                 </div>
@@ -94,6 +94,90 @@
           <section class="preview">
             <h3>Предпросмотр</h3>
             <div class="preview-frame"><div class="scene-row"><strong>Студия</strong><span class="badge" data-property="background"><span data-property="foreground">12</span></span></div></div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="active-button" aria-labelledby="active-button-title">
+        <header class="component-header">
+          <p>Основные цвета</p>
+          <h2 id="active-button-title">Основная кнопка</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="active-button-state">Состояние</label>
+            <select id="active-button-state">
+              <option value="normal">Обычная</option>
+              <option value="hover">При наведении</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame"><div class="primary-example" data-property="background"><span data-property="foreground">Сохранить</span></div></div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="chat-folder" aria-labelledby="chat-folder-title">
+        <header class="component-header">
+          <p>Список чатов</p>
+          <h2 id="chat-folder-title">Папка чатов</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="chat-folder-state">Состояние</label>
+            <select id="chat-folder-state">
+              <option value="normal">Обычная</option>
+              <option value="active">Открытая</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame"><div class="folder-example" data-property="background"><span data-property="foreground">Работа</span><span class="folder-badge" data-property="badge"><span data-property="count">5</span></span></div></div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="chat-archive" aria-labelledby="chat-archive-title">
+        <header class="component-header">
+          <p>Список чатов</p>
+          <h2 id="chat-archive-title">Архив</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="chat-archive-state">Состояние</label>
+            <select id="chat-archive-state">
+              <option value="normal">Обычный</option>
+              <option value="hover">При наведении</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame"><div class="archive-example" data-property="background"><span class="archive-avatar" data-property="avatar">↓</span><strong data-property="foreground">Архив</strong></div></div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="chat-search" aria-labelledby="chat-search-title">
+        <header class="component-header">
+          <p>Список чатов</p>
+          <h2 id="chat-search-title">Поле поиска</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="chat-search-state">Состояние</label>
+            <select id="chat-search-state">
+              <option value="normal">Без фокуса</option>
+              <option value="active">С фокусом</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame"><div class="search-example" data-property="border"><div class="search-field" data-property="background"><span data-property="foreground">Поиск</span></div></div></div>
           </section>
         </div>
       </article>

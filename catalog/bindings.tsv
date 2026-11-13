@@ -30,3 +30,51 @@ boxDividerBg	settings-divider	normal	background	Фон разделителя в
 boxBg	profile-button	normal	background	Основа фона кнопки без цветной обложки, непрозрачность 84%	Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp:3977	index.html	-
 historyTextInFg	reply	normal	text	Текст входящего сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:309	index.html	-
 historyTextInFg	comments	normal	text	Текст входящего сообщения	Telegram/SourceFiles/ui/chat/chat_style.cpp:309	index.html	-
+dialogsBg	unread-dot	normal	row-bg	Фон строки	Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp:2033	index.html	-
+dialogsNameFg	unread-dot	normal	name	Имя чата	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:1001	index.html	-
+dialogsTextFg	unread-dot	normal	message	Текст сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:359	index.html	-
+dialogsDateFg	unread-dot	normal	time	Время сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:102	index.html	-
+dialogsBg	unread-dot	muted	row-bg	Фон строки	Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp:2033	index.html	-
+dialogsNameFg	unread-dot	muted	name	Имя чата	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:1001	index.html	-
+dialogsTextFg	unread-dot	muted	message	Текст сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:359	index.html	-
+dialogsDateFg	unread-dot	muted	time	Время сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:102	index.html	-
+dialogsBgOver	unread-dot	hover	row-bg	Фон строки	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:471	index.html	-
+dialogsNameFgOver	unread-dot	hover	name	Имя чата	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:1000	index.html	-
+dialogsTextFgOver	unread-dot	hover	message	Текст сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:358	index.html	-
+dialogsDateFgOver	unread-dot	hover	time	Время сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:101	index.html	-
+dialogsBgOver	unread-dot	muted-hover	row-bg	Фон строки	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:471	index.html	-
+dialogsNameFgOver	unread-dot	muted-hover	name	Имя чата	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:1000	index.html	-
+dialogsTextFgOver	unread-dot	muted-hover	message	Текст сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:358	index.html	-
+dialogsDateFgOver	unread-dot	muted-hover	time	Время сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:101	index.html	-
+dialogsBgActive	unread-dot	active	row-bg	Фон строки	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:469	index.html	-
+dialogsNameFgActive	unread-dot	active	name	Имя чата	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:994	index.html	-
+dialogsTextFgActive	unread-dot	active	message	Текст сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:356	index.html	-
+dialogsDateFgActive	unread-dot	active	time	Время сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:99	index.html	-
+dialogsBgActive	unread-dot	muted-active	row-bg	Фон строки	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:469	index.html	-
+dialogsNameFgActive	unread-dot	muted-active	name	Имя чата	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:994	index.html	-
+dialogsTextFgActive	unread-dot	muted-active	message	Текст сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:356	index.html	-
+dialogsDateFgActive	unread-dot	muted-active	time	Время сообщения	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:99	index.html	-
+activeButtonBg	active-button	normal	background	Фон основной кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	active-button	normal	foreground	Надпись основной кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+activeButtonBgOver	active-button	hover	background	Фон основной кнопки	Telegram/lib_ui/ui/widgets/widgets.style:724	index.html	-
+activeButtonFgOver	active-button	hover	foreground	Надпись основной кнопки	Telegram/lib_ui/ui/widgets/widgets.style:720	index.html	-
+sideBarBg	chat-folder	normal	background	Фон папки	Telegram/lib_ui/ui/widgets/widgets.style:1530	index.html	-
+sideBarTextFg	chat-folder	normal	foreground	Название папки	Telegram/lib_ui/ui/widgets/widgets.style:1532	index.html	-
+sideBarBadgeBg	chat-folder	normal	badge	Фон счётчика папки	Telegram/lib_ui/ui/widgets/widgets.style:1534	index.html	-
+sideBarBadgeFg	chat-folder	normal	count	Цифры счётчика папки	Telegram/lib_ui/ui/widgets/widgets.style:1538	index.html	-
+sideBarBgActive	chat-folder	active	background	Фон папки	Telegram/lib_ui/ui/widgets/widgets.style:1531	index.html	-
+sideBarTextFgActive	chat-folder	active	foreground	Название папки	Telegram/lib_ui/ui/widgets/widgets.style:1533	index.html	-
+sideBarBadgeBgActive	chat-folder	active	badge	Фон счётчика папки	Telegram/lib_ui/ui/widgets/widgets.style:1535	index.html	-
+sideBarBadgeFg	chat-folder	active	count	Цифры счётчика папки	Telegram/lib_ui/ui/widgets/widgets.style:1538	index.html	-
+dialogsArchiveFg	chat-archive	normal	foreground	Название архива	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:998	index.html	-
+dialogsBg	chat-archive	normal	background	Фон строки архива	Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp:2033	index.html	-
+historyPeerArchiveUserpicBg	chat-archive	normal	avatar	Фон значка архива	Telegram/SourceFiles/data/data_folder.cpp:276	index.html	-
+dialogsArchiveFgOver	chat-archive	hover	foreground	Название архива	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:997	index.html	-
+dialogsBgOver	chat-archive	hover	background	Фон строки архива	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:471	index.html	-
+historyPeerArchiveUserpicBg	chat-archive	hover	avatar	Фон значка архива	Telegram/SourceFiles/data/data_folder.cpp:276	index.html	-
+filterInputInactiveBg	chat-search	normal	background	Фон поля поиска	Telegram/SourceFiles/dialogs/dialogs.style:315	index.html	-
+placeholderFg	chat-search	normal	foreground	Подсказка поиска	Telegram/SourceFiles/dialogs/dialogs.style:319	index.html	-
+filterInputInactiveBg	chat-search	normal	border	Граница поля поиска	Telegram/SourceFiles/dialogs/dialogs.style:327	index.html	-
+filterInputActiveBg	chat-search	active	background	Фон поля поиска	Telegram/SourceFiles/dialogs/dialogs.style:316	index.html	-
+placeholderFgActive	chat-search	active	foreground	Подсказка поиска	Telegram/SourceFiles/dialogs/dialogs.style:320	index.html	-
+windowBgRipple	chat-search	active	border	Граница поля поиска	Telegram/SourceFiles/dialogs/dialogs.style:328	index.html	-
