@@ -48,6 +48,21 @@
           <small id="cloud-shortname-help">Латинские буквы, цифры и подчёркивания. Для новой темы сначала создайте её на сайте.</small>
           <label for="cloud-wallpaper">Ссылка на облачные обои</label>
           <input id="cloud-wallpaper" type="text" inputmode="url" spellcheck="false" placeholder="t.me/bg/…" pattern="(?:https://)?t[.]me/bg/[^\s;]+">
+          <section id="telegram-session" aria-label="Подключение Telegram" hidden>
+            <p id="telegram-status" role="status"></p>
+            <img id="telegram-qr" alt="QR-код для входа в Telegram" width="240" height="240" hidden>
+            <form id="telegram-password-form" aria-label="Двухэтапная проверка Telegram" hidden>
+              <label for="telegram-password">Пароль двухэтапной проверки</label>
+              <input id="telegram-password" type="password" autocomplete="current-password" required>
+              <div class="theme-actions"><button type="submit">Подтвердить вход</button></div>
+            </form>
+            <div class="theme-actions">
+              <button type="button" id="telegram-login" hidden>Войти по QR-коду</button>
+              <button type="button" id="telegram-lookup" hidden>Проверить тему в Telegram</button>
+              <button type="button" id="telegram-logout" hidden>Отключить Telegram</button>
+            </div>
+            <p id="telegram-result" role="status"></p>
+          </section>
         </fieldset>
         <details class="wallpaper-settings">
           <summary>Обои чата</summary>

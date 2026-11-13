@@ -1,3 +1,4 @@
+import { setupTelegramSession } from "./telegram-session";
 import bindings from "../catalog/bindings.tsv?raw";
 import palette from "../catalog/palette.tsv?raw";
 import coverage from "../catalog/coverage.tsv?raw";
@@ -578,3 +579,7 @@ search.addEventListener("input", () => {
   }
   filterSearch();
 });
+
+if (location.origin === "http://127.0.0.1:4174") {
+  void setupTelegramSession(getElement<HTMLInputElement>("cloud-shortname"));
+}

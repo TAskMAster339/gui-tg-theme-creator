@@ -690,3 +690,14 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   font: inherit;
 }
 .cloud-metadata small { color: var(--muted); }
+
+#telegram-session {
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+#telegram-session p:empty { display: none; }
+#copy-theme-fallback[hidden] { display: none; }
+#telegram-session img { max-inline-size: 100%; block-size: auto; }
+#telegram-password-form label { display: block; }
+#telegram-password-form button { margin-block: 8px; }

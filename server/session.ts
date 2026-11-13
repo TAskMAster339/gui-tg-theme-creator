@@ -1,0 +1,186 @@
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { Api, Logger, TelegramClient } from "teleproto";
+import { StringSession } from "teleproto/sessions";
+import QRCode from "qrcode";
+
+const profile = join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "gui-tg-theme-creator");
+const sessionFile = join(profile, "telegram.session");
+const credentialsFile = join(profile, "telegram.json");
+
+type Credentials = { apiId: number; apiHash: string };
+type State =
+  | { phase: "unconfigured" | "unavailable" | "idle" | "busy"; message?: string }
+  | { phase: "qr"; image: string; expires: number }
+  | { phase: "password"; message?: string }
+  | { phase: "connected"; account: string };
+
+function rpcError(error: unknown): string {
+  return typeof error === "object" && error !== null && "errorMessage" in error
+    ? String(error.errorMessage) : "";
+}
+
+function createClient(credentials: Credentials, session = "") {
+  const logger = new Logger();
+  // RPC failures are reported through the API without logging request details.
+  logger.handler = () => {};
+  return new TelegramClient(new StringSession(session), credentials.apiId, credentials.apiHash, {
+    deviceModel: "Telegram Theme Editor",
+    connectionRetries: 2,
+    requestRetries: 2,
+    floodSleepThreshold: 0,
+    baseLogger: logger,
+  });
+}
+
+export class TelegramSession {
+  state: State = { phase: "busy", message: "Проверяем сохранённую сессию…" };
+  private credentials?: Credentials;
+  private client?: TelegramClient;
+  private acceptPassword?: (password: string) => void;
+
+  async restore() {
+    try {
+      const config: Credentials = JSON.parse(await readFile(credentialsFile, "utf8"));
+      if (!Number.isSafeInteger(config.apiId) || config.apiId <= 0 || config.apiId > 0x7fffffff ||
+          typeof config.apiHash !== "string" || !/^[a-f0-9]{32}$/i.test(config.apiHash)) {
+        throw new Error("Invalid API credentials");
+      }
+      this.credentials = config;
+    } catch {
+      this.state = { phase: "unconfigured" };
+      return;
+    }
+    let client: TelegramClient | undefined;
+    try {
+      const saved = await readFile(sessionFile, "utf8");
+      client = createClient(this.credentials, saved.trim());
+      await client.connect();
+      this.setAccount(await client.getMe());
+      this.client = client;
+    } catch (error) {
+      await client?.destroy().catch(() => {});
+      if (["AUTH_KEY_UNREGISTERED", "SESSION_REVOKED", "SESSION_EXPIRED"].includes(rpcError(error))) {
+        await rm(sessionFile, { force: true }).catch(() => {});
+        this.state = { phase: "idle", message: "Сессия завершена. Войдите снова." };
+      } else {
+        const absent = typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT";
+        this.state = absent ? { phase: "idle" } : {
+          phase: "unavailable",
+          message: "Не удалось восстановить сессию. Перезапустите сервис для повторной попытки.",
+        };
+      }
+    }
+  }
+
+  start() {
+    if (!this.credentials || this.state.phase !== "idle") return false;
+    this.state = { phase: "busy", message: "Запрашиваем QR-код…" };
+    void this.signIn(this.credentials);
+    return true;
+  }
+
+  private async signIn(credentials: Credentials) {
+    const client = createClient(credentials);
+    const abort = new AbortController();
+    const timeout = setTimeout(() => {
+      abort.abort();
+      this.acceptPassword?.("");
+    }, 5 * 60_000);
+    let incorrectPassword = false;
+    let user: Api.TypeUser | undefined;
+    try {
+      await client.connect();
+      user = await client.signInUserWithQrCode(credentials, {
+        abortSignal: abort.signal,
+        qrCode: async ({ token, expires }) => {
+          const image = await QRCode.toDataURL(`tg://login?token=${token.toString("base64url")}`, { width: 240 });
+          if (!abort.signal.aborted && ["qr", "busy"].includes(this.state.phase)) {
+            this.state = { phase: "qr", image, expires };
+          }
+        },
+        password: () => new Promise<string>((resolve) => {
+          if (abort.signal.aborted) {
+            resolve("");
+            return;
+          }
+          this.acceptPassword = resolve;
+          this.state = { phase: "password", message: incorrectPassword ? "Неверный пароль. Попробуйте ещё раз." : undefined };
+        }),
+        onError: async (error) => {
+          incorrectPassword = rpcError(error) === "PASSWORD_HASH_INVALID";
+          return abort.signal.aborted || !incorrectPassword;
+        },
+      });
+      await mkdir(profile, { recursive: true, mode: 0o700 });
+      const temporary = `${sessionFile}.${process.pid}.tmp`;
+      try {
+        await writeFile(temporary, client.session.save() as string, { mode: 0o600, flag: "wx" });
+        await rename(temporary, sessionFile);
+      } finally {
+        await rm(temporary, { force: true });
+      }
+      this.setAccount(user);
+      this.client = client;
+    } catch {
+      if (user) await client.invoke(new Api.auth.LogOut()).catch(() => {});
+      await client.destroy().catch(() => {});
+      this.state = {
+        phase: "idle",
+        message: abort.signal.aborted ? "Время входа истекло. Запросите новый QR-код." : "Не удалось войти в Telegram. Проверьте параметры API и подключение.",
+      };
+    } finally {
+      clearTimeout(timeout);
+      this.acceptPassword = undefined;
+    }
+  }
+
+  submitPassword(password: string) {
+    if (!this.acceptPassword || this.state.phase !== "password") return false;
+    const accept = this.acceptPassword;
+    this.acceptPassword = undefined;
+    this.state = { phase: "busy", message: "Проверяем пароль…" };
+    accept(password);
+    return true;
+  }
+
+  private setAccount(user: Api.TypeUser) {
+    if (!(user instanceof Api.User)) throw new Error("No account");
+    const name = [user.firstName, user.lastName].filter(Boolean).join(" ");
+    this.state = { phase: "connected", account: user.username ? `${name} (@${user.username})` : name || user.id.toString() };
+  }
+
+  async logout() {
+    if (!this.client || this.state.phase !== "connected") return false;
+    const client = this.client;
+    const connected = this.state;
+    this.state = { phase: "busy", message: "Завершаем сессию…" };
+    try {
+      await client.invoke(new Api.auth.LogOut());
+    } catch (error) {
+      if (!["AUTH_KEY_UNREGISTERED", "SESSION_REVOKED", "SESSION_EXPIRED"].includes(rpcError(error))) {
+        this.state = connected;
+        throw error;
+      }
+    }
+    this.client = undefined;
+    try {
+      await rm(sessionFile, { force: true });
+    } finally {
+      await client.destroy().catch(() => {});
+      this.state = { phase: "idle" };
+    }
+    return true;
+  }
+
+  async getTheme(slug: string) {
+    if (!this.client || this.state.phase !== "connected") return undefined;
+    const theme = await this.client.invoke(new Api.account.GetTheme({
+      format: "tdesktop",
+      theme: new Api.InputThemeSlug({ slug }),
+    }));
+    if (!(theme instanceof Api.Theme)) throw new Error("Missing theme");
+    return { title: theme.title, slug: theme.slug };
+  }
+}
