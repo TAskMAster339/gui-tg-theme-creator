@@ -8,6 +8,12 @@ type SessionState = {
 
 type CloudTheme = { id: string; title: string; slug: string; owned: boolean };
 
+class ResponseError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
+
 function element<T extends HTMLElement>(id: string) {
   return document.querySelector<T>(`#telegram-${id}`)!;
 }
@@ -26,6 +32,10 @@ export async function setupTelegramSession(
   const login = element<HTMLButtonElement>("login");
   const lookup = element<HTMLButtonElement>("lookup");
   const update = element<HTMLButtonElement>("update");
+  const publish = element<HTMLButtonElement>("publish");
+  const checkPublication = element<HTMLButtonElement>("publication-check");
+  const publishDialog = element<HTMLDialogElement>("publish-dialog");
+  const publicationLinks = element("publication-links");
   const dialog = element<HTMLDialogElement>("update-dialog");
   const target = element("update-target");
   const renameOption = element("rename-option");
@@ -38,6 +48,7 @@ export async function setupTelegramSession(
   let refreshTimer: number | undefined;
   let selection: { slug: string; theme: CloudTheme } | undefined;
   let confirmation: { selection: NonNullable<typeof selection>; title: string } | undefined;
+  let publication: URLSearchParams;
 
   function selectTheme(next?: typeof selection) {
     selection = next;
@@ -54,7 +65,7 @@ export async function setupTelegramSession(
       throw new Error("Локальный сервис Telegram недоступен.");
     }
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
+    if (!response.ok) throw new ResponseError(data.error, response.status);
     return data as T;
   }
 
@@ -64,6 +75,11 @@ export async function setupTelegramSession(
     section.hidden = false;
     login.hidden = next.phase !== "idle";
     lookup.hidden = logout.hidden = next.phase !== "connected";
+    publish.hidden = next.phase !== "connected";
+    if (next.phase !== "connected") {
+      checkPublication.hidden = true;
+      publicationLinks.hidden = true;
+    }
     if (next.phase !== "connected") selectTheme();
     form.hidden = next.phase !== "password";
     const validQr = next.phase === "qr" && Boolean(next.expires && next.expires * 1000 > Date.now());
@@ -200,6 +216,75 @@ export async function setupTelegramSession(
       });
       if (shortName.value.trim() === slug) selectTheme({ slug, theme: updated });
       result.textContent = `Тема «${updated.title}» обновлена для Desktop · ${updated.slug}`;
+    });
+  });
+
+  function showPublication(theme: CloudTheme) {
+    checkPublication.hidden = true;
+    shortName.value = theme.slug;
+    shortName.dispatchEvent(new Event("input"));
+    selectTheme({ slug: theme.slug, theme });
+    const slug = encodeURIComponent(theme.slug);
+    element<HTMLAnchorElement>("published-theme").href = `https://t.me/addtheme/${slug}`;
+    element<HTMLAnchorElement>("published-editor").href = `https://themes.contest.com/theme/${slug}?format=tdesktop`;
+    publicationLinks.hidden = false;
+    result.textContent = `Тема «${theme.title}» опубликована · ${theme.slug}`;
+  }
+
+  publish.addEventListener("click", () => {
+    if (pending) return;
+    if (!checkPublication.hidden) {
+      checkPublication.focus();
+      result.textContent = "Сначала проверьте результат предыдущей публикации.";
+      return;
+    }
+    const title = draftName.value.trim();
+    const slug = shortName.value.trim();
+    if (!draftName.reportValidity() || !shortName.reportValidity()) return;
+    if (!title || title.length > 128) {
+      draftName.focus();
+      result.textContent = "Введите название новой темы длиной до 128 символов.";
+      return;
+    }
+    publication = new URLSearchParams({ title, slug });
+    element("publish-target").textContent = slug
+      ? `«${title}» · ${slug}`
+      : `«${title}». Короткое имя назначит Telegram.`;
+    publishDialog.showModal();
+  });
+  publishDialog.querySelector("form")!.addEventListener("submit", (event) => {
+    if ((event.submitter as HTMLButtonElement | null)?.value !== "publish") return;
+    event.preventDefault();
+    publishDialog.close();
+    void act(publish, async () => {
+      const file = await exportDraft();
+      if (!file) return;
+      publicationLinks.hidden = true;
+      result.textContent = "Публикуем тему в Telegram…";
+      try {
+        const theme = await request<CloudTheme>(`publication?${publication}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-tgtheme-tdesktop" },
+          body: file,
+        });
+        showPublication(theme);
+      } catch (error) {
+        if (!(error instanceof ResponseError) || error.status === 425) {
+          checkPublication.hidden = false;
+          throw new Error("Результат публикации неизвестен. Нажмите «Проверить публикацию».");
+        }
+        throw error;
+      }
+    });
+  });
+  checkPublication.addEventListener("click", () => {
+    void act(checkPublication, async () => {
+      try {
+        showPublication(await request<CloudTheme>("publication/check", { method: "POST" }));
+      } catch (error) {
+        if (error instanceof ResponseError && error.status === 404) checkPublication.hidden = true;
+        throw error;
+      }
     });
   });
 

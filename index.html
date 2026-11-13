@@ -45,7 +45,7 @@
           <input id="cloud-name" type="text" pattern="[^;]*" title="Название без точки с запятой">
           <label for="cloud-shortname">Короткое имя</label>
           <input id="cloud-shortname" type="text" pattern="[A-Za-z0-9_]+" spellcheck="false" aria-describedby="cloud-shortname-help">
-          <small id="cloud-shortname-help">Латинские буквы, цифры и подчёркивания. Для новой темы сначала создайте её на сайте.</small>
+          <small id="cloud-shortname-help">Латинские буквы, цифры и подчёркивания. При публикации можно оставить поле пустым.</small>
           <label for="cloud-wallpaper">Ссылка на облачные обои</label>
           <input id="cloud-wallpaper" type="text" inputmode="url" spellcheck="false" placeholder="t.me/bg/…" pattern="(?:https://)?t[.]me/bg/[^\s;]+">
           <section id="telegram-session" aria-label="Подключение Telegram" hidden>
@@ -60,9 +60,23 @@
               <button type="button" id="telegram-login" hidden>Войти по QR-коду</button>
               <button type="button" id="telegram-lookup" hidden>Проверить тему в Telegram</button>
               <button type="button" id="telegram-update" hidden>Обновить файл для Desktop</button>
+              <button type="button" id="telegram-publish" hidden>Опубликовать новую тему</button>
+              <button type="button" id="telegram-publication-check" hidden>Проверить публикацию</button>
               <button type="button" id="telegram-logout" hidden>Отключить Telegram</button>
             </div>
             <p id="telegram-result" role="status"></p>
+            <p id="telegram-publication-links" hidden>
+              <a id="telegram-published-theme" target="_blank" rel="noopener">Открыть в Telegram</a>
+              · <a id="telegram-published-editor" target="_blank" rel="noopener">Открыть онлайн-редактор</a>
+            </p>
+            <dialog id="telegram-publish-dialog" aria-labelledby="telegram-publish-title">
+              <h2 id="telegram-publish-title">Опубликовать новую тему</h2>
+              <p id="telegram-publish-target"></p>
+              <form method="dialog" class="theme-actions">
+                <button value="cancel" autofocus>Отмена</button>
+                <button value="publish">Опубликовать</button>
+              </form>
+            </dialog>
             <dialog id="telegram-update-dialog" aria-labelledby="telegram-update-title">
               <h2 id="telegram-update-title">Обновить тему Telegram</h2>
               <p id="telegram-update-target"></p>

@@ -701,14 +701,14 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 #telegram-session img { max-inline-size: 100%; block-size: auto; }
 #telegram-password-form label { display: block; }
 #telegram-password-form button { margin-block: 8px; }
-#telegram-update-dialog {
+#telegram-session dialog {
   max-inline-size: min(28rem, calc(100% - 2rem));
   color: inherit;
   background: #181e28;
   border: 1px solid var(--border);
   border-radius: 8px;
 }
-#telegram-update-dialog::backdrop { background: #0009; }
-#telegram-update-dialog h2 { margin-top: 0; }
+#telegram-session dialog::backdrop { background: #0009; }
+#telegram-session dialog h2 { margin-top: 0; }
 #telegram-rename-option:not([hidden]) { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
 #telegram-rename-option input { width: auto; }

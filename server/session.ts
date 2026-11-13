@@ -2,6 +2,7 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { Api, Logger, TelegramClient } from "teleproto";
+import { RPCError } from "teleproto/errors";
 import { StringSession } from "teleproto/sessions";
 import { CustomFile } from "teleproto/client/uploads";
 import QRCode from "qrcode";
@@ -36,6 +37,15 @@ function rpcError(error: unknown): string {
     ? String(error.errorMessage) : "";
 }
 
+function rejectedRequest(error: unknown) {
+  return error instanceof RPCError && [400, 401, 403, 404, 406, 420, 429].includes(error.code ?? 0);
+}
+
+function errorCodeSuffix(error: unknown) {
+  const code = rpcError(error);
+  return /^[A-Z][A-Z0-9_]{0,79}$/.test(code) ? ` (${code})` : "";
+}
+
 function createClient(credentials: Credentials, session = "") {
   const logger = new Logger();
   // RPC failures are reported through the API without logging request details.
@@ -55,6 +65,8 @@ export class TelegramSession {
   private client?: TelegramClient;
   private acceptPassword?: (password: string) => void;
   private updatingTheme = false;
+  private pendingPublication?: { documentId: string; title: string };
+  private lastPublication?: ReturnType<typeof themeDetails>;
 
   async restore() {
     try {
@@ -181,6 +193,8 @@ export class TelegramSession {
       }
     }
     this.client = undefined;
+    this.pendingPublication = undefined;
+    this.lastPublication = undefined;
     try {
       await rm(sessionFile, { force: true });
     } finally {
@@ -204,6 +218,106 @@ export class TelegramSession {
     return theme;
   }
 
+  private async uploadTheme(client: TelegramClient, archive: Buffer) {
+    const fileName = "theme.tdesktop-theme";
+    let document: Api.TypeDocument;
+    try {
+      const file = await client.uploadFile({
+        file: new CustomFile(fileName, archive.length, "", archive),
+        workers: 1,
+      });
+      document = await client.invoke(new Api.account.UploadTheme({ file, fileName, mimeType: desktopThemeMime }));
+    } catch (error) {
+      if (rejectedRequest(error)) {
+        throw new ThemeUpdateError(`Telegram отклонил загрузку файла темы${errorCodeSuffix(error)}.`, 400);
+      }
+      throw new ThemeUpdateError("Не удалось загрузить файл темы. Проверьте подключение и повторите попытку.", 502);
+    }
+    if (!(document instanceof Api.Document)) {
+      throw new ThemeUpdateError("Telegram не принял файл темы.", 502);
+    }
+    return new Api.InputDocument({
+      id: document.id,
+      accessHash: document.accessHash,
+      fileReference: document.fileReference,
+    });
+  }
+
+  private async recoverPublication(client: TelegramClient) {
+    const pending = this.pendingPublication;
+    if (!pending) return undefined;
+    try {
+      const list = await client.api.account.getThemes({ format: "tdesktop", hash: 0n }, { timeout: 10_000 });
+      if (list instanceof Api.account.Themes) {
+        for (const theme of list.themes) {
+          if (theme instanceof Api.Theme && theme.creator && theme.document instanceof Api.Document &&
+              theme.document.id.toString() === pending.documentId) {
+            this.pendingPublication = undefined;
+            return this.lastPublication = themeDetails(theme);
+          }
+        }
+      }
+    } catch {
+      // A failed lookup leaves the original publication unresolved.
+    }
+    throw new ThemeUpdateError(
+      `Telegram не подтвердил публикацию «${pending.title}». Нажмите «Проверить публикацию», чтобы снова поискать тему.`, 425,
+    );
+  }
+
+  async createTheme(slug: string, title: string, archive?: Buffer) {
+    const client = this.client;
+    if (!client || this.state.phase !== "connected") {
+      throw new ThemeUpdateError("Сначала войдите в Telegram.", 409);
+    }
+    if (this.updatingTheme) {
+      throw new ThemeUpdateError("Дождитесь завершения текущей операции с темой.", 409);
+    }
+    this.updatingTheme = true;
+    try {
+      if (this.pendingPublication) {
+        if (!archive) return await this.recoverPublication(client);
+        throw new ThemeUpdateError("Сначала проверьте предыдущую публикацию.", 425);
+      }
+      if (!archive) {
+        if (this.lastPublication) return this.lastPublication;
+        throw new ThemeUpdateError("Нет публикации, ожидающей проверки.", 404);
+      }
+      this.lastPublication = undefined;
+      const document = await this.uploadTheme(client, archive);
+      this.pendingPublication = { documentId: document.id.toString(), title };
+      try {
+        const created = await client.invoke(new Api.account.CreateTheme({ slug, title, document }), undefined, {
+          maxRetryCount: 0,
+          timeout: 30_000,
+        });
+        if (created instanceof Api.Theme) {
+          this.pendingPublication = undefined;
+          return this.lastPublication = themeDetails(created);
+        }
+      } catch (error) {
+        const code = rpcError(error);
+        if (["THEME_SLUG_OCCUPIED", "SLUG_OCCUPIED"].includes(code)) {
+          this.pendingPublication = undefined;
+          throw new ThemeUpdateError("Короткое имя уже занято. Выберите другое или оставьте поле пустым.", 409);
+        }
+        if (["THEME_TITLE_INVALID", "THEME_SLUG_INVALID", "SLUG_INVALID", "THEME_MIME_INVALID", "THEME_FILE_INVALID"].includes(code)) {
+          this.pendingPublication = undefined;
+          const field = code === "THEME_TITLE_INVALID" ? "название темы"
+            : code.endsWith("SLUG_INVALID") ? "короткое имя" : "файл темы";
+          throw new ThemeUpdateError(`Telegram отклонил ${field}${errorCodeSuffix(error)}.`, 400);
+        }
+        if (rejectedRequest(error)) {
+          this.pendingPublication = undefined;
+          throw new ThemeUpdateError(`Telegram отклонил создание темы${errorCodeSuffix(error)}.`, 400);
+        }
+      }
+      return await this.recoverPublication(client);
+    } finally {
+      this.updatingTheme = false;
+    }
+  }
+
   async updateTheme(slug: string, expectedId: string, archive: Buffer, title?: string) {
     const client = this.client;
     if (!client || this.state.phase !== "connected") {
@@ -221,29 +335,12 @@ export class TelegramSession {
       if (!theme.creator) {
         throw new ThemeUpdateError("Обновить тему может только её владелец.", 403);
       }
-      const fileName = "theme.tdesktop-theme";
-      let document: Api.TypeDocument;
-      try {
-        const file = await client.uploadFile({
-          file: new CustomFile(fileName, archive.length, "", archive),
-          workers: 1,
-        });
-        document = await client.invoke(new Api.account.UploadTheme({ file, fileName, mimeType: desktopThemeMime }));
-      } catch {
-        throw new ThemeUpdateError("Не удалось загрузить файл темы. Проверьте подключение и повторите попытку.", 502);
-      }
-      if (!(document instanceof Api.Document)) {
-        throw new ThemeUpdateError("Telegram не принял файл темы.", 502);
-      }
+      const document = await this.uploadTheme(client, archive);
       try {
         const updated = await client.invoke(new Api.account.UpdateTheme({
           format: "tdesktop",
           theme: new Api.InputTheme({ id: theme.id, accessHash: theme.accessHash }),
-          document: new Api.InputDocument({
-            id: document.id,
-            accessHash: document.accessHash,
-            fileReference: document.fileReference,
-          }),
+          document,
           title,
         }));
         if (updated instanceof Api.Theme && updated.id.toString() === expectedId) return themeDetails(updated);

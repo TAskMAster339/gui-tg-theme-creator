@@ -80,6 +80,17 @@ async function api(request: IncomingMessage, response: ServerResponse) {
       }
       return json(response, 200, await telegram.updateTheme(slug, id, await readThemeFile(request), title));
     }
+    if (request.method === "POST" && pathname === "/api/telegram/publication") {
+      const slug = searchParams.get("slug") ?? "";
+      const title = searchParams.get("title")?.trim() ?? "";
+      if (!/^[A-Za-z0-9_]{0,128}$/.test(slug) || !title || title.length > 128 || /[\r\n;]/.test(title)) {
+        return json(response, 400, { error: "Проверьте название и короткое имя новой темы." });
+      }
+      return json(response, 200, await telegram.createTheme(slug, title, await readThemeFile(request)));
+    }
+    if (request.method === "POST" && pathname === "/api/telegram/publication/check") {
+      return json(response, 200, await telegram.createTheme("", ""));
+    }
     if (request.method === "POST" && pathname === "/api/telegram/login") {
       if (telegram.start()) return json(response, 202, telegram.state);
     } else if (request.method === "POST" && pathname === "/api/telegram/password") {
