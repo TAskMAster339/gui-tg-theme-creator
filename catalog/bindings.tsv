@@ -278,3 +278,31 @@ trayCounterBg	tray-counter	normal	background	Фон счётчика	Telegram/So
 trayCounterFg	tray-counter	normal	foreground	Цифры счётчика	Telegram/SourceFiles/platform/linux/tray_linux.cpp:212	index.html	-
 trayCounterBgMute	tray-counter	muted	background	Фон счётчика	Telegram/SourceFiles/platform/linux/tray_linux.cpp:211	index.html	-
 trayCounterFg	tray-counter	muted	foreground	Цифры счётчика	Telegram/SourceFiles/platform/linux/tray_linux.cpp:212	index.html	-
+titleButtonBg	windows-title-controls	inactive	regular-bg	Фон кнопки «свернуть, развернуть или восстановить» в рамке Telegram на Windows, неактивное окно	Telegram/lib_ui/ui/widgets/widgets.style:1594	-	-
+titleButtonFg	windows-title-controls	inactive	regular-fg	Значок кнопки «свернуть, развернуть или восстановить» в рамке Telegram на Windows, неактивное окно	Telegram/lib_ui/ui/widgets/widgets.style:1595	-	-
+titleButtonCloseBg	windows-title-controls	inactive	close-bg	Фон кнопки «закрыть» в рамке Telegram на Windows, неактивное окно	Telegram/lib_ui/ui/widgets/widgets.style:1646	-	-
+titleButtonCloseFg	windows-title-controls	inactive	close-fg	Значок кнопки «закрыть» в рамке Telegram на Windows, неактивное окно	Telegram/lib_ui/ui/widgets/widgets.style:1647	-	-
+titleButtonBgOver	windows-title-controls	inactive-hover	regular-bg	Фон кнопки «свернуть, развернуть или восстановить» в рамке Telegram на Windows, наведение в неактивном окне	Telegram/lib_ui/ui/widgets/widgets.style:1598	-	-
+titleButtonFgOver	windows-title-controls	inactive-hover	regular-fg	Значок кнопки «свернуть, развернуть или восстановить» в рамке Telegram на Windows, наведение в неактивном окне	Telegram/lib_ui/ui/widgets/widgets.style:1599	-	-
+titleButtonCloseBgOver	windows-title-controls	inactive-hover	close-bg	Фон кнопки «закрыть» в рамке Telegram на Windows, наведение в неактивном окне	Telegram/lib_ui/ui/widgets/widgets.style:1650	-	-
+titleButtonCloseFgOver	windows-title-controls	inactive-hover	close-fg	Значок кнопки «закрыть» в рамке Telegram на Windows, наведение в неактивном окне	Telegram/lib_ui/ui/widgets/widgets.style:1651	-	-
+titleButtonBgActive	windows-title-controls	active	regular-bg	Фон кнопки «свернуть, развернуть или восстановить» в рамке Telegram на Windows, активное окно	Telegram/lib_ui/ui/widgets/widgets.style:1603	-	-
+titleButtonFgActive	windows-title-controls	active	regular-fg	Значок кнопки «свернуть, развернуть или восстановить» в рамке Telegram на Windows, активное окно	Telegram/lib_ui/ui/widgets/widgets.style:1604	-	-
+titleButtonCloseBgActive	windows-title-controls	active	close-bg	Фон кнопки «закрыть» в рамке Telegram на Windows, активное окно	Telegram/lib_ui/ui/widgets/widgets.style:1655	-	-
+titleButtonCloseFgActive	windows-title-controls	active	close-fg	Значок кнопки «закрыть» в рамке Telegram на Windows, активное окно	Telegram/lib_ui/ui/widgets/widgets.style:1656	-	-
+titleButtonBgActiveOver	windows-title-controls	active-hover	regular-bg	Фон кнопки «свернуть, развернуть или восстановить» в рамке Telegram на Windows, наведение в активном окне	Telegram/lib_ui/ui/widgets/widgets.style:1607	-	-
+titleButtonFgActiveOver	windows-title-controls	active-hover	regular-fg	Значок кнопки «свернуть, развернуть или восстановить» в рамке Telegram на Windows, наведение в активном окне	Telegram/lib_ui/ui/widgets/widgets.style:1608	-	-
+titleButtonCloseBgActiveOver	windows-title-controls	active-hover	close-bg	Фон кнопки «закрыть» в рамке Telegram на Windows, наведение в активном окне	Telegram/lib_ui/ui/widgets/widgets.style:1659	-	-
+titleButtonCloseFgActiveOver	windows-title-controls	active-hover	close-fg	Значок кнопки «закрыть» в рамке Telegram на Windows, наведение в активном окне	Telegram/lib_ui/ui/widgets/widgets.style:1660	-	-
+titleFg	windows-title-text	inactive	foreground	Цвет заголовка в неактивном окне на Windows 11 и новее, передаётся в DWM	Telegram/lib_ui/ui/platform/win/ui_window_win.cpp:880	-	-
+titleFg	mac-title-text	inactive	foreground	Цвет заголовка в неактивном окне на macOS, когда заголовок рисует Telegram	Telegram/lib_ui/ui/platform/mac/ui_window_title_mac.mm:124	-	-
+titleFgActive	windows-title-text	active	foreground	Цвет заголовка в активном окне на Windows 11 и новее, передаётся в DWM	Telegram/lib_ui/ui/platform/win/ui_window_win.cpp:879	-	-
+titleFgActive	mac-title-text	active	foreground	Цвет заголовка в активном окне на macOS, когда заголовок рисует Telegram	Telegram/lib_ui/ui/platform/mac/ui_window_title_mac.mm:124	-	-
+trayCounterBg	mac-tray-counter	normal	background	Фон счётчика в строке меню macOS, есть незаглушённые непрочитанные	Telegram/SourceFiles/platform/mac/tray_mac.mm:208	-	-
+trayCounterFg	mac-tray-counter	normal	foreground	Цифры счётчика в строке меню macOS, есть незаглушённые непрочитанные	Telegram/SourceFiles/platform/mac/tray_mac.mm:208	-	-
+trayCounterBgMute	mac-tray-counter	muted-light	background	Фон счётчика в строке меню macOS, все непрочитанные заглушены, светлое оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:208	-	-
+trayCounterFg	mac-tray-counter	muted-light	foreground	Цифры счётчика в строке меню macOS, все непрочитанные заглушены, светлое оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:208	-	-
+trayCounterBgMute	mac-tray-counter	muted-dark	background	Фон счётчика в строке меню macOS, все непрочитанные заглушены, тёмное оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:207	-	-
+trayCounterFgMacInvert	mac-tray-counter	muted-dark	foreground	Цифры счётчика в строке меню macOS, все непрочитанные заглушены, тёмное оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:207	-	-
+trayCounterBgMacInvert	mac-tray-counter	pressed	background	Фон счётчика в строке меню macOS, значок нажат	Telegram/SourceFiles/platform/mac/tray_mac.mm:209	-	-
+trayCounterFgMacInvert	mac-tray-counter	pressed	foreground	Цифры счётчика в строке меню macOS, значок нажат	Telegram/SourceFiles/platform/mac/tray_mac.mm:209	-	-
