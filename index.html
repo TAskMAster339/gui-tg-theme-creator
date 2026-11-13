@@ -551,6 +551,12 @@
         <div class="columns">
           <section class="properties">
             <h3>Свойства</h3>
+            <label for="menu-action-state">Состояние</label>
+            <select id="menu-action-state">
+              <option value="normal">Обычное</option>
+              <option value="hover">При наведении</option>
+              <option value="disabled">Недоступно</option>
+            </select>
             <dl class="binding-properties"></dl>
           </section>
           <section class="preview">
@@ -603,7 +609,135 @@
           </section>
           <section class="preview">
             <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="profile-example"><strong>Студия</strong><span class="profile-action" data-property="background">Вступить</span></div></div>
+            <div class="preview-frame profile-previews">
+              <div class="profile-example">
+                <p>Без цветной обложки</p>
+                <strong>Студия</strong>
+                <span class="profile-action" data-property="background">Вступить</span>
+              </div>
+              <div class="profile-example profile-colored">
+                <p>С цветной обложкой</p>
+                <strong>Студия</strong>
+                <span class="profile-action">Вступить</span>
+              </div>
+            </div>
+            <p class="preview-note">С цветной обложкой Telegram вычисляет фон кнопки из цвета обложки и подбирает цвет текста. Здесь показан пример с фиксированной обложкой. Название и действие зависят от профиля и подписки.</p>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="settings-action" aria-labelledby="settings-action-title">
+        <header class="component-header">
+          <p>Настройки</p>
+          <h2 id="settings-action-title">Пункт настроек</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="settings-action-state">Состояние</label>
+            <select id="settings-action-state">
+              <option value="normal">Обычный</option>
+              <option value="hover">При наведении</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="menu-item" data-property="background">
+                <span data-property="foreground">Конфиденциальность</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="confirm-dialog" aria-labelledby="confirm-dialog-title">
+        <header class="component-header">
+          <p>Диалоговые окна</p>
+          <h2 id="confirm-dialog-title">Окно подтверждения</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="dialog-scene" data-property="overlay">
+                <div class="panel-example" data-property="background">
+                  <strong class="panel-title" data-property="title">Удалить черновик?</strong>
+                  <p data-property="text">Черновик будет удалён.</p>
+                  <div class="dialog-actions">
+                    <span data-property="cancel">Отмена</span>
+                    <span class="dialog-danger" data-property="confirm">Удалить</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="login-screen" aria-labelledby="login-screen-title">
+        <header class="component-header">
+          <p>Вход и блокировка</p>
+          <h2 id="login-screen-title">Экран входа</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="login-screen-state">Состояние</label>
+            <select id="login-screen-state">
+              <option value="normal">Обычное поле</option>
+              <option value="focus">Поле в фокусе</option>
+              <option value="error">Ошибка ввода</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="panel-example" data-property="background">
+                <strong class="panel-title" data-property="title">Ваш номер телефона</strong>
+                <p class="panel-description" data-property="description">Укажите номер телефона.</p>
+                <div class="example-field" data-property="field-bg">
+                  <span data-property="field-text">+1 202 555 0100</span>
+                  <span class="example-field-line" data-property="border"></span>
+                </div>
+                <span class="example-action" data-property="action"><span data-property="action-text">Далее</span></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article class="component-example" data-component="lock-screen" aria-labelledby="lock-screen-title">
+        <header class="component-header">
+          <p>Вход и блокировка</p>
+          <h2 id="lock-screen-title">Экран блокировки</h2>
+        </header>
+        <div class="columns">
+          <section class="properties">
+            <h3>Свойства</h3>
+            <label for="lock-screen-state">Состояние</label>
+            <select id="lock-screen-state">
+              <option value="normal">Обычное поле</option>
+              <option value="focus">Поле в фокусе</option>
+              <option value="error">Ошибка ввода</option>
+            </select>
+            <dl class="binding-properties"></dl>
+          </section>
+          <section class="preview">
+            <h3>Предпросмотр</h3>
+            <div class="preview-frame">
+              <div class="panel-example" data-property="background">
+                <strong class="panel-title" data-property="title">Введите код-пароль</strong>
+                <div class="example-field" data-property="field-bg">
+                  <span data-property="field-text">••••</span>
+                  <span class="example-field-line" data-property="border"></span>
+                </div>
+                <p class="panel-error" data-property="error">Неверный код-пароль</p>
+                <span class="example-action" data-property="action"><span data-property="action-text">Разблокировать</span></span>
+              </div>
+            </div>
           </section>
         </div>
       </article>

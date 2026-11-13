@@ -175,3 +175,63 @@ msgServiceFg	bot-keyboard	normal	text	Текст обычной кнопки	Tel
 botKbInlinePrimaryBg	bot-keyboard	normal	primary	Фон основной кнопки	Telegram/SourceFiles/history/view/history_view_element.cpp:249	index.html	-
 botKbInlineSuccessBg	bot-keyboard	normal	success	Фон кнопки подтверждения	Telegram/SourceFiles/history/view/history_view_element.cpp:252	index.html	-
 botKbInlineDangerBg	bot-keyboard	normal	danger	Фон кнопки отмены	Telegram/SourceFiles/history/view/history_view_element.cpp:251	index.html	-
+windowBgOver	menu-action	hover	background	Фон пункта меню	Telegram/lib_ui/ui/widgets/widgets.style:961	index.html	-
+windowFgOver	menu-action	hover	foreground	Текст пункта меню	Telegram/lib_ui/ui/widgets/widgets.style:963	index.html	-
+windowBg	menu-action	disabled	background	Фон пункта меню	Telegram/lib_ui/ui/widgets/widgets.style:960	index.html	-
+menuFgDisabled	menu-action	disabled	foreground	Текст пункта меню	Telegram/lib_ui/ui/widgets/widgets.style:964	index.html	-
+windowBg	settings-action	normal	background	Фон пункта	Telegram/lib_ui/ui/widgets/widgets.style:1513	index.html	-
+windowBoldFg	settings-action	normal	foreground	Название пункта	Telegram/lib_ui/ui/widgets/widgets.style:1511	index.html	-
+windowBgOver	settings-action	hover	background	Фон пункта	Telegram/lib_ui/ui/widgets/widgets.style:1514	index.html	-
+windowBoldFgOver	settings-action	hover	foreground	Название пункта	Telegram/lib_ui/ui/widgets/widgets.style:1512	index.html	-
+layerBg	confirm-dialog	normal	overlay	Затемнение за окном	Telegram/lib_ui/ui/layers/layer_widget.cpp:311	index.html	-
+boxBg	confirm-dialog	normal	background	Фон диалогового окна	Telegram/lib_ui/ui/layers/layers.style:129	index.html	-
+boxTitleFg	confirm-dialog	normal	title	Заголовок	Telegram/lib_ui/ui/layers/layers.style:75	index.html	-
+windowFg	confirm-dialog	normal	text	Текст диалога	Telegram/lib_ui/ui/widgets/widgets.style:667	index.html	-
+lightButtonFg	confirm-dialog	normal	cancel	Текст кнопки отмены	Telegram/lib_ui/ui/widgets/widgets.style:754	index.html	-
+attentionButtonFg	confirm-dialog	normal	confirm	Текст кнопки удаления	Telegram/lib_ui/ui/layers/layers.style:56	index.html	-
+windowBg	login-screen	normal	background	Фон экрана	Telegram/SourceFiles/intro/intro_widget.cpp:809	index.html	-
+introTitleFg	login-screen	normal	title	Заголовок	Telegram/SourceFiles/intro/intro.style:49	index.html	-
+windowBg	login-screen	normal	field-bg	Фон поля	Telegram/lib_ui/ui/widgets/widgets.style:1029	index.html	-
+windowFg	login-screen	normal	field-text	Текст поля	Telegram/lib_ui/ui/widgets/widgets.style:1031	index.html	-
+activeButtonBg	login-screen	normal	action	Фон кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	login-screen	normal	action-text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+introDescriptionFg	login-screen	normal	description	Подсказка	Telegram/SourceFiles/intro/intro.style:57	index.html	-
+inputBorderFg	login-screen	normal	border	Линия поля	Telegram/lib_ui/ui/widgets/widgets.style:1046	index.html	-
+windowBg	login-screen	focus	background	Фон экрана	Telegram/SourceFiles/intro/intro_widget.cpp:809	index.html	-
+introTitleFg	login-screen	focus	title	Заголовок	Telegram/SourceFiles/intro/intro.style:49	index.html	-
+windowBg	login-screen	focus	field-bg	Фон поля	Telegram/lib_ui/ui/widgets/widgets.style:1029	index.html	-
+windowFg	login-screen	focus	field-text	Текст поля	Telegram/lib_ui/ui/widgets/widgets.style:1031	index.html	-
+activeButtonBg	login-screen	focus	action	Фон кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	login-screen	focus	action-text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+introDescriptionFg	login-screen	focus	description	Подсказка	Telegram/SourceFiles/intro/intro.style:57	index.html	-
+activeLineFg	login-screen	focus	border	Линия поля	Telegram/lib_ui/ui/widgets/widgets.style:1047	index.html	-
+windowBg	login-screen	error	background	Фон экрана	Telegram/SourceFiles/intro/intro_widget.cpp:809	index.html	-
+introTitleFg	login-screen	error	title	Заголовок	Telegram/SourceFiles/intro/intro.style:49	index.html	-
+windowBg	login-screen	error	field-bg	Фон поля	Telegram/lib_ui/ui/widgets/widgets.style:1029	index.html	-
+windowFg	login-screen	error	field-text	Текст поля	Telegram/lib_ui/ui/widgets/widgets.style:1031	index.html	-
+activeButtonBg	login-screen	error	action	Фон кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	login-screen	error	action-text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+introDescriptionFg	login-screen	error	description	Подсказка	Telegram/SourceFiles/intro/intro.style:57	index.html	-
+activeLineFgError	login-screen	error	border	Линия поля	Telegram/lib_ui/ui/widgets/widgets.style:1048	index.html	-
+windowBg	lock-screen	normal	background	Фон экрана	Telegram/SourceFiles/window/window_lock_widgets.cpp:119	index.html	-
+windowFg	lock-screen	normal	title	Заголовок	Telegram/SourceFiles/window/window_lock_widgets.cpp:275	index.html	-
+windowBg	lock-screen	normal	field-bg	Фон поля	Telegram/lib_ui/ui/widgets/widgets.style:1029	index.html	-
+windowFg	lock-screen	normal	field-text	Текст поля	Telegram/lib_ui/ui/widgets/widgets.style:1031	index.html	-
+activeButtonBg	lock-screen	normal	action	Фон кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	lock-screen	normal	action-text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+inputBorderFg	lock-screen	normal	border	Линия поля	Telegram/lib_ui/ui/widgets/widgets.style:1046	index.html	-
+windowBg	lock-screen	focus	background	Фон экрана	Telegram/SourceFiles/window/window_lock_widgets.cpp:119	index.html	-
+windowFg	lock-screen	focus	title	Заголовок	Telegram/SourceFiles/window/window_lock_widgets.cpp:275	index.html	-
+windowBg	lock-screen	focus	field-bg	Фон поля	Telegram/lib_ui/ui/widgets/widgets.style:1029	index.html	-
+windowFg	lock-screen	focus	field-text	Текст поля	Telegram/lib_ui/ui/widgets/widgets.style:1031	index.html	-
+activeButtonBg	lock-screen	focus	action	Фон кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	lock-screen	focus	action-text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+activeLineFg	lock-screen	focus	border	Линия поля	Telegram/lib_ui/ui/widgets/widgets.style:1047	index.html	-
+windowBg	lock-screen	error	background	Фон экрана	Telegram/SourceFiles/window/window_lock_widgets.cpp:119	index.html	-
+windowFg	lock-screen	error	title	Заголовок	Telegram/SourceFiles/window/window_lock_widgets.cpp:275	index.html	-
+windowBg	lock-screen	error	field-bg	Фон поля	Telegram/lib_ui/ui/widgets/widgets.style:1029	index.html	-
+windowFg	lock-screen	error	field-text	Текст поля	Telegram/lib_ui/ui/widgets/widgets.style:1031	index.html	-
+activeButtonBg	lock-screen	error	action	Фон кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	lock-screen	error	action-text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+activeLineFgError	lock-screen	error	border	Линия поля	Telegram/lib_ui/ui/widgets/widgets.style:1048	index.html	-
+boxTextFgError	lock-screen	error	error	Текст ошибки	Telegram/SourceFiles/window/window_lock_widgets.cpp:280	index.html	-
