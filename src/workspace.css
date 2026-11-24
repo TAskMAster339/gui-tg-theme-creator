@@ -40,6 +40,12 @@ body {
 .topbar button { background: transparent; border: 1px solid currentColor; color: inherit; font: inherit; padding: .5rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .topbar :focus-visible { outline-color: white; }
+@media (max-width: 29rem) {
+  .topbar { column-gap: .65rem; }
+  .brand { gap: .45rem; font-size: 1.1rem; }
+  .brand-icon { inline-size: 1.75rem; block-size: 1.75rem; }
+  .topbar button { font-size: .85rem; }
+}
 main { width: min(44rem, calc(100% - 2rem)); margin: 1.65rem auto 4rem; }
 .editor-step { padding-block: 1.25rem; }
 .editor-step + .editor-step { border-top: 1px solid var(--border); }

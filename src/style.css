@@ -22,18 +22,7 @@ body { margin: 0; }
   background: #151a22;
 }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
-.brand-icon {
-  width: 34px;
-  height: 34px;
-  padding: 8px;
-  display: grid;
-  align-content: center;
-  gap: 4px;
-  border-radius: 9px;
-  background: #263e5a;
-}
-.brand-icon i { height: 2px; border-radius: 2px; background: var(--accent); }
-.brand-icon i:nth-child(2) { width: 70%; }
+.brand-icon { display: block; flex: none; inline-size: 2rem; block-size: 2rem; }
 .platform { color: var(--muted); font-size: .82rem; }
 .platform span { color: #dce6f2; margin-left: 4px; }
 main { width: min(1080px, calc(100% - 36px)); margin: clamp(34px, 7vw, 86px) auto; }
