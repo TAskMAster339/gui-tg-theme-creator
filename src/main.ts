@@ -5,6 +5,7 @@ import extraFields from "../catalog/fields.tsv?raw";
 import statuses from "../catalog/status.tsv?raw";
 import { Palette, readDefaults } from "./palette.ts";
 import { exportTheme, readTheme, readWallpaper, wallpaperBlob, type ImportedTheme, type Wallpaper } from "./theme.ts";
+import { exportPlatformTheme, platforms, type ThemePlatform } from "./platform-themes.ts";
 import { loadDraft, saveDraft } from "./editor-draft.ts";
 import "./style.css";
 import "./workspace.css";
@@ -230,6 +231,7 @@ const resetTheme = getElement<HTMLButtonElement>("reset-theme");
 const exportButton = getElement<HTMLButtonElement>("export-theme");
 const themeStatus = getElement("theme-status");
 const downloadStatus = getElement("download-status");
+const exportPlatform = getElement<HTMLSelectElement>("export-platform");
 const metadataInputs = new Map(
   ["name", "shortname", "wallpaper"].map((key) => [key, getElement<HTMLInputElement>(`cloud-${key}`)]),
 );
@@ -518,19 +520,24 @@ exportButton.addEventListener("click", async () => {
   exportButton.disabled = true;
   fileInput.disabled = true;
   const imported = activeTheme;
+  const platform = exportPlatform.value as ThemePlatform;
+  const localWallpaper = currentWallpaper();
   try {
-    const file = await exportTheme(currentPalette, imported, wallpaperOverride);
+    const file = await exportPlatformTheme(platform, currentPalette, basePalette, imported, wallpaperOverride);
     const originalName = imported?.source instanceof File ? imported.source.name : "telegram";
     const name = originalName.replace(/\.(tdesktop-theme|tdesktop-palette|zip|txt)$/i, "");
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${name}-edited.tdesktop-theme`;
+    link.download = `${name}-edited.${platforms[platform].extension}`;
     document.body.append(link);
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
     downloadStatus.textContent = `Подготовлен файл «${link.download}».`;
+    if (localWallpaper && (platform === "ios" || platform === "macos")) {
+      downloadStatus.textContent += " Для обоев в этом формате нужна ссылка t.me/bg.";
+    }
   } catch (error) {
     downloadStatus.textContent = error instanceof Error ? error.message : "Не удалось сохранить тему.";
   } finally {

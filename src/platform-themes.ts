@@ -1,0 +1,216 @@
+import androidTemplate from "./platform-palettes/android.txt?raw";
+import iosTemplate from "./platform-palettes/ios.txt?raw";
+import macosTemplate from "./platform-palettes/macos.txt?raw";
+import type { Palette } from "./palette.ts";
+import { exportTheme, type ImportedTheme, type Wallpaper } from "./theme.ts";
+
+export const platforms = {
+  tdesktop: { label: "Telegram Desktop", extension: "tdesktop-theme" },
+  android: { label: "Android", extension: "attheme" },
+  ios: { label: "iOS", extension: "tgios-theme" },
+  macos: { label: "Telegram для macOS", extension: "palette" },
+} as const;
+
+export type ThemePlatform = keyof typeof platforms;
+type NativePlatform = Exclude<ThemePlatform, "tdesktop">;
+export const nativePlatforms = ["android", "ios", "macos"] as const;
+
+function readTemplate(source: string) {
+  return new Map(source.trimEnd().split("\n").filter((line) => !line.startsWith("//")).map((line) => {
+    const separator = line.indexOf(": ");
+    return [line.slice(0, separator), line.slice(separator + 2)];
+  }));
+}
+
+const templates = {
+  android: readTemplate(androidTemplate),
+  ios: readTemplate(iosTemplate),
+  macos: readTemplate(macosTemplate),
+};
+
+const bindings = new Map<string, Record<NativePlatform, string[]>>();
+const colorSources: Record<NativePlatform, Map<string, string>> = {
+  android: new Map(), ios: new Map(), macos: new Map(),
+};
+
+function bind(desktop: string, android: string, ios: string, macos: string) {
+  const targets = { android: android.split(" "), ios: ios.split(" "), macos: macos.split(" ") };
+  for (const platform of nativePlatforms) {
+    targets[platform] = targets[platform].filter(Boolean);
+    for (const target of targets[platform]) {
+      if (colorSources[platform].has(target)) throw new Error(`Повторная привязка ${platform}: ${target}`);
+      colorSources[platform].set(target, desktop);
+    }
+  }
+  bindings.set(desktop, targets);
+}
+
+bind("windowBg", "windowBackgroundWhite", "list_plainBg list_itemBlocksBg", "background");
+bind("windowFg", "windowBackgroundWhiteBlackText", "list_primaryText", "text");
+bind("windowSubTextFg", "windowBackgroundWhiteGrayText", "list_secondaryText", "grayText");
+bind("windowBgOver", "listSelectorSDK21", "list_itemHighlightedBg", "grayForeground");
+bind("windowActiveTextFg", "windowBackgroundWhiteBlueText windowBackgroundWhiteBlueIcon", "list_accent root_tabBar_selectedIcon root_tabBar_selectedText root_navBar_button root_navBar_accentText", "basicAccent accent blueText blueIcon");
+bind("windowBgActive", "windowBackgroundChecked", "list_check_bg", "blueFill");
+bind("windowFgActive", "windowBackgroundCheckText", "list_check_fg", "selectText");
+bind("windowBgRipple", "dialogButtonSelector", "list_controlSecondary", "");
+bind("windowBoldFg", "profile_title", "chatList_authorName", "darkGrayText");
+bind("windowSubTextFgOver", "windowBackgroundWhiteHintText", "list_placeholderText", "");
+bind("windowFgOver", "", "chatList_messageHighlightedText", "");
+bind("activeButtonFg", "chats_actionIcon", "chat_inputPanel_actionControlFg", "");
+bind("activeButtonBg", "chats_actionBackground", "chat_inputPanel_actionControlBg", "");
+bind("activeButtonBgOver", "chats_actionPressedBackground", "", "");
+bind("activeLineFgError", "windowBackgroundWhiteRedText", "list_freeTextError", "redUI");
+bind("shadowFg", "windowBackgroundGrayShadow", "", "");
+bind("menuBg", "actionBarDefaultSubmenuBackground", "contextMenu_background", "");
+bind("menuBgOver", "dialogBackgroundGray", "contextMenu_itemHighlightedBg", "");
+bind("menuIconFg", "actionBarDefaultSubmenuItemIcon", "", "grayIcon");
+bind("menuSeparatorFg", "divider", "contextMenu_itemSeparator", "border");
+bind("boxBg", "dialogBackground", "actionSheet_itemBg", "");
+bind("boxTextFg", "dialogTextBlack", "", "");
+bind("boxTextFgGood", "windowBackgroundWhiteGreenText", "list_freeTextSuccess", "greenUI");
+bind("boxTextFgError", "dialogTextRed", "list_destructive", "");
+bind("boxTitleFg", "", "actionSheet_primaryText", "");
+bind("boxSearchBg", "dialogSearchBackground", "root_searchBar_inputFill", "grayBackground");
+bind("boxDividerBg", "windowBackgroundGray", "list_blocksBg", "listBackground");
+bind("boxDividerFg", "", "list_blocksSeparator list_plainSeparator", "");
+bind("dialogsBg", "chats_menuBackground", "chatList_bg chatList_itemBg", "grayUI");
+bind("dialogsBgOver", "", "chatList_itemHighlightedBg", "");
+bind("dialogsBgActive", "", "chatList_itemSelectedBg", "selectMessage");
+bind("dialogsNameFg", "chats_name", "chatList_title", "");
+bind("dialogsTextFg", "chats_message", "chatList_messageText", "");
+bind("dialogsDateFg", "chats_date", "chatList_dateText", "");
+bind("dialogsDraftFg", "chats_draft", "chatList_messageDraftText", "");
+bind("dialogsUnreadBg", "chats_unreadCounter", "chatList_unreadBadgeActiveBg", "badge");
+bind("dialogsUnreadBgMuted", "chats_unreadCounterMuted", "chatList_unreadBadgeInactiveBg", "badgeMuted");
+bind("dialogsUnreadFg", "chats_unreadCounterText", "chatList_unreadBadgeActiveText chatList_unreadBadgeInactiveText", "");
+bind("dialogsOnlineBadgeFg", "chats_onlineCircle", "chatList_onlineDot", "");
+bind("dialogsVerifiedIconBg", "chats_verifiedBackground", "chatList_verifiedIconBg", "");
+bind("dialogsVerifiedIconFg", "chats_verifiedCheck", "chatList_verifiedIconFg", "");
+bind("dialogsSendingIconFg", "chats_sentClock", "chatList_pendingIndicator", "");
+bind("dialogsSentIconFg", "chats_sentCheck", "chatList_checkmark", "");
+bind("topBarBg", "actionBarDefault", "root_navBar_background root_navBar_opaqueBackground", "");
+bind("windowBoldFgOver", "actionBarDefaultTitle", "root_navBar_primaryText", "");
+bind("historyTextInFg", "chat_messageTextIn", "chat_message_incoming_primaryText", "textBubble_incoming");
+bind("historyTextOutFg", "chat_messageTextOut", "chat_message_outgoing_primaryText", "textBubble_outgoing");
+bind("historyLinkInFg", "chat_messageLinkIn", "chat_message_incoming_linkText", "linkBubble_incoming");
+bind("historyLinkOutFg", "chat_messageLinkOut", "chat_message_outgoing_linkText", "linkBubble_outgoing");
+bind("historyFileNameInFg", "chat_inFileNameText", "chat_message_incoming_fileTitle", "");
+bind("historyFileNameOutFg", "chat_outFileNameText", "chat_message_outgoing_fileTitle", "");
+bind("msgInBg", "chat_inBubble", "chat_message_incoming_bubble_withWp_bg chat_message_incoming_bubble_withoutWp_bg", "bubbleBackground_incoming");
+bind("msgOutBg", "chat_outBubble", "chat_message_outgoing_bubble_withWp_bg chat_message_outgoing_bubble_withoutWp_bg", "bubbleBackground_outgoing");
+bind("msgInBgSelected", "chat_inBubbleSelected", "chat_message_incoming_bubble_withWp_highlightedBg chat_message_incoming_bubble_withoutWp_highlightedBg", "bubbleBackgroundHighlight_incoming");
+bind("msgOutBgSelected", "chat_outBubbleSelected", "chat_message_outgoing_bubble_withWp_highlightedBg chat_message_outgoing_bubble_withoutWp_highlightedBg", "bubbleBackgroundHighlight_outgoing");
+bind("msgInShadow", "chat_inBubbleShadow", "", "");
+bind("msgOutShadow", "chat_outBubbleShadow", "", "");
+bind("msgInDateFg", "chat_inTimeText", "chat_message_incoming_secondaryText", "grayTextBubble_incoming");
+bind("msgOutDateFg", "chat_outTimeText", "chat_message_outgoing_secondaryText", "grayTextBubble_outgoing");
+bind("msgInDateFgSelected", "chat_inTimeSelectedText", "", "");
+bind("msgOutDateFgSelected", "chat_outTimeSelectedText", "", "");
+bind("msgInReplyBarColor", "chat_inReplyLine chat_inReplyNameText", "chat_message_incoming_accentText", "chatReplyTitleBubble_incoming");
+bind("msgOutReplyBarColor", "chat_outReplyLine chat_outReplyNameText", "chat_message_outgoing_accentText", "chatReplyTitleBubble_outgoing");
+bind("msgInMonoFg", "", "", "monospacedCodeBubble_incoming");
+bind("msgOutMonoFg", "", "", "monospacedCodeBubble_outgoing");
+bind("msgServiceBg", "chat_serviceBackground", "chat_serviceMessage_components_withDefaultWp_dateFillStatic chat_serviceMessage_components_withCustomWp_dateFillStatic", "chatDateActive");
+bind("msgServiceFg", "chat_serviceText", "chat_serviceMessage_dateText_withWp chat_serviceMessage_dateText_withoutWp", "chatDateText");
+bind("msgDateImgBg", "chat_mediaTimeBackground", "chat_message_mediaDateAndStatusBg", "");
+bind("msgDateImgFg", "chat_mediaTimeText", "chat_message_mediaDateAndStatusText", "");
+bind("historyOutIconFg", "chat_outSentCheck chat_outSentCheckRead", "chat_message_outgoingCheck", "grayIconBubble_outgoing");
+bind("historyComposeAreaBg", "chat_messagePanelBackground", "chat_inputPanel_panelBg chat_inputPanel_panelBgNoWallpaper", "");
+bind("historyComposeAreaFg", "chat_messagePanelText", "chat_inputPanel_inputText_v2", "");
+bind("historyComposeAreaFgService", "chat_messagePanelHint", "chat_inputPanel_inputPlaceholder_v2", "");
+bind("historyComposeIconFg", "chat_messagePanelIcons", "chat_inputPanel_panelControl_v2 chat_inputPanel_inputControl_v2", "");
+bind("historySendIconFg", "chat_messagePanelSend", "chat_inputPanel_panelControlAccent", "");
+bind("historyReplyIconFg", "chat_replyPanelIcons", "", "chatReplyTitle");
+bind("historyReplyCancelFg", "chat_topPanelClose", "", "");
+bind("emojiPanBg", "chat_emojiPanelBackground", "chat_inputMediaPanel_stickersBg", "");
+bind("emojiIconFg", "chat_emojiPanelIcon", "chat_inputMediaPanel_panelIcon", "");
+bind("emojiPanHeaderFg", "chat_emojiPanelStickerSetName", "chat_inputMediaPanel_stickersSectionText", "");
+
+function argb(color: string) {
+  const hex = color.slice(1);
+  return hex.length === 8 ? hex.slice(6) + hex.slice(0, 6) : "FF" + hex;
+}
+
+function templateColor(platform: NativePlatform, desktopKey: string) {
+  for (const target of bindings.get(desktopKey)?.[platform] ?? []) {
+    const value = templates[platform].get(target);
+    if (value?.startsWith("#")) return value;
+  }
+  return undefined;
+}
+
+export function platformColor(platform: ThemePlatform, key: string, palette: Palette, base: Palette) {
+  const color = palette.color(key);
+  return platform !== "tdesktop" && color === base.color(key)
+    ? templateColor(platform, key) ?? color
+    : color;
+}
+
+function nativeFields(platform: NativePlatform, palette: Palette, base: Palette) {
+  const entries = new Map(templates[platform]);
+  for (const [key, desktopKey] of colorSources[platform]) {
+    if (!base.declaration(desktopKey)) throw new Error(`Неизвестный ключ Desktop: ${desktopKey}`);
+    if (palette.color(desktopKey) !== base.color(desktopKey)) entries.set(key, palette.color(desktopKey));
+  }
+  return entries;
+}
+
+function iosPath(key: string) {
+  const parts = key.split("_");
+  if (parts.at(-1) === "v2") {
+    parts.pop();
+    parts[parts.length - 1] += "_v2";
+  }
+  return parts;
+}
+
+function iosText(entries: ReadonlyMap<string, string>) {
+  const lines: string[] = [];
+  let previous: string[] = [];
+  for (const [key, value] of [...entries].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
+    const path = iosPath(key);
+    const parents = path.slice(0, -1);
+    parents.forEach((part, depth) => {
+      if (part !== previous[depth] || parents.slice(0, depth).some((name, index) => name !== previous[index])) {
+        lines.push(`${"  ".repeat(depth)}${part}:`);
+      }
+    });
+    const encoded = !value.startsWith("#") ? value
+      : value.length === 7 ? value.slice(1).toLowerCase()
+      : argb(value).toLowerCase();
+    lines.push(`${"  ".repeat(parents.length)}${path.at(-1)}: ${encoded}`);
+    previous = parents;
+  }
+  return lines.join("\n") + "\n";
+}
+
+export function exportPlatformTheme(
+  platform: ThemePlatform,
+  palette: Palette,
+  base: Palette,
+  imported?: ImportedTheme,
+  wallpaper?: Wallpaper | null,
+  options?: { includeDefaults?: boolean },
+): Promise<Blob> {
+  if (platform === "tdesktop") return exportTheme(palette, imported, wallpaper, options);
+  const entries = nativeFields(platform, palette, base);
+  const name = palette.fields.get("name")?.replace(/[\r\n]/g, " ").trim() || "Telegram";
+  const cloudWallpaper = palette.fields.get("wallpaper");
+  const image = wallpaper === undefined ? imported?.wallpaper : wallpaper;
+  const contentType = `application/x-tgtheme-${platform}`;
+  if (platform === "android") {
+    const lines = [...entries].map(([key, value]) => `${key}=${Number.parseInt(argb(value), 16) | 0}`);
+    if (cloudWallpaper && !image) lines.unshift(`WLS=https://${cloudWallpaper.replace(/^https:\/\//, "")}`);
+    const parts: BlobPart[] = [lines.join("\n") + "\n"];
+    if (image) parts.push("WPS\n", new Uint8Array(image.bytes), "\nWPE\n");
+    return Promise.resolve(new Blob(parts, { type: contentType }));
+  }
+  entries.set("name", name);
+  if (platform === "ios") {
+    entries.set("chat_defaultWallpaper", cloudWallpaper?.match(/(?:https:\/\/)?t\.me\/bg\/([^?&#]+)/)?.[1] ?? "builtin");
+    return Promise.resolve(new Blob([iosText(entries)], { type: contentType }));
+  }
+  if (cloudWallpaper) entries.set("wallpaper", cloudWallpaper.replace(/^https:\/\//, ""));
+  const lines = [...entries].map(([key, value]) => `${key}: ${value}`);
+  return Promise.resolve(new Blob([lines.join("\n") + "\n"], { type: contentType }));
+}

@@ -1663,6 +1663,13 @@
       <section class="editor-step theme-controls" aria-labelledby="theme-save-title">
         <h2 id="theme-save-title">Сохранить тему</h2>
         <div class="theme-actions">
+          <label for="export-platform">Формат файла</label>
+          <select id="export-platform">
+            <option value="tdesktop">Telegram Desktop (.tdesktop-theme)</option>
+            <option value="android">Android (.attheme)</option>
+            <option value="ios">iOS (.tgios-theme)</option>
+            <option value="macos">Telegram для macOS (.palette)</option>
+          </select>
           <button type="button" id="export-theme">Скачать файл</button>
           <button type="button" id="save-cloud">Войти для сохранения в Telegram</button>
         </div>
