@@ -1,5 +1,6 @@
 import androidTemplate from "./platform-palettes/android.txt?raw";
 import iosTemplate from "./platform-palettes/ios.txt?raw";
+import macosDarkTemplate from "./platform-palettes/macos-dark.txt?raw";
 import macosTemplate from "./platform-palettes/macos.txt?raw";
 import type { Palette } from "./palette.ts";
 import { exportTheme, type ImportedTheme, type Wallpaper } from "./theme.ts";
@@ -49,8 +50,8 @@ bind("windowBg", "windowBackgroundWhite", "list_plainBg list_itemBlocksBg", "bac
 bind("windowFg", "windowBackgroundWhiteBlackText", "list_primaryText", "text");
 bind("windowSubTextFg", "windowBackgroundWhiteGrayText", "list_secondaryText", "grayText");
 bind("windowBgOver", "listSelectorSDK21", "list_itemHighlightedBg", "grayForeground");
-bind("windowActiveTextFg", "windowBackgroundWhiteBlueText windowBackgroundWhiteBlueIcon", "list_accent root_tabBar_selectedIcon root_tabBar_selectedText root_navBar_button root_navBar_accentText", "basicAccent accent blueText blueIcon");
-bind("windowBgActive", "windowBackgroundChecked", "list_check_bg", "blueFill");
+bind("windowActiveTextFg", "windowBackgroundWhiteBlueText windowBackgroundWhiteBlueIcon", "list_accent root_tabBar_selectedIcon root_tabBar_selectedText root_navBar_button root_navBar_accentText", "basicAccent accent accentIcon link");
+bind("windowBgActive", "windowBackgroundChecked", "list_check_bg", "");
 bind("windowFgActive", "windowBackgroundCheckText", "list_check_fg", "selectText");
 bind("windowBgRipple", "dialogButtonSelector", "list_controlSecondary", "");
 bind("windowBoldFg", "profile_title", "chatList_authorName", "darkGrayText");
@@ -71,11 +72,11 @@ bind("boxTextFgGood", "windowBackgroundWhiteGreenText", "list_freeTextSuccess", 
 bind("boxTextFgError", "dialogTextRed", "list_destructive", "");
 bind("boxTitleFg", "", "actionSheet_primaryText", "");
 bind("boxSearchBg", "dialogSearchBackground", "root_searchBar_inputFill", "grayBackground");
-bind("boxDividerBg", "windowBackgroundGray", "list_blocksBg", "listBackground");
+bind("boxDividerBg", "windowBackgroundGray", "list_blocksBg", "");
 bind("boxDividerFg", "", "list_blocksSeparator list_plainSeparator", "");
-bind("dialogsBg", "chats_menuBackground", "chatList_bg chatList_itemBg", "grayUI");
+bind("dialogsBg", "chats_menuBackground", "chatList_bg chatList_itemBg", "");
 bind("dialogsBgOver", "", "chatList_itemHighlightedBg", "");
-bind("dialogsBgActive", "chats_tabletSelectedOverlay", "chatList_itemSelectedBg", "selectMessage");
+bind("dialogsBgActive", "chats_tabletSelectedOverlay", "chatList_itemSelectedBg", "accentSelect");
 bind("dialogsNameFg", "chats_name", "chatList_title", "");
 bind("dialogsTextFg", "chats_message", "chatList_messageText", "");
 bind("dialogsDateFg", "chats_date", "chatList_dateText", "");
@@ -98,7 +99,7 @@ bind("historyFileNameInFg", "chat_inFileNameText", "chat_message_incoming_fileTi
 bind("historyFileNameOutFg", "chat_outFileNameText", "chat_message_outgoing_fileTitle", "");
 bind("msgInBg", "chat_inBubble", "chat_message_incoming_bubble_withWp_bg chat_message_incoming_bubble_withoutWp_bg", "bubbleBackground_incoming");
 bind("msgOutBg", "chat_outBubble", "chat_message_outgoing_bubble_withWp_bg chat_message_outgoing_bubble_withoutWp_bg", "bubbleBackground_outgoing");
-bind("msgInBgSelected", "chat_inBubbleSelected", "chat_message_incoming_bubble_withWp_highlightedBg chat_message_incoming_bubble_withoutWp_highlightedBg", "bubbleBackgroundHighlight_incoming");
+bind("msgInBgSelected", "chat_inBubbleSelected", "chat_message_incoming_bubble_withWp_highlightedBg chat_message_incoming_bubble_withoutWp_highlightedBg", "bubbleBackgroundHighlight_incoming selectMessage");
 bind("msgOutBgSelected", "chat_outBubbleSelected", "chat_message_outgoing_bubble_withWp_highlightedBg chat_message_outgoing_bubble_withoutWp_highlightedBg", "bubbleBackgroundHighlight_outgoing");
 bind("msgInShadow", "chat_inBubbleShadow", "", "");
 bind("msgOutShadow", "chat_outBubbleShadow", "", "");
@@ -133,14 +134,20 @@ bind("mediaOutFg", "chat_outAudioDurationText", "chat_message_outgoing_fileDurat
 bind("historyReplyIconFg", "chat_replyPanelIcons", "", "chatReplyTitle");
 bind("historyReplyCancelFg", "chat_topPanelClose", "", "");
 bind("historyPeerUserpicFg", "avatar_text", "", "");
+bind("historyPeer1UserpicBg", "", "", "peerAvatarRedTop");
+bind("historyPeer1UserpicBg2", "", "", "peerAvatarRedBottom");
 bind("historyPeer2UserpicBg", "avatar_backgroundGreen", "", "peerAvatarGreenTop");
 bind("historyPeer2UserpicBg2", "avatar_background2Green", "", "peerAvatarGreenBottom");
 bind("historyPeer4UserpicBg", "avatar_backgroundBlue", "", "peerAvatarBlueTop");
 bind("historyPeer4UserpicBg2", "avatar_background2Blue", "", "peerAvatarBlueBottom");
 bind("historyPeer5UserpicBg", "avatar_backgroundViolet", "", "peerAvatarVioletTop");
 bind("historyPeer5UserpicBg2", "avatar_background2Violet", "", "peerAvatarVioletBottom");
+bind("historyPeer6UserpicBg", "", "", "peerAvatarPinkTop");
+bind("historyPeer6UserpicBg2", "", "", "peerAvatarPinkBottom");
 bind("historyPeer7UserpicBg", "avatar_backgroundCyan", "", "peerAvatarCyanTop");
 bind("historyPeer7UserpicBg2", "avatar_background2Cyan", "", "peerAvatarCyanBottom");
+bind("historyPeer8UserpicBg", "", "", "peerAvatarOrangeTop");
+bind("historyPeer8UserpicBg2", "", "", "peerAvatarOrangeBottom");
 bind("emojiPanBg", "chat_emojiPanelBackground", "chat_inputMediaPanel_stickersBg", "");
 bind("emojiIconFg", "chat_emojiPanelIcon", "chat_inputMediaPanel_panelIcon", "");
 bind("emojiPanHeaderFg", "chat_emojiPanelStickerSetName", "chat_inputMediaPanel_stickersSectionText", "");
@@ -165,8 +172,56 @@ export function platformColor(platform: ThemePlatform, key: string, palette: Pal
   return color === base.color(key) ? templateColor(platform, key) ?? color : color;
 }
 
-function nativeFields(platform: NativePlatform, palette: Palette, base: Palette) {
-  const entries = new Map(templates[platform]);
+const macosDark = readTemplate(macosDarkTemplate);
+
+function changedColor(palette: Palette, base: Palette, keys: readonly string[]) {
+  for (const key of keys) {
+    const color = palette.color(key);
+    if (color !== base.color(key)) return color;
+  }
+  return undefined;
+}
+
+function relativeLuminance(color: string) {
+  const rgb = [1, 3, 5].map((offset) => {
+    const channel = Number.parseInt(color.slice(offset, offset + 2), 16) / 255;
+    return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+  });
+  return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+}
+
+export function contrastingMacText(background: string) {
+  return relativeLuminance(background) > .179 ? "#000000" : "#FFFFFF";
+}
+
+export function macosThemeFields(palette: Palette, base: Palette) {
+  const background = changedColor(palette, base, ["windowBg", "dialogsBg", "topBarBg", "historyComposeAreaBg"]);
+  const dark = background !== undefined && relativeLuminance(background) <= .179;
+  const entries = nativeFields("macos", palette, base, dark ? macosDark : templates.macos);
+
+  if (background) {
+    entries.set("background", background);
+    entries.set("grayUI", background);
+  }
+
+  const sharedSources = {
+    text: ["windowFg", "dialogsNameFg", "windowBoldFgOver", "historyComposeAreaFg"],
+    grayText: ["windowSubTextFg", "dialogsTextFg", "historyComposeAreaFgService"],
+    border: ["menuSeparatorFg", "boxDividerBg"],
+    grayIcon: ["menuIconFg", "historyComposeIconFg"],
+    listBackground: ["sideBarBg"],
+    grayForeground: ["dialogsBgOver", "windowBgOver"],
+    chatBackground: ["windowBg", "dialogsBg"],
+  };
+  for (const [field, keys] of Object.entries(sharedSources)) {
+    const color = changedColor(palette, base, keys);
+    if (color) entries.set(field, color);
+  }
+  return entries;
+}
+
+function nativeFields(platform: NativePlatform, palette: Palette, base: Palette, template = templates[platform]) {
+  const entries = new Map(template);
   for (const [key, desktopKey] of colorSources[platform]) {
     if (!base.declaration(desktopKey)) throw new Error(`Неизвестный ключ Desktop: ${desktopKey}`);
     if (palette.color(desktopKey) !== base.color(desktopKey)) entries.set(key, palette.color(desktopKey));
@@ -242,7 +297,7 @@ export function exportPlatformTheme(
   options?: { includeDefaults?: boolean },
 ): Promise<Blob> {
   if (platform === "tdesktop") return exportTheme(palette, imported, wallpaper, options);
-  const entries = nativeFields(platform, palette, base);
+  const entries = platform === "macos" ? macosThemeFields(palette, base) : nativeFields(platform, palette, base);
   const name = palette.fields.get("name")?.replace(/[\r\n]/g, " ").trim() || "Telegram";
   const cloudWallpaper = wallpaperLink(palette.fields.get("wallpaper"));
   const image = wallpaper === undefined ? imported?.wallpaper : wallpaper;

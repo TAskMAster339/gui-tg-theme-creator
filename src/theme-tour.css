@@ -644,3 +644,33 @@ main.theme-tour {
   .theme-tour-window:not([data-platform="ios"], [data-platform="android"])[data-thread="open"] .tour-conversation { display: grid; }
   .theme-tour-window:not([data-platform="ios"], [data-platform="android"]) .tour-chat-back { display: inline-grid; }
 }
+
+.theme-tour-window[data-platform="macos"] {
+  color-scheme: light;
+  grid-template-columns: 4.8rem minmax(14rem, 19rem) minmax(0, 1fr);
+  border-radius: .85rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+}
+.theme-tour-window[data-macos-dark] { color-scheme: dark; }
+.theme-tour-window[data-platform="macos"] .tour-roster-heading { padding-block: .85rem .45rem; }
+.theme-tour-window[data-platform="macos"] .tour-folder { border-radius: .55rem; }
+.theme-tour-window[data-platform="macos"] .tour-badge.muted { color: var(--tour-badge-muted-text); }
+.theme-tour-window[data-platform="macos"] .tour-chat[aria-pressed="true"] .tour-pin { color: var(--tour-active-text); }
+.theme-tour-window[data-platform="macos"] .tour-thread { background-color: var(--tour-thread-bg); }
+.theme-tour-window[data-platform="macos"] .tour-thread:not(.has-wallpaper) { background-image: none; }
+.theme-tour-window[data-platform="macos"] .tour-composer { padding: .35rem .55rem; }
+.theme-tour-window[data-platform="macos"] #tour-compose {
+  border-radius: .55rem;
+  background: var(--tour-search-bg);
+  caret-color: var(--tour-send);
+}
+.theme-tour-window[data-platform="macos"] .tour-file-type {
+  border: 0;
+  border-radius: 50%;
+  background: var(--tour-audio-bg);
+  color: var(--tour-audio-icon);
+  padding: .5rem;
+}
+@media (max-width: 48rem) {
+  .theme-tour-window[data-platform="macos"] { grid-template-columns: minmax(0, 1fr); }
+}

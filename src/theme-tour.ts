@@ -1,5 +1,5 @@
 import type { Palette } from "./palette.ts";
-import { platformColor, type ThemePlatform } from "./platform-themes.ts";
+import { contrastingMacText, macosThemeFields, platformColor, type ThemePlatform } from "./platform-themes.ts";
 import "./theme-tour.css";
 
 import { tourChats, type TourMessage } from "./tour-fixtures.ts";
@@ -39,6 +39,49 @@ const roles = {
   "in-detail": "mediaInFg", "out-detail": "mediaOutFg",
   "verify-bg": "dialogsVerifiedIconBg", "verify-fg": "dialogsVerifiedIconFg",
 };
+
+const macosRoles = {
+  "list-bg": "background", "list-title": "text", "list-text": "grayText",
+  "row-over": "grayForeground", "row-active": "accentSelect",
+  "badge": "badge", "badge-muted": "badgeMuted",
+  "bar": "background", "title": "text", "muted": "grayText",
+  "line": "border", "accent": "accentIcon",
+  "in-bg": "bubbleBackground_incoming", "in-text": "textBubble_incoming", "in-link": "linkBubble_incoming",
+  "in-time": "grayTextBubble_incoming", "in-reply": "chatReplyTitleBubble_incoming", "in-file": "textBubble_incoming",
+  "out-text": "textBubble_outgoing", "out-link": "linkBubble_outgoing",
+  "out-time": "grayTextBubble_outgoing", "out-reply": "chatReplyTitleBubble_outgoing", "out-file": "textBubble_outgoing",
+  "checks": "grayIconBubble_outgoing", "service-bg": "chatDateActive", "service-text": "chatDateText",
+  "compose-bg": "background", "compose-text": "text",
+  "placeholder": "grayText", "attach": "grayIcon", "send": "accentIcon",
+  "search-bg": "grayBackground", "nav-bg": "listBackground", "nav-active": "grayForeground",
+  "nav-icon": "grayIcon", "nav-active-icon": "accentIcon", "nav-text": "grayText", "nav-active-text": "text",
+  "story-start": "accent", "story-end": "accentSelect", "story-played": "fileActivityForeground",
+  "story-rest": "grayIcon", "story-icon": "fileActivityForeground",
+  "round-progress": "fileActivityForeground", "video-played": "fileActivityForeground",
+  "video-rest": "grayIcon", "video-icon": "fileActivityForeground",
+  "in-audio-bg": "fileActivityBackgroundBubble_incoming", "out-audio-bg": "fileActivityBackgroundBubble_outgoing",
+  "in-audio-icon": "fileActivityForegroundBubble_incoming", "out-audio-icon": "fileActivityForegroundBubble_outgoing",
+  "in-audio-played": "waveformForegroundBubble_incoming", "out-audio-played": "waveformForegroundBubble_outgoing",
+  "in-audio-rest": "waveformBackgroundBubble_incoming", "out-audio-rest": "waveformBackgroundBubble_outgoing",
+  "in-detail": "grayTextBubble_incoming", "out-detail": "grayTextBubble_outgoing",
+  "verify-bg": "accent", "verify-fg": "fileActivityForeground",
+  "thread-bg": "chatBackground",
+};
+
+const macosAvatarNames: Record<number, string> = {
+  1: "Red", 2: "Green", 4: "Blue", 5: "Violet", 6: "Pink", 7: "Cyan", 8: "Orange",
+};
+
+function resolveMacosRoles(fields: ReadonlyMap<string, string>) {
+  const values: Record<string, string> = {};
+  for (const [role, key] of Object.entries(macosRoles)) values[role] = fields.get(key)!;
+  const outgoing = fields.get("bubbleBackground_outgoing")!;
+  values["out-bg"] = outgoing.includes(",") ? `linear-gradient(145deg, ${outgoing})` : outgoing;
+  values["active-title"] = values["active-text"] = contrastingMacText(values["row-active"]);
+  values["badge-text"] = contrastingMacText(values["badge"]);
+  values["badge-muted-text"] = contrastingMacText(values["badge-muted"]);
+  return values;
+}
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = "") {
   const node = document.createElement(tag);
@@ -401,14 +444,22 @@ export function setupThemeTour(
     const { palette, base, wallpaperUrl, tiled } = getTheme();
     const platform = platformPicker.value as ThemePlatform;
     stage.dataset.platform = platform;
+    const macos = platform === "macos" ? macosThemeFields(palette, base) : undefined;
+    const macosColors = macos ? resolveMacosRoles(macos) : undefined;
+    stage.toggleAttribute("data-macos-dark", macos?.get("isDark") === "1");
     for (const [role, key] of Object.entries(roles)) {
       const source = platform !== "tdesktop" && role === "active-title" ? roles["list-title"]
         : platform !== "tdesktop" && role === "active-text" ? roles["list-text"] : key;
-      stage.style.setProperty(`--tour-${role}`, platformColor(platform, source, palette, base));
+      stage.style.setProperty(`--tour-${role}`, macosColors?.[role] ?? platformColor(platform, source, palette, base));
     }
-    for (const { tone } of tourChats) {
-      stage.style.setProperty(`--tour-avatar-${tone}-top`, platformColor(platform, `historyPeer${tone}UserpicBg`, palette, base));
-      stage.style.setProperty(`--tour-avatar-${tone}-bottom`, platformColor(platform, `historyPeer${tone}UserpicBg2`, palette, base));
+    stage.style.setProperty("--tour-thread-bg", macosColors?.["thread-bg"] ?? "");
+    stage.style.setProperty("--tour-badge-muted-text", macosColors?.["badge-muted-text"] ?? "");
+    for (const tone of Object.keys(macosAvatarNames).map(Number)) {
+      const avatar = macosAvatarNames[tone];
+      stage.style.setProperty(`--tour-avatar-${tone}-top`,
+        macos?.get(`peerAvatar${avatar}Top`) ?? platformColor(platform, `historyPeer${tone}UserpicBg`, palette, base));
+      stage.style.setProperty(`--tour-avatar-${tone}-bottom`,
+        macos?.get(`peerAvatar${avatar}Bottom`) ?? platformColor(platform, `historyPeer${tone}UserpicBg2`, palette, base));
     }
     thread.style.setProperty("--tour-wallpaper", wallpaperUrl ? `url("${wallpaperUrl}")` : "");
     thread.classList.toggle("has-wallpaper", Boolean(wallpaperUrl));
