@@ -11,7 +11,7 @@
       <h1 class="brand">Редактор тем Telegram</h1>
       <button id="editor-appearance" type="button" aria-pressed="false">Тёмный режим</button>
     </header>
-    <main>
+    <main id="editor-page">
       <section class="editor-step" aria-labelledby="theme-source-title">
         <h2 id="theme-source-title">Открыть тему</h2>
         <p id="theme-status" role="status">Используется базовая палитра Telegram Desktop.</p>
@@ -28,6 +28,7 @@
 
       <section id="workspace" class="editor-step" aria-labelledby="scene-tools-title">
         <h2 id="scene-tools-title">Настроить цвета</h2>
+        <a id="open-theme-preview" class="preview-entry" href="#preview">Посмотреть тему целиком →</a>
         <div class="scene-navigation">
           <label for="scene-picker">Что вы хотите изменить?</label>
           <select id="scene-picker"></select>
@@ -1729,6 +1730,51 @@
           <dl id="theme-fields"></dl>
         </details>
       </section>
+    </main>
+    <main id="preview" class="theme-tour" aria-labelledby="theme-tour-title" hidden>
+      <div class="theme-tour-heading">
+        <div>
+          <a id="back-to-editor" href="#workspace">← К редактору</a>
+          <h2 id="theme-tour-title" tabindex="-1">Предпросмотр темы</h2>
+        </div>
+        <label for="tour-platform">Платформа
+          <select id="tour-platform">
+            <option value="tdesktop">Telegram Desktop</option>
+            <option value="android">Android</option>
+            <option value="ios">iOS</option>
+            <option value="macos">Telegram для macOS</option>
+          </select>
+        </label>
+      </div>
+      <div class="theme-tour-window" id="tour-window">
+        <aside class="tour-roster" aria-labelledby="tour-roster-title">
+          <header class="tour-roster-heading">
+            <div><h3 id="tour-roster-title">Переписка</h3><p>Демонстрационные чаты</p></div>
+          </header>
+          <label for="tour-search" class="tour-search-label">Найти чат
+            <input id="tour-search" type="search" placeholder="Имя или название">
+          </label>
+          <ul id="tour-chats" class="tour-chats"></ul>
+          <p id="tour-no-chats" hidden>Чаты не найдены.</p>
+        </aside>
+        <section class="tour-conversation" aria-labelledby="tour-conversation-title">
+          <header class="tour-conversation-heading">
+            <div class="tour-current-avatar" id="tour-current-avatar" aria-hidden="true"></div>
+            <div><h3 id="tour-conversation-title"></h3><p id="tour-conversation-status"></p></div>
+          </header>
+          <div class="tour-thread" id="tour-thread">
+            <p class="tour-date">Сегодня</p>
+            <ol id="tour-messages" class="tour-messages"></ol>
+          </div>
+          <div class="tour-composer">
+            <span class="tour-attach" aria-hidden="true">＋</span>
+            <label class="tour-compose-label" for="tour-compose">Текст сообщения</label>
+            <input id="tour-compose" type="text" placeholder="Сообщение" maxlength="250">
+            <span class="tour-send" aria-hidden="true">➤</span>
+          </div>
+        </section>
+      </div>
+      <p id="tour-wallpaper-note" hidden>Для предпросмотра используются локальные обои. В файл этой платформы можно добавить ссылку на облачные обои.</p>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

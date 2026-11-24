@@ -122,6 +122,15 @@ bind("historyComposeIconFg", "chat_messagePanelIcons", "chat_inputPanel_panelCon
 bind("historySendIconFg", "chat_messagePanelSend", "chat_inputPanel_panelControlAccent", "");
 bind("historyReplyIconFg", "chat_replyPanelIcons", "", "chatReplyTitle");
 bind("historyReplyCancelFg", "chat_topPanelClose", "", "");
+bind("historyPeerUserpicFg", "avatar_text", "", "");
+bind("historyPeer2UserpicBg", "avatar_backgroundGreen", "", "peerAvatarGreenTop");
+bind("historyPeer2UserpicBg2", "avatar_background2Green", "", "peerAvatarGreenBottom");
+bind("historyPeer4UserpicBg", "avatar_backgroundBlue", "", "peerAvatarBlueTop");
+bind("historyPeer4UserpicBg2", "avatar_background2Blue", "", "peerAvatarBlueBottom");
+bind("historyPeer5UserpicBg", "avatar_backgroundViolet", "", "peerAvatarVioletTop");
+bind("historyPeer5UserpicBg2", "avatar_background2Violet", "", "peerAvatarVioletBottom");
+bind("historyPeer7UserpicBg", "avatar_backgroundCyan", "", "peerAvatarCyanTop");
+bind("historyPeer7UserpicBg2", "avatar_background2Cyan", "", "peerAvatarCyanBottom");
 bind("emojiPanBg", "chat_emojiPanelBackground", "chat_inputMediaPanel_stickersBg", "");
 bind("emojiIconFg", "chat_emojiPanelIcon", "chat_inputMediaPanel_panelIcon", "");
 bind("emojiPanHeaderFg", "chat_emojiPanelStickerSetName", "chat_inputMediaPanel_stickersSectionText", "");
@@ -141,9 +150,9 @@ function templateColor(platform: NativePlatform, desktopKey: string) {
 
 export function platformColor(platform: ThemePlatform, key: string, palette: Palette, base: Palette) {
   const color = palette.color(key);
-  return platform !== "tdesktop" && color === base.color(key)
-    ? templateColor(platform, key) ?? color
-    : color;
+  if (platform === "tdesktop") return color;
+  if (!bindings.get(key)?.[platform].length) return base.color(key);
+  return color === base.color(key) ? templateColor(platform, key) ?? color : color;
 }
 
 function nativeFields(platform: NativePlatform, palette: Palette, base: Palette) {

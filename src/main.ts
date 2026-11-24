@@ -7,6 +7,7 @@ import { Palette, readDefaults } from "./palette.ts";
 import { readTheme, readWallpaper, wallpaperBlob, type ImportedTheme, type Wallpaper } from "./theme.ts";
 import { exportPlatformTheme, platforms, type ThemePlatform } from "./platform-themes.ts";
 import { loadDraft, saveDraft } from "./editor-draft.ts";
+import { setupThemeTour } from "./theme-tour.ts";
 import "./style.css";
 import "./workspace.css";
 
@@ -26,6 +27,7 @@ let edited = false;
 let draftWrite = Promise.resolve();
 let draftAccount: number | undefined;
 let draftRevision = 0;
+let updateThemeTour: (() => void) | undefined;
 
 const catalogBindings = bindings.trimEnd().split("\n").slice(1).map((row) => {
   const [key, component, state, property, description, source, implementation] = row.split("\t");
@@ -84,6 +86,7 @@ getElement("palette-coverage-count").textContent =
   `${previewKeys.size} из ${defaults.size} · ${percent.format(previewKeys.size / defaults.size)}`;
 
 function updatePreview() {
+  updateThemeTour?.();
   for (const example of examples) {
     for (const [property, control] of example.controls) {
       const color = currentPalette.color(control.key);
@@ -330,6 +333,7 @@ function showWallpaper() {
   resetTheme.disabled = currentPalette === basePalette && wallpaperOverride === undefined
     && [...metadataInputs.values()].every((input) => !input.value);
   showThemeFields();
+  updateThemeTour?.();
 }
 
 function showThemeFields() {
@@ -839,6 +843,9 @@ async function switchDraftAccount(account?: number) {
   await restoreDraft();
 }
 
+updateThemeTour = setupThemeTour(getElement("preview"), getElement("editor-page"), () => ({
+  palette: currentPalette, base: basePalette, wallpaperUrl, tiled: wallpaperTiled.checked,
+}));
 void restoreDraft();
 
 const appearance = getElement<HTMLButtonElement>("editor-appearance");
