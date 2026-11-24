@@ -10,6 +10,7 @@ import { loadDraft, saveDraft } from "./editor-draft.ts";
 import { setupThemeTour } from "./theme-tour.ts";
 import "./style.css";
 import "./workspace.css";
+import "./catalog-scenes.css";
 
 function getElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -698,11 +699,11 @@ function showPreviewGuide() {
 previewGuide.addEventListener("change", showPreviewGuide);
 showPreviewGuide();
 const sceneGroups = {
-  "Чаты": ["unread-dot", "unread-badge", "active-button", "chat-folder", "chat-archive", "chat-search", "peer-avatar", "scroll-track"],
-  "Сообщения": ["reply", "compose-reply", "service-message", "unread-separator", "chat-to-bottom", "message-status", "peer-name", "pinned-message", "link-preview", "poll", "reaction", "bot-keyboard", "compose", "channel-join", "comments", "message-notification", "location-pin"],
-  "Медиа и истории": ["round-video", "voice-media", "photo-media", "video-media", "file-media", "audio-media", "shared-attachments", "shared-selection", "media-viewer", "viewer-document", "video-playback", "audio-player", "picture-in-picture", "web-video", "story-ring", "story-playback"],
-  "Звонки": ["call-panel", "group-members", "group-menu", "group-call-bar", "call-leave"],
-  "Меню и диалоги": ["menu-action", "toast", "short-tooltip", "light-dialog-button", "confirm-dialog"],
+  "Чаты": ["unread-dot", "unread-badge", "active-button", "chat-folder", "chat-archive", "chat-search", "peer-avatar", "scroll-track", "chat-row-details", "chat-list-press", "chat-toolbar", "search-results-markers", "contact-list-colors", "sidebar-navigation-colors", "chat-event-icons"],
+  "Сообщения": ["reply", "compose-reply", "service-message", "unread-separator", "chat-to-bottom", "message-status", "peer-name", "pinned-message", "link-preview", "poll", "reaction", "bot-keyboard", "compose", "channel-join", "comments", "message-notification", "location-pin", "message-surface-details", "compose-toolbar-icons", "admin-ranks"],
+  "Медиа и истории": ["round-video", "voice-media", "photo-media", "video-media", "file-media", "audio-media", "shared-attachments", "shared-selection", "media-viewer", "viewer-document", "video-playback", "audio-player", "picture-in-picture", "web-video", "story-ring", "story-playback", "message-media-overlays", "emoji-panel-colors", "viewer-controls-colors"],
+  "Звонки": ["call-panel", "group-members", "group-menu", "group-call-bar", "call-leave", "call-history-arrows", "call-message-arrows", "active-group-call-bar"],
+  "Меню и диалоги": ["menu-action", "toast", "short-tooltip", "light-dialog-button", "confirm-dialog", "context-submenu", "main-menu-header", "settings-section-icons", "profile-details", "login-illustration", "notification-setup-sample", "premium-accent", "important-hint"],
   "Окно и трей": ["window-title", "windows-title-controls", "tray-counter"],
 } as const;
 
