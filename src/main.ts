@@ -156,6 +156,7 @@ function showProperty(example: typeof examples[number], property: string) {
 
 function renderControls(example: typeof examples[number]) {
   const previousProperty = example.propertyPicker.value;
+  for (const property of example.controls.keys()) example.card.style.removeProperty(`--example-${property}`);
   example.controls.clear();
   example.properties.replaceChildren();
   example.propertyPicker.replaceChildren();
@@ -673,6 +674,14 @@ paletteCatalog.addEventListener("toggle", () => {
       link.textContent = binding.description;
       const status = binding.implementation === "-" ? ", пример пока не добавлен" : "";
       line.append(link, document.createTextNode(` (${binding.component}, ${binding.state})${status}`));
+      if (binding.implementation !== "-") {
+        const scene = document.createElement("button");
+        scene.type = "button";
+        scene.className = "catalog-open-scene";
+        scene.textContent = "Показать в сцене";
+        scene.addEventListener("click", () => showBindingScene(binding));
+        line.append(" ", scene);
+      }
       description.append(line);
     }
     list.append(term, description);
@@ -699,12 +708,12 @@ function showPreviewGuide() {
 previewGuide.addEventListener("change", showPreviewGuide);
 showPreviewGuide();
 const sceneGroups = {
-  "Чаты": ["unread-dot", "unread-badge", "active-button", "chat-folder", "chat-archive", "chat-search", "peer-avatar", "scroll-track", "chat-row-details", "chat-list-press", "chat-toolbar", "search-results-markers", "contact-list-colors", "sidebar-navigation-colors", "chat-event-icons"],
-  "Сообщения": ["reply", "compose-reply", "service-message", "unread-separator", "chat-to-bottom", "message-status", "peer-name", "pinned-message", "link-preview", "poll", "reaction", "bot-keyboard", "compose", "channel-join", "comments", "message-notification", "location-pin", "message-surface-details", "compose-toolbar-icons", "admin-ranks"],
-  "Медиа и истории": ["round-video", "voice-media", "photo-media", "video-media", "file-media", "audio-media", "shared-attachments", "shared-selection", "media-viewer", "viewer-document", "video-playback", "audio-player", "picture-in-picture", "web-video", "story-ring", "story-playback", "message-media-overlays", "emoji-panel-colors", "viewer-controls-colors"],
-  "Звонки": ["call-panel", "group-members", "group-menu", "group-call-bar", "call-leave", "call-history-arrows", "call-message-arrows", "active-group-call-bar"],
-  "Меню и диалоги": ["menu-action", "toast", "short-tooltip", "light-dialog-button", "confirm-dialog", "context-submenu", "main-menu-header", "settings-section-icons", "profile-details", "login-illustration", "notification-setup-sample", "premium-accent", "important-hint"],
-  "Окно и трей": ["window-title", "windows-title-controls", "tray-counter"],
+  "Чаты": ["unread-dot", "unread-badge", "active-button", "chat-folder", "chat-archive", "chat-search", "peer-avatar", "scroll-track", "chat-row-details", "chat-list-press", "chat-toolbar", "search-results-markers", "contact-list-colors", "sidebar-navigation-colors", "chat-event-icons", "extra-forward", "saved-avatar", "extra-active-controls"],
+  "Сообщения": ["reply", "compose-reply", "service-message", "unread-separator", "chat-to-bottom", "message-status", "peer-name", "pinned-message", "link-preview", "poll", "reaction", "bot-keyboard", "compose", "channel-join", "comments", "message-notification", "location-pin", "message-surface-details", "compose-toolbar-icons", "admin-ranks", "extra-spellcheck", "extra-reply-sticker", "extra-message-status", "extra-bot-reply", "extra-bot-inline", "paid-reaction"],
+  "Медиа и истории": ["round-video", "voice-media", "photo-media", "video-media", "file-media", "audio-media", "shared-attachments", "shared-selection", "media-viewer", "viewer-document", "video-playback", "audio-player", "picture-in-picture", "web-video", "story-ring", "story-playback", "message-media-overlays", "emoji-panel-colors", "viewer-controls-colors", "extra-audio-file", "extra-media-quiz", "extra-thumb-loading", "extra-media-actions", "extra-media-bars", "extra-photo-crop"],
+  "Звонки": ["call-panel", "group-members", "group-menu", "group-call-bar", "call-leave", "call-history-arrows", "call-message-arrows", "active-group-call-bar", "extra-call-window", "extra-call-video"],
+  "Меню и диалоги": ["menu-action", "toast", "short-tooltip", "light-dialog-button", "confirm-dialog", "context-submenu", "main-menu-header", "settings-section-icons", "profile-details", "login-illustration", "notification-setup-sample", "premium-accent", "important-hint", "extra-window-depth", "extra-slide", "extra-destructive-action", "extra-box-chrome", "extra-session-close", "extra-poll-options", "extra-tip", "extra-settings-glyphs", "credits-icon", "profile-balance"],
+  "Окно и трей": ["window-title", "windows-title-controls", "tray-counter", "mac-tray-counter", "os-support-warning"],
 } as const;
 
 const sceneOptions = new Map(examples.map(({ card }) => {
@@ -729,6 +738,21 @@ scenePicker.append(settingsGroup);
 function showScene() {
   for (const { card } of examples) card.hidden = card.dataset.component !== scenePicker.value;
 }
+function showBindingScene(binding: typeof catalogBindings[number]) {
+  const example = examples.find(({ card }) => card.dataset.component === binding.component);
+  if (!example) return;
+  scenePicker.value = binding.component;
+  if (example.state) {
+    example.state.value = binding.state;
+    renderControls(example);
+    updatePreview();
+  }
+  showScene();
+  showProperty(example, binding.property);
+  example.controls.get(binding.property)?.hex.focus({ preventScroll: true });
+  example.card.scrollIntoView({ block: "nearest" });
+}
+
 scenePicker.addEventListener("change", showScene);
 showScene();
 

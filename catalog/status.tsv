@@ -23,3 +23,20 @@ walletSubBalanceFg	Место использования не найдено в 
 walletTopLabelFg	Место использования не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:641
 walletTopIconFg	Место использования не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:642
 walletTopIconRipple	Место использования не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:643
+callBg	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:556
+cancelIconFg	Резервный цвет boxTitleCloseFg и historyReplyCancelFg для значков закрытия; собственное место отрисовки не найдено	Telegram/lib_ui/ui/colors.palette:131
+cancelIconFgOver	Резервный цвет boxTitleCloseFgOver и historyReplyCancelFgOver для значков под курсором; собственное место отрисовки не найдено	Telegram/lib_ui/ui/colors.palette:132
+emojiPanHeaderBg	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:251
+filterInputBorderFg	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:76
+historyPeer3NameFg	Жёлтый слот присутствует в массиве палитры, но карта простых индексов 7.4.1 его пропускает	Telegram/SourceFiles/ui/chat/chat_style.cpp:1503
+historyPeer3NameFgSelected	Жёлтый слот присутствует в массиве палитры, но карта простых индексов 7.4.1 его пропускает	Telegram/SourceFiles/ui/chat/chat_style.cpp:1503
+historyPeer3UserpicBg	Жёлтый слот присутствует в массиве палитры, но карта простых индексов 7.4.1 его пропускает	Telegram/SourceFiles/ui/chat/chat_style.cpp:1503
+historyPeer3UserpicBg2	Жёлтый слот присутствует в массиве палитры, но карта простых индексов 7.4.1 его пропускает	Telegram/SourceFiles/ui/chat/chat_style.cpp:1503
+mediaviewMenuBg	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:520
+mediaviewMenuBgRipple	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:522
+menuBgOver	Резервный цвет botKbBg для кнопки бота; собственное место отрисовки не найдено	Telegram/lib_ui/ui/colors.palette:54
+menuBgRipple	Резервный цвет botKbDownBg для нажатия кнопки бота; собственное место отрисовки не найдено	Telegram/lib_ui/ui/colors.palette:55
+menuSubmenuArrowFg	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:58
+profileAdminStartFg	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:489
+profileStatusFgOver	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:486
+settingsIconBgArchive	Самостоятельное место отрисовки не найдено в проверенных исходниках 7.4.1	Telegram/lib_ui/ui/colors.palette:337

@@ -280,23 +280,8 @@ trayCounterBgMute	tray-counter	muted	background	Фон счётчика	Telegram
 trayCounterFg	tray-counter	muted	foreground	Цифры счётчика	Telegram/SourceFiles/platform/linux/tray_linux.cpp:212	index.html	-
 titleFg	mac-title-text	inactive	foreground	Цвет заголовка в неактивном окне на macOS, когда заголовок рисует Telegram	Telegram/lib_ui/ui/platform/mac/ui_window_title_mac.mm:124	-	-
 titleFgActive	mac-title-text	active	foreground	Цвет заголовка в активном окне на macOS, когда заголовок рисует Telegram	Telegram/lib_ui/ui/platform/mac/ui_window_title_mac.mm:124	-	-
-trayCounterBg	mac-tray-counter	normal	background	Фон счётчика в строке меню macOS, есть незаглушённые непрочитанные	Telegram/SourceFiles/platform/mac/tray_mac.mm:208	-	-
-trayCounterFg	mac-tray-counter	normal	foreground	Цифры счётчика в строке меню macOS, есть незаглушённые непрочитанные	Telegram/SourceFiles/platform/mac/tray_mac.mm:208	-	-
-trayCounterBgMute	mac-tray-counter	muted-light	background	Фон счётчика в строке меню macOS, все непрочитанные заглушены, светлое оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:208	-	-
-trayCounterFg	mac-tray-counter	muted-light	foreground	Цифры счётчика в строке меню macOS, все непрочитанные заглушены, светлое оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:208	-	-
-trayCounterBgMute	mac-tray-counter	muted-dark	background	Фон счётчика в строке меню macOS, все непрочитанные заглушены, тёмное оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:207	-	-
-trayCounterFgMacInvert	mac-tray-counter	muted-dark	foreground	Цифры счётчика в строке меню macOS, все непрочитанные заглушены, тёмное оформление macOS	Telegram/SourceFiles/platform/mac/tray_mac.mm:207	-	-
-trayCounterBgMacInvert	mac-tray-counter	pressed	background	Фон счётчика в строке меню macOS, значок нажат	Telegram/SourceFiles/platform/mac/tray_mac.mm:209	-	-
-trayCounterFgMacInvert	mac-tray-counter	pressed	foreground	Цифры счётчика в строке меню macOS, значок нажат	Telegram/SourceFiles/platform/mac/tray_mac.mm:209	-	-
-outdateSoonBg	os-support-warning	soon	background	Фон предупреждения об ОС, до даты окончания поддержки включительно	Telegram/SourceFiles/ui/controls/window_outdated_bar.cpp:98	-	-
-outdatedFg	os-support-warning	soon	text	Текст предупреждения об ОС, до даты окончания поддержки включительно	Telegram/SourceFiles/window/window.style:172	-	-
-outdatedFg	os-support-warning	soon	close-icon	Значок закрытия предупреждения об ОС, до даты окончания поддержки включительно	Telegram/SourceFiles/window/window.style:182	-	-
-outdatedBg	os-support-warning	outdated	background	Фон предупреждения об ОС, после даты окончания поддержки	Telegram/SourceFiles/ui/controls/window_outdated_bar.cpp:98	-	-
-outdatedFg	os-support-warning	outdated	text	Текст предупреждения об ОС, после даты окончания поддержки	Telegram/SourceFiles/window/window.style:172	-	-
-outdatedFg	os-support-warning	outdated	close-icon	Значок закрытия предупреждения об ОС, после даты окончания поддержки	Telegram/SourceFiles/window/window.style:182	-	-
-creditsBg1	credits-icon	normal	gradient-start	Начало градиента значка звёзд	Telegram/SourceFiles/ui/effects/premium_graphics.cpp:705	-	-
-creditsBg2	credits-icon	normal	gradient-end	Конец градиента значка звёзд	Telegram/SourceFiles/ui/effects/premium_graphics.cpp:706	-	-
-creditsStroke	credits-icon	normal	outline	Обводка значка звёзд	Telegram/SourceFiles/ui/effects/credits_graphics.cpp:96	-	-
+outdatedFg	os-support-warning	soon	close-icon	Значок закрытия предупреждения об ОС, до даты окончания поддержки включительно	Telegram/SourceFiles/window/window.style:182	index.html	-
+outdatedFg	os-support-warning	outdated	close-icon	Значок закрытия предупреждения об ОС, после даты окончания поддержки	Telegram/SourceFiles/window/window.style:182	index.html	-
 creditsBg3	paid-reaction	in-bubble	background	Фон платной реакции внутри пузыря сообщения	Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp:508	-	-
 creditsFg	premium-gift	premium-or-auction	outline	Обводка подарка с требованием Premium или аукционом	Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp:1067	-	-
 currencyFg	profile-balance	without-cover-color	icon	Тонировка значка валюты в балансе профиля без цвета обложки	Telegram/SourceFiles/info/profile/info_profile_balance_pill.cpp:171	-	-
@@ -756,3 +741,127 @@ rankUserFg	admin-ranks	normal	member	Пользовательский ранг	T
 dialogsMentionIconFg	chat-event-icons	normal	mention	Значок упоминания	Telegram/SourceFiles/dialogs/dialogs.style:592	index.html	-
 dialogsReactionIconFg	chat-event-icons	normal	reaction	Значок реакции	Telegram/SourceFiles/dialogs/dialogs.style:602	index.html	-
 dialogsPollIconFg	chat-event-icons	normal	poll	Значок опроса	Telegram/SourceFiles/dialogs/ui/dialogs_layout.style:68	index.html	-
+historyForwardChooseBg	extra-forward	normal	bg	Фон выбора чата	Telegram/SourceFiles/dialogs/dialogs_widget.cpp:877	index.html	-
+historyForwardChooseFg	extra-forward	normal	fg	Подпись выбора чата	Telegram/SourceFiles/dialogs/dialogs_widget.cpp:878	index.html	-
+historyPeerSavedMessagesBg	saved-avatar	normal	start	Верх градиента	Telegram/SourceFiles/ui/empty_userpic.cpp:389	index.html	-
+historyPeerSavedMessagesBg2	saved-avatar	normal	end	Низ градиента	Telegram/SourceFiles/ui/empty_userpic.cpp:390	index.html	-
+activeButtonBg	extra-active-controls	normal	primary	Фон активной кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	extra-active-controls	normal	text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+activeButtonSecondaryFg	extra-active-controls	normal	counter	Дополнительный счётчик	Telegram/lib_ui/ui/widgets/widgets.style:721	index.html	-
+windowSubTextFg	extra-active-controls	normal	detail	Обычный вторичный текст	Telegram/SourceFiles/api/api_chat_invite.style:27	index.html	-
+activeButtonBgOver	extra-active-controls	hover	primary	Фон активной кнопки под курсором	Telegram/lib_ui/ui/widgets/widgets.style:724	index.html	-
+activeButtonFgOver	extra-active-controls	hover	text	Текст кнопки под курсором	Telegram/lib_ui/ui/widgets/widgets.style:720	index.html	-
+activeButtonSecondaryFgOver	extra-active-controls	hover	counter	Дополнительный счётчик под курсором	Telegram/lib_ui/ui/widgets/widgets.style:722	index.html	-
+windowSubTextFgOver	extra-active-controls	hover	detail	Вторичный текст под курсором	Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp:890	index.html	-
+activeButtonBg	extra-active-controls	pressed	primary	Фон активной кнопки	Telegram/lib_ui/ui/widgets/widgets.style:723	index.html	-
+activeButtonFg	extra-active-controls	pressed	text	Текст кнопки	Telegram/lib_ui/ui/widgets/widgets.style:719	index.html	-
+activeButtonSecondaryFg	extra-active-controls	pressed	counter	Дополнительный счётчик	Telegram/lib_ui/ui/widgets/widgets.style:721	index.html	-
+activeButtonBgRipple	extra-active-controls	pressed	ripple	Волна нажатия	Telegram/SourceFiles/dialogs/dialogs.style:469	index.html	-
+windowSubTextFg	extra-active-controls	pressed	detail	Вторичный текст	Telegram/SourceFiles/api/api_chat_invite.style:27	index.html	-
+windowShadowFg	extra-window-depth	normal	shadow	Тень плавающего окна	Telegram/lib_ui/ui/widgets/widgets.style:919	index.html	-
+windowShadowFgFallback	extra-window-depth	normal	border	Рамка в резервном режиме	Telegram/lib_ui/ui/widgets/separate_panel.cpp:1663	index.html	-
+shadowFg	extra-window-depth	normal	layer	Тонкая граница всплывающего блока	Telegram/SourceFiles/support/support_autocomplete.cpp:226	index.html	-
+windowBgActive	extra-window-depth	normal	active	Активный фон переключателя	Telegram/lib_ui/ui/widgets/widgets.style:844	index.html	-
+windowFgActive	extra-window-depth	normal	fg	Галочка переключателя	Telegram/SourceFiles/boxes/filters/edit_filter_box.cpp:334	index.html	-
+slideFadeOutBg	extra-slide	normal	fade	Затемнение уходящего экрана	Telegram/SourceFiles/window/window_slide_animation.cpp:137	index.html	-
+slideFadeOutShadowFg	extra-slide	normal	shadow	Тень края страницы	Telegram/lib_ui/ui/basic.style:98	index.html	-
+attentionButtonBgOver	extra-destructive-action	hover	bg	Фон опасной кнопки	Telegram/SourceFiles/intro/intro.style:133	index.html	-
+attentionButtonFgOver	extra-destructive-action	hover	fg	Текст опасной кнопки	Telegram/SourceFiles/intro/intro.style:132	index.html	-
+attentionButtonBgOver	extra-destructive-action	pressed	bg	Фон опасной кнопки	Telegram/SourceFiles/intro/intro.style:133	index.html	-
+attentionButtonFgOver	extra-destructive-action	pressed	fg	Текст опасной кнопки	Telegram/SourceFiles/intro/intro.style:132	index.html	-
+attentionButtonBgRipple	extra-destructive-action	pressed	ripple	Волна опасной кнопки	Telegram/SourceFiles/intro/intro.style:136	index.html	-
+boxTitleAdditionalFg	extra-box-chrome	normal	subtitle	Дополнительный текст заголовка	Telegram/lib_ui/ui/layers/layers.style:131	index.html	-
+boxTitleCloseFg	extra-box-chrome	normal	close	Кнопка закрытия	Telegram/lib_ui/ui/layers/layers.style:91	index.html	-
+boxSearchBg	extra-box-chrome	normal	search	Фон поиска	Telegram/lib_ui/ui/widgets/widgets.style:1128	index.html	-
+boxDividerFg	extra-box-chrome	normal	divider	Тень разделителя	Telegram/lib_ui/ui/widgets/widgets.style:675	index.html	-
+boxTextFg	extra-box-chrome	normal	message	Основная подпись диалога	Telegram/SourceFiles/info/userpic/info_userpic_builder.style:27	index.html	-
+boxTextFgGood	extra-box-chrome	normal	good	Цвет положительного статуса	Telegram/SourceFiles/boxes/add_contact_box.cpp:1226	index.html	-
+membersAboutLimitFg	extra-box-chrome	normal	limit	Текст ограничения списка	Telegram/SourceFiles/boxes/peers/edit_peer_members.style:83	index.html	-
+boxTitleAdditionalFg	extra-box-chrome	hover	subtitle	Дополнительный текст заголовка	Telegram/lib_ui/ui/layers/layers.style:131	index.html	-
+boxTitleCloseFgOver	extra-box-chrome	hover	close	Крестик под курсором	Telegram/lib_ui/ui/layers/layers.style:92	index.html	-
+boxSearchBg	extra-box-chrome	hover	search	Фон поиска	Telegram/lib_ui/ui/widgets/widgets.style:1128	index.html	-
+boxDividerFg	extra-box-chrome	hover	divider	Тень разделителя	Telegram/lib_ui/ui/widgets/widgets.style:675	index.html	-
+boxTextFg	extra-box-chrome	hover	message	Основная подпись диалога	Telegram/SourceFiles/info/userpic/info_userpic_builder.style:27	index.html	-
+boxTextFgGood	extra-box-chrome	hover	good	Цвет положительного статуса	Telegram/SourceFiles/boxes/add_contact_box.cpp:1226	index.html	-
+membersAboutLimitFg	extra-box-chrome	hover	limit	Текст ограничения списка	Telegram/SourceFiles/boxes/peers/edit_peer_members.style:83	index.html	-
+smallCloseIconFg	extra-session-close	normal	close	Небольшой крестик	Telegram/lib_ui/ui/basic.style:119	index.html	-
+smallCloseIconFgOver	extra-session-close	hover	close	Небольшой крестик под курсором	Telegram/lib_ui/ui/basic.style:120	index.html	-
+checkboxFg	extra-poll-options	normal	check	Контур выключенного переключателя	Telegram/SourceFiles/boxes/polls.style:44	index.html	-
+sliderBgInactive	extra-poll-options	normal	rest	Незаполненная шкала	Telegram/SourceFiles/info/bot/starref/info_bot_starref_setup_widget.cpp:399	index.html	-
+sliderBgActive	extra-poll-options	normal	fill	Заполненная шкала	Telegram/SourceFiles/info/bot/starref/info_bot_starref_setup_widget.cpp:397	index.html	-
+paymentsTipActive	extra-tip	normal	tip	Цвет выбранных чаевых	Telegram/SourceFiles/payments/ui/payments.style:64	index.html	-
+settingsIconFg	extra-settings-glyphs	normal	glyph	Цвет глифа значка	Telegram/SourceFiles/settings/sections/settings_premium.style:10	index.html	-
+spellUnderline	extra-spellcheck	normal	spell	Волнистое подчёркивание	Telegram/lib_ui/ui/widgets/fields/input_field.cpp:2427	index.html	-
+msgImgReplyBarColor	extra-reply-sticker	normal	reply	Полоса цитаты на стикере	Telegram/SourceFiles/history/view/history_view_reply.cpp:1017	index.html	-
+historySendingInIconFg	extra-message-status	normal	clock	Часы отправки входящего или канального сообщения	Telegram/SourceFiles/dialogs/dialogs.style:450	index.html	-
+historyOutIconFg	extra-message-status	normal	sent	Галочки обычного сообщения	Telegram/SourceFiles/ui/chat/chat_style.style:94	index.html	-
+historySendingInIconFg	extra-message-status	selected	clock	Часы отправки	Telegram/SourceFiles/dialogs/dialogs.style:450	index.html	-
+historyOutIconFgSelected	extra-message-status	selected	sent	Галочки выделенного сообщения	Telegram/SourceFiles/ui/chat/chat_style.style:88	index.html	-
+historySendingInvertedIconFg	extra-message-status	media	clock	Часы отправки на медиа	Telegram/SourceFiles/dialogs/dialogs.style:449	index.html	-
+historyIconFgInverted	extra-message-status	media	sent	Галочки на медиа	Telegram/SourceFiles/ui/chat/chat_style.style:89	index.html	-
+botKbBg	extra-bot-reply	normal	bg	Фон кнопки	Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp:139	index.html	-
+botKbColor	extra-bot-reply	normal	label	Подпись обычной кнопки	Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp:91	index.html	-
+botKbBg	extra-bot-reply	pressed	bg	Фон кнопки	Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp:139	index.html	-
+botKbDownBg	extra-bot-reply	pressed	ripple	Волна нажатия	Telegram/SourceFiles/ui/chat/chat.style:300	index.html	-
+botKbColor	extra-bot-reply	pressed	label	Подпись обычной кнопки	Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp:91	index.html	-
+botKbPrimaryBg	extra-bot-reply	primary	bg	Фон основной кнопки	Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp:141	index.html	-
+botKbDangerBg	extra-bot-reply	danger	bg	Фон опасной кнопки	Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp:143	index.html	-
+botKbSuccessBg	extra-bot-reply	success	bg	Фон положительной кнопки	Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp:144	index.html	-
+msgBotKbIconFg	extra-bot-inline	hover	glyph	Значок ссылки	Telegram/SourceFiles/ui/chat/chat.style:276	index.html	-
+msgBotKbOverBgAdd	extra-bot-inline	hover	hover	Подсветка наведения	Telegram/SourceFiles/history/view/history_view_element.cpp:302	index.html	-
+msgBotKbIconFg	extra-bot-inline	pressed	glyph	Значок ссылки	Telegram/SourceFiles/ui/chat/chat.style:276	index.html	-
+msgBotKbRippleBg	extra-bot-inline	pressed	ripple	Волна нажатия	Telegram/SourceFiles/history/history_item_components.cpp:1317	index.html	-
+historyFileNameOutFg	extra-audio-file	normal	name	Имя исходящего файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:317	index.html	-
+historyFileOutIconFg	extra-audio-file	normal	icon	Значок исходящего файла	Telegram/SourceFiles/ui/chat/chat_style.style:62	index.html	-
+historyFileOutRadialFg	extra-audio-file	normal	radial	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:323	index.html	-
+historyFileNameOutFgSelected	extra-audio-file	selected	name	Имя выделенного файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:318	index.html	-
+historyFileOutIconFgSelected	extra-audio-file	selected	icon	Значок выделенного файла	Telegram/SourceFiles/ui/chat/chat_style.style:63	index.html	-
+historyFileOutRadialFgSelected	extra-audio-file	selected	radial	Дуга загрузки выделенного файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:324	index.html	-
+msgFileThumbLinkInFgSelected	extra-media-quiz	in-selected	explain	Значок пояснения	Telegram/SourceFiles/ui/chat/chat_style.style:184	index.html	-
+msgFileThumbLinkOutFg	extra-media-quiz	out	explain	Значок пояснения	Telegram/SourceFiles/ui/chat/chat_style.style:185	index.html	-
+msgFileThumbLinkOutFgSelected	extra-media-quiz	out-selected	explain	Значок пояснения	Telegram/SourceFiles/ui/chat/chat_style.style:186	index.html	-
+msgFileInBgOver	extra-thumb-loading	normal	over	Фон проигрывания под курсором	Telegram/SourceFiles/overview/overview.style:98	index.html	-
+historyFileThumbIconFg	extra-thumb-loading	normal	icon	Иконка проигрывания файла	Telegram/SourceFiles/overview/overview.style:81	index.html	-
+radialBg	extra-thumb-loading	normal	bg	Фон диска загрузки	Telegram/SourceFiles/overview/overview_layout.cpp:215	index.html	-
+radialFg	extra-thumb-loading	normal	fg	Дуга загрузки	Telegram/SourceFiles/overview/overview_layout.cpp:217	index.html	-
+mediaPlayerDisabledFg	extra-media-actions	normal	disabled	Отключённая кнопка плеера	Telegram/SourceFiles/media/player/media_player.style:309	index.html	-
+mediaviewPlaybackIconRipple	extra-media-actions	normal	ripple	Отблеск при нажатии кнопки просмотра	Telegram/SourceFiles/media/view/media_view.style:38	index.html	-
+songCoverOverlayFg	extra-media-actions	normal	overlay	Затемнение обложки аудио	Telegram/SourceFiles/overview/overview_layout.cpp:1494	index.html	-
+imageBg	extra-media-bars	normal	bars	Боковые поля кадра	Telegram/SourceFiles/media/clip/media_clip_reader.cpp:76	index.html	-
+imageBgTransparent	extra-media-bars	transparent	bars	Фон при прозрачности	Telegram/SourceFiles/media/clip/media_clip_reader.cpp:102	index.html	-
+photoCropFadeBg	extra-photo-crop	normal	fade	Затемнённая область за кадром	Telegram/SourceFiles/editor/editor_crop.cpp:115	index.html	-
+photoCropPointFg	extra-photo-crop	normal	corner	Угол рамки обрезки	Telegram/SourceFiles/editor/editor_crop.cpp:205	index.html	-
+photoEditorItemBaseHandleFg	extra-photo-crop	normal	handle	Ручка объекта	Telegram/SourceFiles/editor/scene/scene_item_base.cpp:195	index.html	-
+callBgButton	extra-call-window	normal	header	Подложка кнопки заголовка	Telegram/SourceFiles/calls/calls.style:527	index.html	-
+callIconBg	extra-call-window	normal	idle	Фон обычной кнопки звонка	Telegram/SourceFiles/calls/calls.style:169	index.html	-
+callIconBgActive	extra-call-window	normal	active	Фон активной кнопки звонка	Telegram/SourceFiles/calls/calls.style:159	index.html	-
+callIconFgActive	extra-call-window	normal	icon	Значок активной кнопки звонка	Telegram/SourceFiles/calls/calls.style:156	index.html	-
+callIconActiveRipple	extra-call-window	normal	active-ripple	Волна активного действия	Telegram/SourceFiles/calls/calls.style:178	index.html	-
+callAnswerBgOuter	extra-call-window	normal	answer-outer	Внешний ореол ответа	Telegram/SourceFiles/calls/calls.style:133	index.html	-
+callAnswerRipple	extra-call-window	normal	answer-ripple	Волна кнопки ответа	Telegram/SourceFiles/calls/calls.style:125	index.html	-
+callHangupRipple	extra-call-window	normal	hangup-ripple	Волна завершения звонка	Telegram/SourceFiles/calls/calls.style:148	index.html	-
+callMuteRipple	extra-call-window	normal	mute-ripple	Волна при выключении микрофона	Telegram/SourceFiles/calls/calls.style:166	index.html	-
+groupCallVideoTextFg	extra-call-video	normal	name	Имя участника на плитке	Telegram/SourceFiles/calls/group/calls_group_viewport_tile.cpp:168	index.html	-
+groupCallVideoSubTextFg	extra-call-video	normal	subtitle	Вторичный текст плитки	Telegram/SourceFiles/calls/calls.style:1165	index.html	-
+groupCallMembersBgRipple	extra-call-video	normal	ripple	Волна на поверхности группового звонка	Telegram/SourceFiles/calls/calls.style:638	index.html	-
+groupCallForceMuted3	extra-call-video	normal	start	Первый цвет блокировки микрофона	Telegram/SourceFiles/ui/controls/call_mute_button.cpp:155	index.html	-
+groupCallForceMuted2	extra-call-video	normal	mid	Средний цвет блокировки микрофона	Telegram/SourceFiles/ui/controls/call_mute_button.cpp:156	index.html	-
+groupCallForceMuted1	extra-call-video	normal	end	Последний цвет блокировки микрофона	Telegram/SourceFiles/ui/controls/call_mute_button.cpp:157	index.html	-
+outdateSoonBg	os-support-warning	soon	background	Фон предупреждения	Telegram/SourceFiles/ui/controls/window_outdated_bar.cpp:98	index.html	-
+outdatedFg	os-support-warning	soon	text	Текст предупреждения	Telegram/SourceFiles/window/window.style:172	index.html	-
+outdatedBg	os-support-warning	outdated	background	Фон после окончания поддержки	Telegram/SourceFiles/ui/controls/window_outdated_bar.cpp:98	index.html	-
+outdatedFg	os-support-warning	outdated	text	Текст предупреждения	Telegram/SourceFiles/window/window.style:172	index.html	-
+creditsBg1	credits-icon	normal	gradient-start	Начало градиента значка	Telegram/SourceFiles/ui/effects/premium_graphics.cpp:705	index.html	-
+creditsBg2	credits-icon	normal	gradient-end	Конец градиента значка	Telegram/SourceFiles/ui/effects/premium_graphics.cpp:706	index.html	-
+creditsFg	credits-icon	normal	foreground	Обводка условия получения подарка	Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp:1067	index.html	-
+creditsStroke	credits-icon	normal	outline	Обводка значка звёзд	Telegram/SourceFiles/ui/effects/credits_graphics.cpp:96	index.html	-
+creditsBg3	paid-reaction	normal	background	Фон платной реакции	Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp:508	index.html	-
+currencyFg	profile-balance	normal	icon	Тонировка значка валюты	Telegram/SourceFiles/info/profile/info_profile_balance_pill.cpp:171	index.html	-
+trayCounterBg	mac-tray-counter	normal	background	Фон счётчика	Telegram/SourceFiles/platform/mac/tray_mac.mm:202	index.html	-
+trayCounterFg	mac-tray-counter	normal	foreground	Текст счётчика	Telegram/SourceFiles/platform/mac/tray_mac.mm:203	index.html	-
+trayCounterBgMute	mac-tray-counter	muted-light	background	Фон счётчика	Telegram/SourceFiles/platform/mac/tray_mac.mm:202	index.html	-
+trayCounterFg	mac-tray-counter	muted-light	foreground	Текст счётчика	Telegram/SourceFiles/platform/mac/tray_mac.mm:203	index.html	-
+trayCounterBgMute	mac-tray-counter	muted-dark	background	Фон счётчика	Telegram/SourceFiles/platform/mac/tray_mac.mm:202	index.html	-
+trayCounterFgMacInvert	mac-tray-counter	muted-dark	foreground	Текст счётчика	Telegram/SourceFiles/platform/mac/tray_mac.mm:204	index.html	-
+trayCounterBgMacInvert	mac-tray-counter	pressed	background	Фон счётчика	Telegram/SourceFiles/platform/mac/tray_mac.mm:205	index.html	-
+trayCounterFgMacInvert	mac-tray-counter	pressed	foreground	Текст счётчика	Telegram/SourceFiles/platform/mac/tray_mac.mm:204	index.html	-

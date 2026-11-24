@@ -232,7 +232,9 @@ main { width: min(44rem, calc(100% - 2rem)); margin: 1.65rem auto 4rem; }
 [data-show-boundaries] .preview [data-editing]:not(:focus-visible) {
   outline: 2px dashed #14243c;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px #fff;
+}
+:root[data-editor-dark] [data-show-boundaries] .preview [data-editing]:not(:focus-visible) {
+  outline-color: #f7f3e8;
 }
 .component-example .binding-properties { margin-top: .65rem; }
 .component-example .binding-properties dd { margin: 0; }
@@ -271,3 +273,12 @@ main { width: min(44rem, calc(100% - 2rem)); margin: 1.65rem auto 4rem; }
 #cloud-platforms legend { font-weight: 600; }
 #cloud-platforms label { display: inline-block; margin-inline-end: .75rem; padding-block: .3rem; }
 #cloud-platforms p { color: var(--muted); font-size: .9rem; }
+
+.catalog-open-scene {
+  margin-block: .16rem;
+  padding: .18rem .34rem;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--panel);
+  font: inherit;
+}

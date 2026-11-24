@@ -29,6 +29,8 @@
       <section id="workspace" class="editor-step" aria-labelledby="scene-tools-title">
         <h2 id="scene-tools-title">Настроить цвета</h2>
         <a id="open-theme-preview" class="preview-entry" href="#preview">Посмотреть тему целиком →</a>
+        <div id="editor-scene-slot">
+        <div id="scene-tools">
         <div class="scene-navigation">
           <label for="scene-picker">Что вы хотите изменить?</label>
           <select id="scene-picker"></select>
@@ -2278,6 +2280,635 @@
               <dl class="binding-properties"></dl>
             </section>
           </article>
+          <article class="component-example" hidden data-component="extra-forward" aria-labelledby="extra-forward-title">
+            <header class="component-header">
+              <h2 id="extra-forward-title">Пересылка в широком окне</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-surface" data-property="bg" style="--tone: var(--example-bg)"><span class="finish-text" data-property="fg" style="--tone: var(--example-fg)">Выберите чат для пересылки</span></div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-forward-element">Элемент</label>
+              <select class="property-picker" id="extra-forward-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="saved-avatar" aria-labelledby="saved-avatar-title">
+            <header class="component-header">
+              <h2 id="saved-avatar-title">Аватар Избранного</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-avatar"><span class="finish-avatar-top" data-property="start" style="--tone: var(--example-start)"></span><span class="finish-avatar-bottom" data-property="end" style="--tone: var(--example-end)"></span><b>▣</b></span> Избранное</div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="saved-avatar-element">Элемент</label>
+              <select class="property-picker" id="saved-avatar-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-active-controls" aria-labelledby="extra-active-controls-title">
+            <header class="component-header">
+              <h2 id="extra-active-controls-title">Активные кнопки и счётчики</h2>
+              <div class="scene-state">
+                <label for="extra-active-controls-state">Вариант</label>
+                <select id="extra-active-controls-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">Под курсором</option>
+                  <option value="pressed">Нажатие</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-pill" data-property="primary" style="--tone: var(--example-primary)"><span class="finish-text" data-property="text" style="--tone: var(--example-text)">Подписаться</span> <span class="finish-text" data-property="counter" style="--tone: var(--example-counter)">12</span><span class="finish-wave" data-property="ripple" style="--tone: var(--example-ripple)"></span></span> <span class="finish-text" data-property="detail" style="--tone: var(--example-detail)">Обновление списка</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-active-controls-element">Элемент</label>
+              <select class="property-picker" id="extra-active-controls-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-window-depth" aria-labelledby="extra-window-depth-title">
+            <header class="component-header">
+              <h2 id="extra-window-depth-title">Тени окна и диалога</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-shadow" data-property="shadow" style="--tone: var(--example-shadow)"><div class="finish-outline" data-property="border" style="--tone: var(--example-border)"><span class="finish-inner-shadow" data-property="layer" style="--tone: var(--example-layer)">Выбор фотографии</span></div></div>
+                  <div class="finish-row"><span class="finish-pill" data-property="active" style="--tone: var(--example-active)"><span class="finish-text" data-property="fg" style="--tone: var(--example-fg)">✓</span></span> Выбранный вариант</div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-window-depth-element">Элемент</label>
+              <select class="property-picker" id="extra-window-depth-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-slide" aria-labelledby="extra-slide-title">
+            <header class="component-header">
+              <h2 id="extra-slide-title">Переход между разделами</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-slide"><div class="finish-page">Устройства<br><small>Активные сеансы</small></div><span class="finish-fade" data-property="fade" style="--tone: var(--example-fade)"></span><span class="finish-slide-shadow" data-property="shadow" style="--tone: var(--example-shadow)"></span><div class="finish-page">Настройки</div></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-slide-element">Элемент</label>
+              <select class="property-picker" id="extra-slide-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-destructive-action" aria-labelledby="extra-destructive-action-title">
+            <header class="component-header">
+              <h2 id="extra-destructive-action-title">Опасное действие в окне</h2>
+              <div class="scene-state">
+                <label for="extra-destructive-action-state">Вариант</label>
+                <select id="extra-destructive-action-state">
+                  <option value="hover">Под курсором</option>
+                  <option value="pressed">Нажатие</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-pill" data-property="bg" style="--tone: var(--example-bg)"><span class="finish-text" data-property="fg" style="--tone: var(--example-fg)">Выйти из аккаунта</span><span class="finish-wave" data-property="ripple" style="--tone: var(--example-ripple)"></span></span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-destructive-action-element">Элемент</label>
+              <select class="property-picker" id="extra-destructive-action-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-box-chrome" aria-labelledby="extra-box-chrome-title">
+            <header class="component-header">
+              <h2 id="extra-box-chrome-title">Шапка и содержание диалога</h2>
+              <div class="scene-state">
+                <label for="extra-box-chrome-state">Вариант</label>
+                <select id="extra-box-chrome-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">Курсор над крестиком</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><strong>Пригласить участников</strong> <span class="finish-text" data-property="subtitle" style="--tone: var(--example-subtitle)">24</span> <span class="finish-icon" data-property="close" style="--tone: var(--example-close)">×</span></div>
+                  <div class="finish-field" data-property="search" style="--tone: var(--example-search)">Поиск по имени</div>
+                  <span class="finish-rule" data-property="divider" style="--tone: var(--example-divider)"></span>
+                  <div class="finish-row"><span class="finish-text" data-property="message" style="--tone: var(--example-message)">Анна Орлова</span> <span class="finish-text" data-property="good" style="--tone: var(--example-good)">Можно добавить</span></div>
+                  <span class="finish-text" data-property="limit" style="--tone: var(--example-limit)">Можно просмотреть до 200 последних участников</span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-box-chrome-element">Элемент</label>
+              <select class="property-picker" id="extra-box-chrome-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-session-close" aria-labelledby="extra-session-close-title">
+            <header class="component-header">
+              <h2 id="extra-session-close-title">Завершение сеанса</h2>
+              <div class="scene-state">
+                <label for="extra-session-close-state">Вариант</label>
+                <select id="extra-session-close-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">Под курсором</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span>Firefox · Linux<br><small>Последняя активность сегодня</small></span> <span class="finish-icon" data-property="close" style="--tone: var(--example-close)">×</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-session-close-element">Элемент</label>
+              <select class="property-picker" id="extra-session-close-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-poll-options" aria-labelledby="extra-poll-options-title">
+            <header class="component-header">
+              <h2 id="extra-poll-options-title">Флажок и шкала</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-check" data-property="check" style="--tone: var(--example-check)"></span> Разрешить повторное голосование</div>
+                  <span class="finish-range" data-property="rest" style="--tone: var(--example-rest)"><span class="finish-range-fill" data-property="fill" style="--tone: var(--example-fill)"></span></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-poll-options-element">Элемент</label>
+              <select class="property-picker" id="extra-poll-options-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-tip" aria-labelledby="extra-tip-title">
+            <header class="component-header">
+              <h2 id="extra-tip-title">Чаевые при оплате</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <strong>Добавить чаевые</strong>
+                  <div class="finish-row"><span class="finish-base-pill">50 ₽</span> <span class="finish-tip" data-property="tip" style="--tone: var(--example-tip)">100 ₽</span> <span class="finish-base-pill">150 ₽</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-tip-element">Элемент</label>
+              <select class="property-picker" id="extra-tip-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-settings-glyphs" aria-labelledby="extra-settings-glyphs-title">
+            <header class="component-header">
+              <h2 id="extra-settings-glyphs-title">Значки настроек Premium</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-setting-icon" data-property="glyph" style="--tone: var(--example-glyph)">◌</span> Фоны чатов</div>
+                  <div class="finish-row"><span class="finish-setting-icon" data-property="glyph" style="--tone: var(--example-glyph)">✦</span> Стикеры и эмодзи</div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-settings-glyphs-element">Элемент</label>
+              <select class="property-picker" id="extra-settings-glyphs-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-spellcheck" aria-labelledby="extra-spellcheck-title">
+            <header class="component-header">
+              <h2 id="extra-spellcheck-title">Проверка орфографии</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-field">Встретимся у <span class="finish-spelling" data-property="spell" style="--tone: var(--example-spell)">перона</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-spellcheck-element">Элемент</label>
+              <select class="property-picker" id="extra-spellcheck-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-reply-sticker" aria-labelledby="extra-reply-sticker-title">
+            <header class="component-header">
+              <h2 id="extra-reply-sticker-title">Ответ на стикер</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-sticker">☕</span> <span class="finish-reply" data-property="reply" style="--tone: var(--example-reply)">Анна · Стикер</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-reply-sticker-element">Элемент</label>
+              <select class="property-picker" id="extra-reply-sticker-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-message-status" aria-labelledby="extra-message-status-title">
+            <header class="component-header">
+              <h2 id="extra-message-status-title">Метки отправки сообщений</h2>
+              <div class="scene-state">
+                <label for="extra-message-status-state">Вариант</label>
+                <select id="extra-message-status-state">
+                  <option value="normal">Обычная отправка</option>
+                  <option value="selected">Выделено</option>
+                  <option value="media">На медиа</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span>5 просмотров</span> <span class="finish-text" data-property="clock" style="--tone: var(--example-clock)">◷</span> <span class="finish-text" data-property="sent" style="--tone: var(--example-sent)">✓✓</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-message-status-element">Элемент</label>
+              <select class="property-picker" id="extra-message-status-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-bot-reply" aria-labelledby="extra-bot-reply-title">
+            <header class="component-header">
+              <h2 id="extra-bot-reply-title">Клавиатура ответа бота</h2>
+              <div class="scene-state">
+                <label for="extra-bot-reply-state">Вариант</label>
+                <select id="extra-bot-reply-state">
+                  <option value="normal">Обычная</option>
+                  <option value="pressed">Нажата</option>
+                  <option value="primary">Основная</option>
+                  <option value="danger">Опасное действие</option>
+                  <option value="success">Положительное действие</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-pill" data-property="bg" style="--tone: var(--example-bg)"><span class="finish-text" data-property="label" style="--tone: var(--example-label)">Выбрать маршрут</span><span class="finish-wave" data-property="ripple" style="--tone: var(--example-ripple)"></span></span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-bot-reply-element">Элемент</label>
+              <select class="property-picker" id="extra-bot-reply-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-bot-inline" aria-labelledby="extra-bot-inline-title">
+            <header class="component-header">
+              <h2 id="extra-bot-inline-title">Кнопка под сообщением бота</h2>
+              <div class="scene-state">
+                <label for="extra-bot-inline-state">Вариант</label>
+                <select id="extra-bot-inline-state">
+                  <option value="hover">Под курсором</option>
+                  <option value="pressed">Нажатие</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-inline-button">Открыть маршрут <span class="finish-icon" data-property="glyph" style="--tone: var(--example-glyph)">↗</span><span class="finish-button-overlay" data-property="hover" style="--tone: var(--example-hover)"></span><span class="finish-wave" data-property="ripple" style="--tone: var(--example-ripple)"></span></span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-bot-inline-element">Элемент</label>
+              <select class="property-picker" id="extra-bot-inline-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-audio-file" aria-labelledby="extra-audio-file-title">
+            <header class="component-header">
+              <h2 id="extra-audio-file-title">Исходящая аудиозапись и загрузка</h2>
+              <div class="scene-state">
+                <label for="extra-audio-file-state">Вариант</label>
+                <select id="extra-audio-file-state">
+                  <option value="normal">Обычная</option>
+                  <option value="selected">Выделена</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-download"><span class="finish-radial" data-property="radial" style="--tone: var(--example-radial)"></span><span class="finish-icon" data-property="icon" style="--tone: var(--example-icon)">↓</span></span> <span><span class="finish-text" data-property="name" style="--tone: var(--example-name)">У причала.ogg</span><br><small>2,6 МБ</small></span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-audio-file-element">Элемент</label>
+              <select class="property-picker" id="extra-audio-file-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-media-quiz" aria-labelledby="extra-media-quiz-title">
+            <header class="component-header">
+              <h2 id="extra-media-quiz-title">Иконка пояснения в викторине</h2>
+              <div class="scene-state">
+                <label for="extra-media-quiz-state">Вариант</label>
+                <select id="extra-media-quiz-state">
+                  <option value="in-selected">Входящее, выделено</option>
+                  <option value="out">Исходящее</option>
+                  <option value="out-selected">Исходящее, выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span>Что изображено на фото?</span> <span class="finish-icon" data-property="explain" style="--tone: var(--example-explain)">?</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-media-quiz-element">Элемент</label>
+              <select class="property-picker" id="extra-media-quiz-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-thumb-loading" aria-labelledby="extra-thumb-loading-title">
+            <header class="component-header">
+              <h2 id="extra-thumb-loading-title">Загрузка общей музыки</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-circle" data-property="over" style="--tone: var(--example-over)"><span class="finish-icon" data-property="icon" style="--tone: var(--example-icon)">▶</span></span> Полевые записи</div>
+                  <div class="finish-row"><span class="finish-circle" data-property="bg" style="--tone: var(--example-bg)"><span class="finish-radial" data-property="fg" style="--tone: var(--example-fg)"></span></span> Загрузка</div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-thumb-loading-element">Элемент</label>
+              <select class="property-picker" id="extra-thumb-loading-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-media-actions" aria-labelledby="extra-media-actions-title">
+            <header class="component-header">
+              <h2 id="extra-media-actions-title">Управление просмотром и обложка</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-media">
+                  <div class="finish-row"><span class="finish-text" data-property="disabled" style="--tone: var(--example-disabled)">▸▸</span> <span>Следующая запись</span></div>
+                  <span class="finish-inline-button">▶ <span class="finish-wave" data-property="ripple" style="--tone: var(--example-ripple)"></span></span>
+                  <div class="finish-photo"><span class="finish-photo-overlay" data-property="overlay" style="--tone: var(--example-overlay)"></span><strong>У причала</strong></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-media-actions-element">Элемент</label>
+              <select class="property-picker" id="extra-media-actions-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-media-bars" aria-labelledby="extra-media-bars-title">
+            <header class="component-header">
+              <h2 id="extra-media-bars-title">Поля кадра</h2>
+              <div class="scene-state">
+                <label for="extra-media-bars-state">Вариант</label>
+                <select id="extra-media-bars-state">
+                  <option value="normal">Непрозрачный кадр</option>
+                  <option value="transparent">Кадр с прозрачностью</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-surface" data-property="bars" style="--tone: var(--example-bars)"><div class="finish-photo finish-frame"></div></div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-media-bars-element">Элемент</label>
+              <select class="property-picker" id="extra-media-bars-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-photo-crop" aria-labelledby="extra-photo-crop-title">
+            <header class="component-header">
+              <h2 id="extra-photo-crop-title">Кадрирование и редактирование фото</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-media">
+                  <div class="finish-photo finish-crop"><span class="finish-crop-fade" data-property="fade" style="--tone: var(--example-fade)"></span><span class="finish-crop-corner" data-property="corner" style="--tone: var(--example-corner)"></span><span class="finish-crop-handle" data-property="handle" style="--tone: var(--example-handle)"></span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-photo-crop-element">Элемент</label>
+              <select class="property-picker" id="extra-photo-crop-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-call-window" aria-labelledby="extra-call-window-title">
+            <header class="component-header">
+              <h2 id="extra-call-window-title">Панель звонка и нажатия</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-media">
+                  <div class="finish-row"><strong>Лена Морозова</strong> <span class="finish-call-header" data-property="header" style="--tone: var(--example-header)">×</span></div>
+                  <div class="finish-row"><span class="finish-circle" data-property="idle" style="--tone: var(--example-idle)">◉</span> <span class="finish-circle" data-property="active" style="--tone: var(--example-active)"><span class="finish-icon" data-property="icon" style="--tone: var(--example-icon)">●</span><span class="finish-wave" data-property="active-ripple" style="--tone: var(--example-active-ripple)"></span></span> <span class="finish-outer-circle" data-property="answer-outer" style="--tone: var(--example-answer-outer)"><span class="finish-wave" data-property="answer-ripple" style="--tone: var(--example-answer-ripple)">↗</span></span> <span class="finish-hangup"><span class="finish-wave" data-property="hangup-ripple" style="--tone: var(--example-hangup-ripple)">⌁</span></span> <span class="finish-silence"><span class="finish-wave" data-property="mute-ripple" style="--tone: var(--example-mute-ripple)">⨯</span></span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-call-window-element">Элемент</label>
+              <select class="property-picker" id="extra-call-window-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="extra-call-video" aria-labelledby="extra-call-video-title">
+            <header class="component-header">
+              <h2 id="extra-call-video-title">Плитка участника группового звонка</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-media">
+                  <div class="finish-photo finish-call-tile"><span class="finish-text" data-property="name" style="--tone: var(--example-name)">Анна Орлова</span><span class="finish-text" data-property="subtitle" style="--tone: var(--example-subtitle)">Камера выключена</span><span class="finish-wave" data-property="ripple" style="--tone: var(--example-ripple)"></span></div>
+                  <div class="finish-mute-locked"><span class="finish-mute-start" data-property="start" style="--tone: var(--example-start)"></span><span class="finish-mute-mid" data-property="mid" style="--tone: var(--example-mid)"></span><span class="finish-mute-end" data-property="end" style="--tone: var(--example-end)"></span><strong>Микрофон заблокирован</strong></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="extra-call-video-element">Элемент</label>
+              <select class="property-picker" id="extra-call-video-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="mac-tray-counter" aria-labelledby="mac-tray-counter-title">
+            <header class="component-header">
+              <h2 id="mac-tray-counter-title">Счётчик в строке меню macOS</h2>
+              <div class="scene-state">
+                <label for="mac-tray-counter-state">Состояние значка</label>
+                <select id="mac-tray-counter-state">
+                  <option value="normal">Обычный</option>
+                  <option value="muted-light">Заглушён, светлая строка меню</option>
+                  <option value="muted-dark">Заглушён, тёмная строка меню</option>
+                  <option value="pressed">Нажатый</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-media">
+                  <span class="finish-tray"><span>◈</span><span class="finish-badge" data-property="background" style="--tone: var(--example-background)"><span class="finish-text" data-property="foreground" style="--tone: var(--example-foreground)">12</span></span></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="mac-tray-counter-element">Элемент</label>
+              <select class="property-picker" id="mac-tray-counter-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="os-support-warning" aria-labelledby="os-support-warning-title">
+            <header class="component-header">
+              <h2 id="os-support-warning-title">Предупреждение о поддержке системы</h2>
+              <div class="scene-state">
+                <label for="os-support-warning-state">Вариант</label>
+                <select id="os-support-warning-state">
+                  <option value="soon">До конца поддержки</option>
+                  <option value="outdated">После окончания поддержки</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-warning" data-property="background" style="--tone: var(--example-background)"><span class="finish-text" data-property="text" style="--tone: var(--example-text)">
+                    <span class="finish-warning-soon">Для этой версии системы скоро понадобится обновление.</span>
+                    <span class="finish-warning-outdated">Поддержка этой версии системы завершена.</span>
+                  </span>
+                  <span class="finish-icon" data-property="close-icon" style="--tone: var(--example-close-icon)">×</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="os-support-warning-element">Элемент</label>
+              <select class="property-picker" id="os-support-warning-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="credits-icon" aria-labelledby="credits-icon-title">
+            <header class="component-header">
+              <h2 id="credits-icon-title">Значок и подпись звёзд</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-star"><span class="finish-star-start" data-property="gradient-start" style="--tone: var(--example-gradient-start)"></span><span class="finish-star-end" data-property="gradient-end" style="--tone: var(--example-gradient-end)"></span><span class="finish-star-outline" data-property="outline" style="--tone: var(--example-outline)"></span></span> <strong>350 звёзд</strong> <span class="finish-gift-outline" data-property="foreground" style="--tone: var(--example-foreground)">Подарок Premium</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="credits-icon-element">Элемент</label>
+              <select class="property-picker" id="credits-icon-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="paid-reaction" aria-labelledby="paid-reaction-title">
+            <header class="component-header">
+              <h2 id="paid-reaction-title">Платная реакция в сообщении</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-chat-bubble">Следующая прогулка в воскресенье.<br><span class="finish-pill" data-property="background" style="--tone: var(--example-background)">✦ 5</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="paid-reaction-element">Элемент</label>
+              <select class="property-picker" id="paid-reaction-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="profile-balance" aria-labelledby="profile-balance-title">
+            <header class="component-header">
+              <h2 id="profile-balance-title">Значок валюты в балансе профиля</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="finish-panel ">
+                  <div class="finish-row"><span class="finish-icon" data-property="icon" style="--tone: var(--example-icon)">✦</span> <strong>350</strong></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="profile-balance-element">Элемент</label>
+              <select class="property-picker" id="profile-balance-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+        </div>
+        </div>
         </div>
         <div class="theme-actions theme-history" role="group" aria-label="История правок">
           <button type="button" id="undo-edit" disabled>Отменить правку</button>
@@ -2295,6 +2926,7 @@
           <p id="wallpaper-status" role="status"></p>
           <div id="wallpaper-preview" role="img" aria-label="Предпросмотр обоев чата" hidden></div>
         </details>
+        <div id="editor-catalog-slot">
         <details class="palette-catalog theme-extra" id="palette-catalog">
           <summary>Все цвета</summary>
           <div class="component-search">
@@ -2322,6 +2954,7 @@
           <p id="no-catalog-keys" hidden>Подходящих ключей нет.</p>
           <dl id="catalog-keys"></dl>
         </details>
+        </div>
         <details class="theme-extra">
           <summary>Сбросить настройки темы</summary>
           <div class="theme-actions">
@@ -2415,33 +3048,62 @@
           </select>
         </label>
       </div>
+      <nav class="tour-views" aria-label="Режим предпросмотра">
+        <button type="button" id="tour-show-messenger" aria-pressed="true">Мессенджер</button>
+        <button type="button" id="tour-show-scenes" aria-pressed="false">Все сцены Desktop</button>
+      </nav>
+      <section id="tour-scenes" class="editor-step tour-scenes" aria-labelledby="tour-scenes-title" hidden>
+        <h2 id="tour-scenes-title" tabindex="-1">Сцены и ключи Desktop</h2>
+        <p>Выберите сцену и её состояние. Для просмотра по имени ключа откройте «Все цвета».</p>
+        <div id="tour-scene-slot"></div>
+        <div id="tour-catalog-slot"></div>
+      </section>
       <div class="theme-tour-window" id="tour-window">
+        <nav id="tour-folders" class="tour-folders" aria-label="Папки чатов"></nav>
         <aside class="tour-roster" aria-labelledby="tour-roster-title">
           <header class="tour-roster-heading">
-            <div><h3 id="tour-roster-title">Переписка</h3><p>Демонстрационные чаты</p></div>
+            <h3 id="tour-roster-title" tabindex="-1">Чаты</h3>
+            <label for="tour-search" class="tour-search-label">
+              <span class="tour-visually-hidden">Найти чат</span>
+              <input id="tour-search" type="search" placeholder="Поиск по чатам">
+            </label>
           </header>
-          <label for="tour-search" class="tour-search-label">Найти чат
-            <input id="tour-search" type="search" placeholder="Имя или название">
-          </label>
+          <div id="tour-stories" class="tour-stories" role="group" aria-label="Истории"></div>
           <ul id="tour-chats" class="tour-chats"></ul>
           <p id="tour-no-chats" hidden>Чаты не найдены.</p>
         </aside>
         <section class="tour-conversation" aria-labelledby="tour-conversation-title">
           <header class="tour-conversation-heading">
+            <button type="button" id="tour-chat-back" class="tour-chat-back" aria-label="К чатам"></button>
             <div class="tour-current-avatar" id="tour-current-avatar" aria-hidden="true"></div>
-            <div><h3 id="tour-conversation-title"></h3><p id="tour-conversation-status"></p></div>
+            <div class="tour-conversation-person"><h3 id="tour-conversation-title" tabindex="-1"></h3><p id="tour-conversation-status"></p></div>
+            <button type="button" id="tour-chat-info" class="tour-header-action" aria-label="Информация о чате" aria-expanded="false" aria-controls="tour-info"></button>
           </header>
-          <div class="tour-thread" id="tour-thread">
+          <aside id="tour-info" class="tour-info" aria-label="Информация о чате" hidden></aside>
+          <div class="tour-thread" id="tour-thread" tabindex="0" aria-label="История сообщений">
             <p class="tour-date">Сегодня</p>
             <ol id="tour-messages" class="tour-messages"></ol>
           </div>
-          <div class="tour-composer">
-            <span class="tour-attach" aria-hidden="true">＋</span>
-            <label class="tour-compose-label" for="tour-compose">Текст сообщения</label>
-            <input id="tour-compose" type="text" placeholder="Сообщение" maxlength="250">
-            <span class="tour-send" aria-hidden="true">➤</span>
-          </div>
+          <form class="tour-composer" id="tour-composer">
+            <span class="tour-attach" id="tour-attach" aria-hidden="true"></span>
+            <label class="tour-visually-hidden" for="tour-compose">Текст пробного сообщения</label>
+            <input id="tour-compose" type="text" placeholder="Сообщение" maxlength="250" required autocomplete="off">
+            <button class="tour-send" id="tour-send" type="submit" aria-label="Добавить пробное сообщение"></button>
+          </form>
         </section>
+        <dialog id="tour-story" class="tour-story" aria-labelledby="tour-story-name">
+          <div class="tour-story-image"></div>
+          <div class="tour-story-progress" aria-hidden="true"></div>
+          <header>
+            <strong id="tour-story-name"></strong>
+            <form method="dialog"><button type="submit" id="tour-story-close" aria-label="Закрыть историю" autofocus></button></form>
+          </header>
+          <footer>
+            <button type="button" id="tour-story-prev" aria-label="Предыдущая история"></button>
+            <span id="tour-story-caption" role="status"></span>
+            <button type="button" id="tour-story-next" aria-label="Следующая история"></button>
+          </footer>
+        </dialog>
       </div>
       <p id="tour-wallpaper-note" hidden>Для предпросмотра используются локальные обои. В файл этой платформы можно добавить ссылку на облачные обои.</p>
     </main>
