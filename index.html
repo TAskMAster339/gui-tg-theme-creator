@@ -8,50 +8,1687 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#workspace">Редактор тем</a>
-      <nav aria-label="Редактор">
-        <a href="#my-themes">Мои темы</a>
-        <a href="#workspace">Сцены</a>
-        <a href="#palette-catalog">Все цвета</a>
-      </nav>
+      <h1 class="brand">Редактор тем Telegram</h1>
       <button id="editor-appearance" type="button" aria-pressed="false">Тёмный режим</button>
     </header>
     <main>
-      <div class="page-title" id="workspace">
-        <h1>Рабочее место</h1>
-        <p>Нажми на элемент предпросмотра, чтобы выбрать его цвет.</p>
-        <div class="palette-coverage">
-          <label for="palette-progress">Ключи с предпросмотром</label>
-          <span id="palette-coverage-count"></span>
-          <progress id="palette-progress" value="0"></progress>
+      <section class="editor-step" aria-labelledby="theme-source-title">
+        <h2 id="theme-source-title">Открыть тему</h2>
+        <p id="theme-status" role="status">Используется базовая палитра Telegram Desktop.</p>
+        <div class="theme-actions">
+          <label class="theme-import" for="theme-file">Открыть файл
+            <input type="file" id="theme-file" accept=".tdesktop-theme,.tdesktop-palette,.zip,.txt">
+          </label>
         </div>
-      </div>
+        <details id="my-themes">
+          <summary>Войти в Telegram</summary>
+          <div id="telegram-library"></div>
+        </details>
+      </section>
 
-      <details id="my-themes" class="cloud-metadata">
-        <summary>Мои темы Telegram</summary>
-        <div id="telegram-library"></div>
-      </details>
-      <section class="theme-controls" aria-labelledby="theme-controls-title">
-        <header class="theme-command-bar">
-          <h2 id="theme-controls-title">Текущая тема</h2>
-          <div class="theme-actions">
-            <a class="theme-back" href="#my-themes">← К списку тем</a>
-            <label class="theme-import" for="theme-file">Импортировать
-              <input type="file" id="theme-file" accept=".tdesktop-theme,.tdesktop-palette,.zip,.txt">
-            </label>
-            <button type="button" id="export-theme">Скачать тему</button>
-          </div>
-        </header>
+      <section id="workspace" class="editor-step" aria-labelledby="scene-tools-title">
+        <h2 id="scene-tools-title">Настроить цвета</h2>
+        <div class="scene-navigation">
+          <label for="scene-picker">Что вы хотите изменить?</label>
+          <select id="scene-picker"></select>
+        </div>
+        <label class="preview-guide" for="preview-guide">
+          <input type="checkbox" id="preview-guide" checked>
+          Показывать границы выбранного элемента
+        </label>
+        <div id="scene-preview" data-show-boundaries>
+          <article class="component-example" data-component="unread-dot" aria-labelledby="component-title">
+            <header class="component-header">
+              <h2 id="component-title">Точка непрочитанного</h2>
+              <div class="scene-state">
+                <label for="state">Состояние чата</label>
+                <select id="state">
+                  <option value="normal">Обычный</option>
+                  <option value="hover">При наведении</option>
+                  <option value="active">Открытый</option>
+                  <option value="muted">Заглушённый</option>
+                  <option value="muted-hover">Заглушённый при наведении</option>
+                  <option value="muted-active">Открытый заглушённый</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview" aria-labelledby="preview-title">
+              <h3 id="preview-title">Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="chat-window">
+                  <div class="chat-header"><span class="menu-icon" aria-hidden="true"></span>Чаты</div>
+                  <div class="chat-row" data-property="row-bg">
+                    <div class="avatar" aria-hidden="true">С</div>
+                    <div class="chat-text">
+                      <strong data-property="name">Студия</strong>
+                      <span data-property="message">Отправил новую версию</span>
+                    </div>
+                    <div class="chat-meta">
+                      <time datetime="12:48" data-property="time">12:48</time>
+                      <span id="unread-dot" data-property="background"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="unread-dot-element">Элемент</label>
+              <select class="property-picker" id="unread-dot-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="unread-badge" aria-labelledby="unread-badge-title">
+            <header class="component-header">
+              <h2 id="unread-badge-title">Счётчик непрочитанных</h2>
+              <div class="scene-state">
+                <label for="badge-state">Состояние чата</label>
+                <select id="badge-state"></select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="scene-row"><strong>Студия</strong><span class="badge" data-property="background"><span data-property="foreground">12</span></span></div></div>
+            </section>
+            <section class="properties">
+              <label for="unread-badge-element">Элемент</label>
+              <select class="property-picker" id="unread-badge-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="active-button" aria-labelledby="active-button-title">
+            <header class="component-header">
+              <h2 id="active-button-title">Основная кнопка</h2>
+              <div class="scene-state">
+                <label for="active-button-state">Состояние</label>
+                <select id="active-button-state">
+                  <option value="normal">Обычная</option>
+                  <option value="hover">При наведении</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="primary-example" data-property="background"><span data-property="foreground">Сохранить</span></div></div>
+            </section>
+            <section class="properties">
+              <label for="active-button-element">Элемент</label>
+              <select class="property-picker" id="active-button-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="chat-folder" aria-labelledby="chat-folder-title">
+            <header class="component-header">
+              <h2 id="chat-folder-title">Папка чатов</h2>
+              <div class="scene-state">
+                <label for="chat-folder-state">Состояние</label>
+                <select id="chat-folder-state">
+                  <option value="normal">Обычная</option>
+                  <option value="active">Открытая</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="folder-example" data-property="background"><span data-property="foreground">Работа</span><span class="folder-badge" data-property="badge"><span data-property="count">5</span></span></div></div>
+            </section>
+            <section class="properties">
+              <label for="chat-folder-element">Элемент</label>
+              <select class="property-picker" id="chat-folder-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="chat-archive" aria-labelledby="chat-archive-title">
+            <header class="component-header">
+              <h2 id="chat-archive-title">Архив</h2>
+              <div class="scene-state">
+                <label for="chat-archive-state">Состояние</label>
+                <select id="chat-archive-state">
+                  <option value="normal">Обычный</option>
+                  <option value="hover">При наведении</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="archive-example" data-property="background"><span class="archive-avatar" data-property="avatar">↓</span><strong data-property="foreground">Архив</strong></div></div>
+            </section>
+            <section class="properties">
+              <label for="chat-archive-element">Элемент</label>
+              <select class="property-picker" id="chat-archive-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="chat-search" aria-labelledby="chat-search-title">
+            <header class="component-header">
+              <h2 id="chat-search-title">Поле поиска</h2>
+              <div class="scene-state">
+                <label for="chat-search-state">Состояние</label>
+                <select id="chat-search-state">
+                  <option value="normal">Без фокуса</option>
+                  <option value="active">С фокусом</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="search-example" data-property="border"><div class="search-field" data-property="background"><span data-property="foreground">Поиск</span></div></div></div>
+            </section>
+            <section class="properties">
+              <label for="chat-search-element">Элемент</label>
+              <select class="property-picker" id="chat-search-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="reply" aria-labelledby="reply-title">
+            <header class="component-header">
+              <h2 id="reply-title">Сообщение с ответом</h2>
+              <div class="scene-state">
+                <label for="reply-state">Состояние</label>
+                <select id="reply-state">
+                  <option value="normal">Входящее</option>
+                  <option value="selected">Входящее, выделено</option>
+                  <option value="outgoing">Исходящее</option>
+                  <option value="outgoing-selected">Исходящее, выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="message-example" data-property="background"><div class="quote" data-property="stripe"><strong>Маша</strong><br>Когда будет встреча?</div><p data-property="text">Завтра в 10:00. <span class="message-link" data-property="link">Программа</span></p><time class="message-time" data-property="time" datetime="12:48">12:48</time></div></div>
+            </section>
+            <section class="properties">
+              <label for="reply-element">Элемент</label>
+              <select class="property-picker" id="reply-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="service-message" aria-labelledby="service-message-title">
+            <header class="component-header">
+              <h2 id="service-message-title">Служебное сообщение</h2>
+              <div class="scene-state">
+                <label for="service-message-state">Состояние</label>
+                <select id="service-message-state">
+                  <option value="normal">Обычное</option>
+                  <option value="selected">Выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="service-example" data-property="background"><span data-property="foreground">Маша вступила в группу</span></div></div>
+            </section>
+            <section class="properties">
+              <label for="service-message-element">Элемент</label>
+              <select class="property-picker" id="service-message-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="unread-separator" aria-labelledby="unread-separator-title">
+            <header class="component-header">
+              <h2 id="unread-separator-title">Разделитель непрочитанных сообщений</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="unread-separator" data-property="background">
+                  <span data-property="text">Непрочитанные сообщения</span>
+                  <span class="unread-separator-line" data-property="border"></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="unread-separator-element">Элемент</label>
+              <select class="property-picker" id="unread-separator-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="chat-to-bottom" aria-labelledby="chat-to-bottom-title">
+            <header class="component-header">
+              <h2 id="chat-to-bottom-title">Кнопка «Вниз к сообщениям»</h2>
+              <div class="scene-state">
+                <label for="chat-to-bottom-state">Состояние</label>
+                <select id="chat-to-bottom-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">При наведении</option>
+                  <option value="pressed">При нажатии</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="chat-to-bottom" data-property="shadow">
+                  <span class="chat-to-bottom-circle" data-property="background">
+                    <span class="chat-to-bottom-icon" data-property="icon"></span>
+                    <span class="chat-to-bottom-ripple" data-property="ripple"></span>
+                  </span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="chat-to-bottom-element">Элемент</label>
+              <select class="property-picker" id="chat-to-bottom-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="message-status" aria-labelledby="message-status-title">
+            <header class="component-header">
+              <h2 id="message-status-title">Статус отправки</h2>
+              <div class="scene-state">
+                <label for="message-status-state">Состояние</label>
+                <select id="message-status-state">
+                  <option value="sent">Отправлено</option>
+                  <option value="read">Прочитано</option>
+                  <option value="pending">Отправляется</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><span class="status-example" data-property="foreground"><span class="status-sent">✓</span><span class="status-read">✓✓</span><span class="status-pending">◷</span></span></div>
+            </section>
+            <section class="properties">
+              <label for="message-status-element">Элемент</label>
+              <select class="property-picker" id="message-status-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="photo-media" aria-labelledby="photo-media-title">
+            <header class="component-header">
+              <h2 id="photo-media-title">Фото</h2>
+              <div class="scene-state">
+                <label for="photo-media-state">Состояние</label>
+                <select id="photo-media-state">
+                  <option value="normal">Обычное</option>
+                  <option value="selected">Сообщение выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="media-loading">
+                  <span>Загрузка фото</span>
+                  <span class="media-control" data-property="control"><span class="media-ring" data-property="progress" aria-label="Дуга загрузки"></span></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="photo-media-element">Элемент</label>
+              <select class="property-picker" id="photo-media-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="video-media" aria-labelledby="video-media-title">
+            <header class="component-header">
+              <h2 id="video-media-title">Видео</h2>
+              <div class="scene-state">
+                <label for="video-media-state">Состояние</label>
+                <select id="video-media-state">
+                  <option value="normal">Обычное</option>
+                  <option value="selected">Сообщение выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="media-loading">
+                  <span>Загрузка видео</span>
+                  <span class="media-control" data-property="control"><span class="media-ring" data-property="progress" aria-label="Дуга загрузки"></span></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="video-media-element">Элемент</label>
+              <select class="property-picker" id="video-media-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="file-media" aria-labelledby="file-media-title">
+            <header class="component-header">
+              <h2 id="file-media-title">Документ</h2>
+              <div class="scene-state">
+                <label for="file-media-state">Состояние</label>
+                <select id="file-media-state">
+                  <option value="normal">Обычное</option>
+                  <option value="selected">Сообщение выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="message-example attachment-example" data-property="background">
+                  <span class="media-control" data-property="control"><span class="media-ring" data-property="progress" aria-label="Дуга загрузки"></span></span>
+                  <div>
+                    <strong class="attachment-name" data-property="filename">Программа.pdf</strong>
+                    <div class="attachment-detail" data-property="detail">240 КБ / 1,2 МБ</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="file-media-element">Элемент</label>
+              <select class="property-picker" id="file-media-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="audio-media" aria-labelledby="audio-media-title">
+            <header class="component-header">
+              <h2 id="audio-media-title">Аудиофайл</h2>
+              <div class="scene-state">
+                <label for="audio-media-state">Состояние</label>
+                <select id="audio-media-state">
+                  <option value="normal">Обычное</option>
+                  <option value="selected">Сообщение выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="message-example attachment-example" data-property="background">
+                  <span class="media-control" data-property="control"><span class="media-ring" data-property="progress" aria-label="Дуга загрузки"></span></span>
+                  <div>
+                    <strong class="attachment-name" data-property="filename">Запись встречи.mp3</strong>
+                    <div class="attachment-detail" data-property="detail">1,8 МБ / 4,2 МБ</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="audio-media-element">Элемент</label>
+              <select class="property-picker" id="audio-media-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="round-video" aria-labelledby="round-video-title">
+            <header class="component-header">
+              <h2 id="round-video-title">Видеосообщение (кружочек)</h2>
+              <div class="scene-state">
+                <label for="round-video-state">Состояние</label>
+                <select id="round-video-state">
+                  <option value="normal">Воспроизведение</option>
+                  <option value="seeking">Перемотка</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="round-video-example">
+                  <span class="round-video-arc" data-property="progress"></span>
+                  <span class="round-video-duration" data-property="duration">
+                    <span data-property="time">0:12</span>
+                  </span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="round-video-element">Элемент</label>
+              <select class="property-picker" id="round-video-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="voice-media" aria-labelledby="voice-media-title">
+            <header class="component-header">
+              <h2 id="voice-media-title">Голосовое сообщение</h2>
+              <div class="scene-state">
+                <label for="voice-media-state">Состояние</label>
+                <select id="voice-media-state">
+                  <option value="normal">Входящее</option>
+                  <option value="selected">Входящее, выделенное</option>
+                  <option value="outgoing">Исходящее</option>
+                  <option value="outgoing-selected">Исходящее, выделенное</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="message-example attachment-example" data-property="background">
+                  <span class="media-control" data-property="control" aria-label="Фон кнопки воспроизведения">▶</span>
+                  <div>
+                    <div class="waveform">
+                      <span class="waveform-played" data-property="played" aria-label="Прослушанный фрагмент"><i style="--bar-height: 7px"></i><i style="--bar-height: 13px"></i><i style="--bar-height: 22px"></i><i style="--bar-height: 15px"></i><i style="--bar-height: 28px"></i><i style="--bar-height: 20px"></i><i style="--bar-height: 9px"></i></span>
+                      <span class="waveform-rest" data-property="rest" aria-label="Оставшийся фрагмент"><i style="--bar-height: 16px"></i><i style="--bar-height: 25px"></i><i style="--bar-height: 19px"></i><i style="--bar-height: 11px"></i><i style="--bar-height: 17px"></i><i style="--bar-height: 24px"></i><i style="--bar-height: 14px"></i><i style="--bar-height: 8px"></i><i style="--bar-height: 16px"></i></span>
+                    </div>
+                    <div class="attachment-detail" data-property="detail">0:12 / 0:28</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="voice-media-element">Элемент</label>
+              <select class="property-picker" id="voice-media-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="link-preview" aria-labelledby="link-preview-title">
+            <header class="component-header">
+              <h2 id="link-preview-title">Предпросмотр ссылки</h2>
+              <div class="scene-state">
+                <label for="link-preview-state">Состояние</label>
+                <select id="link-preview-state">
+                  <option value="normal">Обычное</option>
+                  <option value="selected">Сообщение выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="message-example" data-property="background">
+                  <span class="message-link" data-property="link">example.org/program</span>
+                  <div class="web-preview" data-property="text">
+                    <strong>Программа встречи</strong>
+                    <div>Расписание докладов и список участников.</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="link-preview-element">Элемент</label>
+              <select class="property-picker" id="link-preview-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="poll" aria-labelledby="poll-title">
+            <header class="component-header">
+              <h2 id="poll-title">Опрос</h2>
+              <div class="scene-state">
+                <label for="poll-state">Состояние</label>
+                <select id="poll-state">
+                  <option value="normal">Обычное</option>
+                  <option value="selected">Сообщение выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="message-example poll-example" data-property="background">
+                  <div data-property="text"><strong>Когда встречаемся?</strong></div>
+                  <div class="poll-results" data-property="result">
+                    <div class="poll-option"><span>75%</span><span>Утром</span></div>
+                    <div class="poll-track"><span style="--result-width: 75%"></span></div>
+                    <div class="poll-option"><span>25%</span><span>Вечером</span></div>
+                    <div class="poll-track"><span style="--result-width: 25%"></span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="poll-element">Элемент</label>
+              <select class="property-picker" id="poll-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="reaction" aria-labelledby="reaction-title">
+            <header class="component-header">
+              <h2 id="reaction-title">Реакции на сообщение</h2>
+              <div class="scene-state">
+                <label for="reaction-state">Состояние</label>
+                <select id="reaction-state">
+                  <option value="normal">Обычное</option>
+                  <option value="selected">Сообщение выделено</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="message-example" data-property="background">
+                  <p data-property="text">Встречаемся в субботу!</p>
+                  <div class="reaction-list">
+                    <span class="reaction-chip reaction-idle" data-property="chip">👍 <span data-property="idle-count">3</span></span>
+                    <span class="reaction-chip" data-property="chip">🎉 <span data-property="chosen-count">2</span></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="reaction-element">Элемент</label>
+              <select class="property-picker" id="reaction-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="bot-keyboard" aria-labelledby="bot-keyboard-title">
+            <header class="component-header">
+              <h2 id="bot-keyboard-title">Кнопки бота</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="bot-keyboard">
+                  <span class="bot-key bot-key-default" data-property="default"><span data-property="text">Открыть расписание</span></span>
+                  <span class="bot-key bot-key-primary" data-property="primary">Подробнее</span>
+                  <span class="bot-key bot-key-success" data-property="success">Подтвердить</span>
+                  <span class="bot-key bot-key-danger" data-property="danger">Отменить запись</span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="bot-keyboard-element">Элемент</label>
+              <select class="property-picker" id="bot-keyboard-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="compose" aria-labelledby="compose-title">
+            <header class="component-header">
+              <h2 id="compose-title">Поле ввода сообщения</h2>
+              <div class="scene-state">
+                <label for="compose-state">Состояние</label>
+                <select id="compose-state">
+                  <option value="normal">Без фокуса</option>
+                  <option value="active">С фокусом</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="compose-example" data-property="background"><div class="compose-lines"><span class="compose-placeholder" data-property="placeholder">Сообщение</span><span class="compose-text" data-property="text">Встречаемся завтра</span></div><span class="compose-send" data-property="send">➤</span></div></div>
+            </section>
+            <section class="properties">
+              <label for="compose-element">Элемент</label>
+              <select class="property-picker" id="compose-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="channel-join" aria-labelledby="channel-join-title">
+            <header class="component-header">
+              <h2 id="channel-join-title">Кнопка «Подписаться» в канале</h2>
+              <div class="scene-state">
+                <label for="channel-join-state">Состояние</label>
+                <select id="channel-join-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">При наведении</option>
+                  <option value="pressed">При нажатии</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="channel-join" data-property="background">
+                  <span data-property="text">Подписаться</span>
+                  <span class="channel-join-ripple" data-property="ripple"></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="channel-join-element">Элемент</label>
+              <select class="property-picker" id="channel-join-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="comments" aria-labelledby="comments-title">
+            <header class="component-header">
+              <h2 id="comments-title">Комментарии под постом</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="message-example" data-property="background"><p data-property="text">Опубликовали программу встречи.</p><div class="comment-label"><span data-property="foreground">3 комментария</span> <span class="comment-dot" data-property="indicator"></span></div></div></div>
+            </section>
+            <section class="properties">
+              <label for="comments-element">Элемент</label>
+              <select class="property-picker" id="comments-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="menu-action" aria-labelledby="menu-action-title">
+            <header class="component-header">
+              <h2 id="menu-action-title">Действие меню</h2>
+              <div class="scene-state">
+                <label for="menu-action-state">Состояние</label>
+                <select id="menu-action-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">При наведении</option>
+                  <option value="disabled">Недоступно</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="menu-item" data-property="background"><span data-property="foreground">Копировать текст</span></div></div>
+            </section>
+            <section class="properties">
+              <label for="menu-action-element">Элемент</label>
+              <select class="property-picker" id="menu-action-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="toast" aria-labelledby="toast-title">
+            <header class="component-header">
+              <h2 id="toast-title">Всплывающее уведомление</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="toast-example" data-property="background"><span data-property="foreground">Ссылка скопирована</span></div></div>
+            </section>
+            <section class="properties">
+              <label for="toast-element">Элемент</label>
+              <select class="property-picker" id="toast-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="settings-divider" aria-labelledby="settings-divider-title">
+            <header class="component-header">
+              <h2 id="settings-divider-title">Разделитель настроек</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame"><div class="settings-example"><p>Основные настройки</p><div class="settings-divider" data-property="background"></div><p>Уведомления и звуки</p></div></div>
+            </section>
+            <section class="properties">
+              <label for="settings-divider-element">Элемент</label>
+              <select class="property-picker" id="settings-divider-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="profile-button" aria-labelledby="profile-button-title">
+            <header class="component-header">
+              <h2 id="profile-button-title">Кнопка профиля канала</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame profile-previews">
+                <div class="profile-example">
+                  <p>Без цветной обложки</p>
+                  <strong>Студия</strong>
+                  <span class="profile-action" data-property="background">Вступить</span>
+                </div>
+                <div class="profile-example profile-colored">
+                  <p>С цветной обложкой</p>
+                  <strong>Студия</strong>
+                  <span class="profile-action">Вступить</span>
+                </div>
+              </div>
+              <p class="preview-note">С цветной обложкой Telegram вычисляет фон кнопки из цвета обложки и подбирает цвет текста. Здесь показан пример с фиксированной обложкой. Название и действие зависят от профиля и подписки.</p>
+            </section>
+            <section class="properties">
+              <label for="profile-button-element">Элемент</label>
+              <select class="property-picker" id="profile-button-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="settings-action" aria-labelledby="settings-action-title">
+            <header class="component-header">
+              <h2 id="settings-action-title">Пункт настроек</h2>
+              <div class="scene-state">
+                <label for="settings-action-state">Состояние</label>
+                <select id="settings-action-state">
+                  <option value="normal">Обычный</option>
+                  <option value="hover">При наведении</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="menu-item" data-property="background">
+                  <span data-property="foreground">Конфиденциальность</span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="settings-action-element">Элемент</label>
+              <select class="property-picker" id="settings-action-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="confirm-dialog" aria-labelledby="confirm-dialog-title">
+            <header class="component-header">
+              <h2 id="confirm-dialog-title">Окно подтверждения</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="dialog-scene" data-property="overlay">
+                  <div class="panel-example" data-property="background">
+                    <strong class="panel-title" data-property="title">Удалить черновик?</strong>
+                    <p data-property="text">Черновик будет удалён.</p>
+                    <div class="dialog-actions">
+                      <span data-property="cancel">Отмена</span>
+                      <span class="dialog-danger" data-property="confirm">Удалить</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="confirm-dialog-element">Элемент</label>
+              <select class="property-picker" id="confirm-dialog-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="login-screen" aria-labelledby="login-screen-title">
+            <header class="component-header">
+              <h2 id="login-screen-title">Экран входа</h2>
+              <div class="scene-state">
+                <label for="login-screen-state">Состояние</label>
+                <select id="login-screen-state">
+                  <option value="normal">Обычное поле</option>
+                  <option value="focus">Поле в фокусе</option>
+                  <option value="error">Ошибка ввода</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="panel-example" data-property="background">
+                  <strong class="panel-title" data-property="title">Ваш номер телефона</strong>
+                  <p class="panel-description" data-property="description">Укажите номер телефона.</p>
+                  <div class="example-field" data-property="field-bg">
+                    <span data-property="field-text">+1 202 555 0100</span>
+                    <span class="example-field-line" data-property="border"></span>
+                  </div>
+                  <span class="example-action" data-property="action"><span data-property="action-text">Далее</span></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="login-screen-element">Элемент</label>
+              <select class="property-picker" id="login-screen-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="lock-screen" aria-labelledby="lock-screen-title">
+            <header class="component-header">
+              <h2 id="lock-screen-title">Экран блокировки</h2>
+              <div class="scene-state">
+                <label for="lock-screen-state">Состояние</label>
+                <select id="lock-screen-state">
+                  <option value="normal">Обычное поле</option>
+                  <option value="focus">Поле в фокусе</option>
+                  <option value="error">Ошибка ввода</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="panel-example" data-property="background">
+                  <strong class="panel-title" data-property="title">Введите код-пароль</strong>
+                  <div class="example-field" data-property="field-bg">
+                    <span data-property="field-text">••••</span>
+                    <span class="example-field-line" data-property="border"></span>
+                  </div>
+                  <p class="panel-error" data-property="error">Неверный код-пароль</p>
+                  <span class="example-action" data-property="action"><span data-property="action-text">Разблокировать</span></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="lock-screen-element">Элемент</label>
+              <select class="property-picker" id="lock-screen-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="media-viewer" aria-labelledby="media-viewer-title">
+            <header class="component-header">
+              <h2 id="media-viewer-title">Окно просмотра медиа</h2>
+              <div class="scene-state">
+                <label for="media-viewer-state">Состояние</label>
+                <select id="media-viewer-state">
+                  <option value="normal">Фото</option>
+                  <option value="video">Видео</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="media-viewer" data-property="background">
+                  <span class="viewer-download" data-property="control">↓</span>
+                  <div class="viewer-placeholder" aria-hidden="true">▧</div>
+                  <div class="viewer-caption" data-property="caption-bg"><span data-property="caption">Кадр из поездки</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="media-viewer-element">Элемент</label>
+              <select class="property-picker" id="media-viewer-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="video-playback" aria-labelledby="video-playback-title">
+            <header class="component-header">
+              <h2 id="video-playback-title">Управление видео</h2>
+              <div class="scene-state">
+                <label for="video-playback-state">Состояние</label>
+                <select id="video-playback-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">При наведении</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="playback-example video-playback">
+                  <div class="playback-controls">
+                    <span class="playback-icon" data-property="icon">▶</span>
+                    <span class="playback-time" data-property="time">0:24 / 1:00</span>
+                  </div>
+                  <div class="playback-track">
+                    <span class="playback-played" data-property="played"></span>
+                    <span class="playback-buffer" data-property="buffer"></span>
+                    <span class="playback-rest" data-property="rest"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="video-playback-element">Элемент</label>
+              <select class="property-picker" id="video-playback-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="audio-player" aria-labelledby="audio-player-title">
+            <header class="component-header">
+              <h2 id="audio-player-title">Плеер аудио</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="playback-example audio-player" data-property="background">
+                  <strong>Запись встречи</strong>
+                  <div class="playback-track">
+                    <span class="playback-played" data-property="played"></span>
+                    <span class="playback-rest" data-property="rest"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="audio-player-element">Элемент</label>
+              <select class="property-picker" id="audio-player-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="picture-in-picture" aria-labelledby="picture-in-picture-title">
+            <header class="component-header">
+              <h2 id="picture-in-picture-title">Видео в режиме «Картинка в картинке»</h2>
+              <div class="scene-state">
+                <label for="picture-in-picture-state">Состояние</label>
+                <select id="picture-in-picture-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">При наведении</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="playback-example pip-preview">
+                  <div class="playback-controls">
+                    <span class="playback-glyph" data-property="play"></span>
+                  </div>
+                  <div class="playback-track">
+                    <span class="playback-played" data-property="played"></span>
+                    <span class="playback-rest" data-property="rest"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="picture-in-picture-element">Элемент</label>
+              <select class="property-picker" id="picture-in-picture-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="story-ring" aria-labelledby="story-ring-title">
+            <header class="component-header">
+              <h2 id="story-ring-title">Обводка историй</h2>
+              <div class="scene-state">
+                <label for="story-ring-state">Состояние</label>
+                <select id="story-ring-state">
+                  <option value="normal">Просмотренная история</option>
+                  <option value="unread">Непросмотренная история</option>
+                  <option value="active">Открытый чат</option>
+                  <option value="live">Прямой эфир</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="story-ring-example">
+                  <div class="story-ring-avatar">
+                    <span aria-hidden="true">М</span>
+                    <span class="story-ring-outline" data-property="ring"></span>
+                    <span class="story-ring-stop story-ring-start" data-property="ring-start"></span>
+                    <span class="story-ring-stop story-ring-end" data-property="ring-end"></span>
+                  </div>
+                  <span>Марина</span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="story-ring-element">Элемент</label>
+              <select class="property-picker" id="story-ring-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="story-playback" aria-labelledby="story-playback-title">
+            <header class="component-header">
+              <h2 id="story-playback-title">Воспроизведение истории</h2>
+              <div class="scene-state">
+                <label for="story-playback-state">Состояние</label>
+                <select id="story-playback-state">
+                  <option value="normal">На паузе</option>
+                  <option value="playing">Воспроизведение</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="playback-example story-playback">
+                  <div class="playback-controls">
+                    <span class="playback-glyph" data-property="play"></span>
+                  </div>
+                  <div class="playback-track">
+                    <span class="playback-played" data-property="played"></span>
+                    <span class="playback-rest" data-property="rest"></span>
+                  </div>
+                  <span>Громкость</span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="story-playback-element">Элемент</label>
+              <select class="property-picker" id="story-playback-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="call-panel" aria-labelledby="call-panel-title">
+            <header class="component-header">
+              <h2 id="call-panel-title">Окно личного звонка</h2>
+              <div class="scene-state">
+                <label for="call-panel-state">Состояние</label>
+                <select id="call-panel-state">
+                  <option value="normal">Входящий</option>
+                  <option value="connected">Разговор</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="call-preview" data-property="background">
+                  <strong class="call-preview-name" data-property="name">Саша</strong>
+                  <span class="call-preview-status" data-property="status"><span class="call-incoming">Входящий звонок</span><span class="call-connected">00:24</span></span>
+                  <div class="call-preview-actions">
+                    <span class="call-action call-answer" data-property="answer"><span data-property="icon">☎</span></span>
+                    <span class="call-action call-hangup" data-property="hangup"><span data-property="icon">×</span></span>
+                  </div>
+                </div>
+              </div>
+              <p class="preview-note">Показан фон без видео и обложки собеседника.</p>
+            </section>
+            <section class="properties">
+              <label for="call-panel-element">Элемент</label>
+              <select class="property-picker" id="call-panel-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="message-notification" aria-labelledby="message-notification-title">
+            <header class="component-header">
+              <h2 id="message-notification-title">Уведомление о сообщении</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="message-notification" data-property="background">
+                  <strong class="notification-name" data-property="name">Саша</strong>
+                  <span class="notification-text" data-property="text">Отправил запись встречи.</span>
+                </div>
+              </div>
+              <p class="preview-note">Цвета встроенного уведомления Telegram. Системное уведомление оформляет ОС.</p>
+            </section>
+            <section class="properties">
+              <label for="message-notification-element">Элемент</label>
+              <select class="property-picker" id="message-notification-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="window-title" aria-labelledby="window-title-title">
+            <header class="component-header">
+              <h2 id="window-title-title">Заголовок окна</h2>
+              <div class="scene-state">
+                <label for="window-title-state">Состояние</label>
+                <select id="window-title-state">
+                  <option value="normal">Активное окно</option>
+                  <option value="inactive">Неактивное окно</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="window-title-example" data-property="background">
+                  <span>Telegram</span>
+                  <span class="window-title-shadow" data-property="shadow"></span>
+                </div>
+              </div>
+              <p class="preview-note">Цвета показаны для рамки, которую рисует Telegram. Вид системной рамки задаёт оконный менеджер. Надпись здесь обозначает окно.</p>
+            </section>
+            <section class="properties">
+              <label for="window-title-element">Элемент</label>
+              <select class="property-picker" id="window-title-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="tray-counter" aria-labelledby="tray-counter-title">
+            <header class="component-header">
+              <h2 id="tray-counter-title">Счётчик в трее Linux</h2>
+              <div class="scene-state">
+                <label for="tray-counter-state">Состояние</label>
+                <select id="tray-counter-state">
+                  <option value="normal">Есть незаглушённые непрочитанные</option>
+                  <option value="muted">Все непрочитанные заглушены</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="tray-example">
+                  <span class="tray-app-symbol" aria-hidden="true">➤</span>
+                  <span class="tray-count" data-property="background"><span data-property="foreground">7</span></span>
+                </div>
+              </div>
+              <p class="preview-note">Счётчик появляется, когда в трее включён значок Telegram и есть учитываемые непрочитанные сообщения.</p>
+            </section>
+            <section class="properties">
+              <label for="tray-counter-element">Элемент</label>
+              <select class="property-picker" id="tray-counter-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="windows-title-controls" aria-labelledby="windows-title-controls-title">
+            <header class="component-header">
+              <h2 id="windows-title-controls-title">Кнопки заголовка Windows</h2>
+              <div class="scene-state">
+                <label for="windows-title-controls-state">Вариант</label>
+                <select id="windows-title-controls-state">
+                  <option value="inactive">Неактивное окно</option>
+                  <option value="inactive-hover">Неактивное окно, наведение</option>
+                  <option value="active">Активное окно</option>
+                  <option value="active-hover">Активное окно, наведение</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-title" data-property="window">
+                  <span data-property="title">Telegram</span>
+                  <div class="audit-title-buttons">
+                    <span class="audit-title-action" data-property="regular-bg"><i class="audit-minimize" data-property="regular-fg"></i></span>
+                    <span class="audit-title-action audit-window-close" data-property="close-bg"><i class="audit-cross" data-property="close-fg"></i></span>
+                  </div>
+                </div>
+              </div>
+              <p class="preview-note">Для рамки, оформляемой Telegram. Цвет текста заголовка применяется в Windows 11 и новее.</p>
+            </section>
+            <section class="properties">
+              <label for="windows-title-controls-element">Элемент</label>
+              <select class="property-picker" id="windows-title-controls-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="peer-avatar" aria-labelledby="peer-avatar-title">
+            <header class="component-header">
+              <h2 id="peer-avatar-title">Аватар без фотографии</h2>
+              <div class="scene-state">
+                <label for="peer-avatar-state">Вариант</label>
+                <select id="peer-avatar-state">
+                  <option value="tone-1">Красный</option>
+                  <option value="tone-2">Зелёный</option>
+                  <option value="tone-4">Синий</option>
+                  <option value="tone-5">Фиолетовый</option>
+                  <option value="tone-6">Розовый</option>
+                  <option value="tone-7">Бирюзовый</option>
+                  <option value="tone-8">Оранжевый</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-avatar">
+                  <span class="audit-avatar-start" data-property="start"></span>
+                  <span class="audit-avatar-end" data-property="end"></span>
+                  <span class="audit-avatar-letter" data-property="initials">М</span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="peer-avatar-element">Элемент</label>
+              <select class="property-picker" id="peer-avatar-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="peer-name" aria-labelledby="peer-name-title">
+            <header class="component-header">
+              <h2 id="peer-name-title">Имя автора в группе</h2>
+              <div class="scene-state">
+                <label for="peer-name-state">Вариант</label>
+                <select id="peer-name-state">
+                  <option value="tone-1">Красный</option>
+                  <option value="tone-1-selected">Красный, выделенное сообщение</option>
+                  <option value="tone-2">Зелёный</option>
+                  <option value="tone-2-selected">Зелёный, выделенное сообщение</option>
+                  <option value="tone-4">Синий</option>
+                  <option value="tone-4-selected">Синий, выделенное сообщение</option>
+                  <option value="tone-5">Фиолетовый</option>
+                  <option value="tone-5-selected">Фиолетовый, выделенное сообщение</option>
+                  <option value="tone-6">Розовый</option>
+                  <option value="tone-6-selected">Розовый, выделенное сообщение</option>
+                  <option value="tone-7">Бирюзовый</option>
+                  <option value="tone-7-selected">Бирюзовый, выделенное сообщение</option>
+                  <option value="tone-8">Оранжевый</option>
+                  <option value="tone-8-selected">Оранжевый, выделенное сообщение</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-message" data-property="bubble">
+                  <strong class="audit-peer-name" data-property="name">Марина</strong>
+                  <span>Встречаемся в семь?</span>
+                </div>
+              </div>
+              <p class="preview-note">Для имён, цвет которых Telegram берёт из локальной палитры.</p>
+            </section>
+            <section class="properties">
+              <label for="peer-name-element">Элемент</label>
+              <select class="property-picker" id="peer-name-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="shared-attachments" aria-labelledby="shared-attachments-title">
+            <header class="component-header">
+              <h2 id="shared-attachments-title">Общие файлы без миниатюры</h2>
+              <div class="scene-state">
+                <label for="shared-attachments-state">Вариант</label>
+                <select id="shared-attachments-state">
+                  <option value="normal">Миниатюры</option>
+                  <option value="download">Загрузка</option>
+                  <option value="hover">Загрузка, наведение</option>
+                  <option value="selected">Загрузка, выбранный файл</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-documents">
+                  <div><span class="audit-doc-tile" data-property="blue">DOCX</span><span>План</span></div>
+                  <div><span class="audit-doc-tile" data-property="green">XLSX</span><span>Смета</span></div>
+                  <div><span class="audit-doc-tile" data-property="red">PDF</span><span>Отчёт</span></div>
+                  <div><span class="audit-doc-tile" data-property="yellow">ZIP</span><span>Архив</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="shared-attachments-element">Элемент</label>
+              <select class="property-picker" id="shared-attachments-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="viewer-document" aria-labelledby="viewer-document-title">
+            <header class="component-header">
+              <h2 id="viewer-document-title">Файл в просмотрщике медиа</h2>
+              <div class="scene-state">
+                <label for="viewer-document-state">Вариант</label>
+                <select id="viewer-document-state">
+                  <option value="blue">DOCX</option>
+                  <option value="green">XLSX</option>
+                  <option value="red">PDF</option>
+                  <option value="yellow">ZIP</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-viewer-doc" data-property="background">
+                  <div class="audit-viewer-doc-icon" data-property="file-icon">
+                    <span class="audit-doc-fold" data-property="corner"></span>
+                    <span data-property="extension"></span>
+                  </div>
+                  <div><strong data-property="name">Файл</strong><small data-property="size">1,4 МБ</small></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="viewer-document-element">Элемент</label>
+              <select class="property-picker" id="viewer-document-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="shared-selection" aria-labelledby="shared-selection-title">
+            <header class="component-header">
+              <h2 id="shared-selection-title">Выбор фото в общих медиа</h2>
+              <div class="scene-state">
+                <label for="shared-selection-state">Вариант</label>
+                <select id="shared-selection-state">
+                  <option value="normal">Фото не выбрано</option>
+                  <option value="selected">Фото выбрано</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-photo">
+                  <div class="audit-photo-overlay" data-property="overlay"></div>
+                  <span class="audit-photo-check" data-property="check">
+                    <i class="audit-photo-border" data-property="border"></i>
+                    <i class="audit-tick" data-property="tick"></i>
+                  </span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="shared-selection-element">Элемент</label>
+              <select class="property-picker" id="shared-selection-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="stats-chart" aria-labelledby="stats-chart-title">
+            <header class="component-header">
+              <h2 id="stats-chart-title">График статистики</h2>
+              <div class="scene-state">
+                <label for="stats-chart-state">Вариант</label>
+                <select id="stats-chart-state">
+                  <option value="blue">Синяя серия</option>
+                  <option value="green">Зелёная серия</option>
+                  <option value="red">Красная серия</option>
+                  <option value="golden">Золотая серия</option>
+                  <option value="lightblue">Голубая серия</option>
+                  <option value="lightgreen">Салатовая серия</option>
+                  <option value="orange">Оранжевая серия</option>
+                  <option value="indigo">Серия индиго</option>
+                  <option value="purple">Фиолетовая серия</option>
+                  <option value="cyan">Бирюзовая серия</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-chart">
+                  <div class="audit-chart-series" data-property="line"></div>
+                  <div class="audit-chart-footer" data-property="outside">
+                    <span class="audit-chart-selection" data-property="range"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="stats-chart-element">Элемент</label>
+              <select class="property-picker" id="stats-chart-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="group-members" aria-labelledby="group-members-title">
+            <header class="component-header">
+              <h2 id="group-members-title">Участник группового звонка</h2>
+              <div class="scene-state">
+                <label for="group-members-state">Вариант</label>
+                <select id="group-members-state">
+                  <option value="normal">Микрофон выключен</option>
+                  <option value="speaking">Участник говорит</option>
+                  <option value="hover">При наведении</option>
+                  <option value="muted">Отключён администратором</option>
+                  <option value="invited">Ещё не подключился</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-member" data-property="background">
+                  <div><strong data-property="name">Марина</strong><small data-property="status"></small></div>
+                  <i class="audit-mic" data-property="icon"></i>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="group-members-element">Элемент</label>
+              <select class="property-picker" id="group-members-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="group-menu" aria-labelledby="group-menu-title">
+            <header class="component-header">
+              <h2 id="group-menu-title">Меню группового звонка</h2>
+              <div class="scene-state">
+                <label for="group-menu-state">Вариант</label>
+                <select id="group-menu-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">При наведении</option>
+                  <option value="pressed">При нажатии</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-popup" data-property="background">
+                  <span data-property="text">Скопировать ссылку</span>
+                  <span class="audit-ripple" data-property="ripple"></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="group-menu-element">Элемент</label>
+              <select class="property-picker" id="group-menu-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="group-call-bar" aria-labelledby="group-call-bar-title">
+            <header class="component-header">
+              <h2 id="group-call-bar-title">Верхняя полоса группового звонка</h2>
+              <div class="scene-state">
+                <label for="group-call-bar-state">Вариант</label>
+                <select id="group-call-bar-state">
+                  <option value="normal">Микрофон включён</option>
+                  <option value="muted">Микрофон выключен</option>
+                  <option value="admin-muted">Микрофон отключён администратором</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-group-bar">
+                  <span class="audit-gradient-first" data-property="first"></span><span class="audit-gradient-middle" data-property="middle"></span><span class="audit-gradient-last" data-property="last"></span>
+                  <span class="audit-group-bar-title">Групповой звонок</span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="group-call-bar-element">Элемент</label>
+              <select class="property-picker" id="group-call-bar-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="call-leave" aria-labelledby="call-leave-title">
+            <header class="component-header">
+              <h2 id="call-leave-title">Кнопка выхода из группового звонка</h2>
+              <div class="scene-state">
+                <label for="call-leave-state">Вариант</label>
+                <select id="call-leave-state">
+                  <option value="normal">Обычное</option>
+                  <option value="pressed">При нажатии</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-call-stage" data-property="stage">
+                  <span class="audit-leave" data-property="background"><i class="audit-cross" data-property="icon"></i><span class="audit-ripple" data-property="ripple"></span></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="call-leave-element">Элемент</label>
+              <select class="property-picker" id="call-leave-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="short-tooltip" aria-labelledby="short-tooltip-title">
+            <header class="component-header">
+              <h2 id="short-tooltip-title">Всплывающая подсказка</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-tooltip" data-property="background">
+                  <span class="audit-tooltip-border" data-property="border"></span><span data-property="text">Отправлено в 12:48</span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="short-tooltip-element">Элемент</label>
+              <select class="property-picker" id="short-tooltip-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="light-dialog-button" aria-labelledby="light-dialog-button-title">
+            <header class="component-header">
+              <h2 id="light-dialog-button-title">Светлая кнопка в диалоге</h2>
+              <div class="scene-state">
+                <label for="light-dialog-button-state">Вариант</label>
+                <select id="light-dialog-button-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">При наведении</option>
+                  <option value="pressed">При нажатии</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-popup audit-light-button" data-property="background">
+                  <span data-property="text">Отмена</span>
+                  <span class="audit-ripple" data-property="ripple"></span>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="light-dialog-button-element">Элемент</label>
+              <select class="property-picker" id="light-dialog-button-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="scroll-track" aria-labelledby="scroll-track-title">
+            <header class="component-header">
+              <h2 id="scroll-track-title">Полоса прокрутки</h2>
+              <div class="scene-state">
+                <label for="scroll-track-state">Вариант</label>
+                <select id="scroll-track-state">
+                  <option value="normal">Список чатов</option>
+                  <option value="hover">Список чатов, наведение</option>
+                  <option value="history">Переписка</option>
+                  <option value="history-hover">Переписка, наведение</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-scroll">
+                  <span>Переписка</span>
+                  <div class="audit-scroll-track" data-property="track"><span data-property="thumb"></span></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="scroll-track-element">Элемент</label>
+              <select class="property-picker" id="scroll-track-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="web-video" aria-labelledby="web-video-title">
+            <header class="component-header">
+              <h2 id="web-video-title">Воспроизведение видео по ссылке</h2>
+              <div class="scene-state">
+                <label for="web-video-state">Вариант</label>
+                <select id="web-video-state">
+                  <option value="normal">YouTube</option>
+                  <option value="other">Другая видеоплатформа</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-video">
+                  <div class="audit-video-play" data-property="background"><i class="audit-triangle" data-property="icon"></i></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="web-video-element">Элемент</label>
+              <select class="property-picker" id="web-video-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="location-pin" aria-labelledby="location-pin-title">
+            <header class="component-header">
+              <h2 id="location-pin-title">Метка геопозиции</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-map">
+                  <div class="audit-map-pin" data-property="pin"><i data-property="dot"></i></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="location-pin-element">Элемент</label>
+              <select class="property-picker" id="location-pin-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="pinned-message" aria-labelledby="pinned-message-title">
+            <header class="component-header">
+              <h2 id="pinned-message-title">Закреплённое сообщение</h2>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-pinned" data-property="background">
+                  <div><strong data-property="title">Закреплённое сообщение</strong><small data-property="text">Адрес встречи</small></div>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="pinned-message-element">Элемент</label>
+              <select class="property-picker" id="pinned-message-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+          <article class="component-example" hidden data-component="compose-reply" aria-labelledby="compose-reply-title">
+            <header class="component-header">
+              <h2 id="compose-reply-title">Панель ответа перед отправкой</h2>
+              <div class="scene-state">
+                <label for="compose-reply-state">Вариант</label>
+                <select id="compose-reply-state">
+                  <option value="normal">Обычное</option>
+                  <option value="hover">Наведение на крестик</option>
+                </select>
+              </div>
+            </header>
+            <section class="preview">
+              <h3>Предпросмотр</h3>
+              <div class="preview-frame">
+                <div class="audit-reply" data-property="background">
+                  <span class="audit-reply-arrow" data-property="icon"></span>
+                  <small data-property="text">Загрузка сообщения…</small>
+                  <i class="audit-cross" data-property="close"></i>
+                </div>
+              </div>
+            </section>
+            <section class="properties">
+              <label for="compose-reply-element">Элемент</label>
+              <select class="property-picker" id="compose-reply-element"></select>
+              <dl class="binding-properties"></dl>
+            </section>
+          </article>
+        </div>
         <div class="theme-actions theme-history" role="group" aria-label="История правок">
-          <button type="button" id="undo-edit" disabled>Отменить</button>
+          <button type="button" id="undo-edit" disabled>Отменить правку</button>
           <button type="button" id="redo-edit" disabled>Повторить</button>
-          <button type="button" id="reset-theme" disabled>Базовая палитра</button>
         </div>
         <p id="draft-status" role="status"></p>
-        <p id="theme-status" role="status">Используется базовая палитра Telegram Desktop.</p>
-        <div class="theme-settings-grid">
-          <fieldset class="cloud-metadata">
-            <legend>Облачная тема</legend>
+        <details class="theme-extra wallpaper-settings">
+          <summary>Обои чата</summary>
+          <div class="theme-actions">
+            <label for="wallpaper-file">Изображение PNG или JPEG</label>
+            <input type="file" id="wallpaper-file" accept="image/png,image/jpeg">
+            <label><input type="checkbox" id="wallpaper-tiled" disabled> Повторять</label>
+            <button type="button" id="wallpaper-remove" disabled>Убрать обои</button>
+          </div>
+          <p id="wallpaper-status" role="status"></p>
+          <div id="wallpaper-preview" role="img" aria-label="Предпросмотр обоев чата" hidden></div>
+        </details>
+        <details class="palette-catalog theme-extra" id="palette-catalog">
+          <summary>Все цвета</summary>
+          <div class="component-search">
+            <label for="catalog-search">Найти ключ палитры</label>
+            <input id="catalog-search" type="search" placeholder="Например, boxBg">
+          </div>
+          <div class="palette-coverage">
+            <label for="palette-progress">Ключи с предпросмотром</label>
+            <span id="palette-coverage-count"></span>
+            <progress id="palette-progress" value="0"></progress>
+          </div>
+          <section id="catalog-editor" class="catalog-editor" aria-labelledby="catalog-key" hidden>
+            <h3 id="catalog-key"></h3>
+            <p id="catalog-purpose"></p>
+            <dl>
+              <dt>Исходное значение</dt><dd id="catalog-original"></dd>
+              <dt>Текущее значение</dt><dd id="catalog-current"></dd>
+              <dt>Итоговый цвет</dt><dd id="catalog-resolved"></dd>
+            </dl>
+            <div class="catalog-edit-actions">
+              <div id="catalog-color"></div>
+              <button type="button" id="catalog-restore">Вернуть исходное</button>
+            </div>
+          </section>
+          <p id="no-catalog-keys" hidden>Подходящих ключей нет.</p>
+          <dl id="catalog-keys"></dl>
+        </details>
+        <details class="theme-extra">
+          <summary>Сбросить настройки темы</summary>
+          <div class="theme-actions">
+            <button type="button" id="reset-theme" disabled>Вернуть базовую палитру</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="editor-step theme-controls" aria-labelledby="theme-save-title">
+        <h2 id="theme-save-title">Сохранить тему</h2>
+        <div class="theme-actions">
+          <button type="button" id="export-theme">Скачать файл</button>
+          <button type="button" id="save-cloud">Войти для сохранения в Telegram</button>
+        </div>
+        <p id="download-status" role="status"></p>
+        <dialog id="cloud-save-dialog" aria-labelledby="cloud-save-title" aria-describedby="cloud-save-target">
+          <h2 id="cloud-save-title">Сохранить в Telegram</h2>
+          <p id="cloud-save-target"></p>
+          <form method="dialog">
+            <label id="cloud-rename-option"><input id="cloud-rename" type="checkbox"> Применить название и короткое имя из редактора</label>
+            <p id="cloud-metadata-target" hidden></p>
+            <p id="cloud-copy-target" hidden></p>
+            <div class="theme-actions">
+              <button value="cancel" autofocus>Отмена</button>
+              <button id="cloud-save-copy" value="create">Опубликовать новую тему</button>
+              <button id="cloud-save-update" value="update">Обновить тему</button>
+            </div>
+          </form>
+        </dialog>
+        <p id="cloud-save-status" role="status"></p>
+        <div id="cloud-save-result" class="theme-actions" hidden>
+          <a id="cloud-saved-link" target="_blank" rel="noopener">Открыть в Telegram</a>
+          <button type="button" id="cloud-copy-link">Скопировать ссылку</button>
+        </div>
+        <details class="theme-extra" id="theme-settings">
+          <summary>Название и ссылка темы</summary>
+          <div class="cloud-metadata">
             <label for="cloud-name">Название</label>
             <input id="cloud-name" type="text" pattern="[^;]*" title="Название без точки с запятой">
             <label for="cloud-shortname">Короткое имя</label>
@@ -59,63 +1696,8 @@
             <small id="cloud-shortname-help">Латинские буквы, цифры и подчёркивания. При публикации можно оставить поле пустым.</small>
             <label for="cloud-wallpaper">Ссылка на облачные обои</label>
             <input id="cloud-wallpaper" type="text" inputmode="url" spellcheck="false" placeholder="t.me/bg/…" pattern="(?:https://)?t[.]me/bg/[^\s;]+">
-            <section id="telegram-session" aria-label="Подключение Telegram" hidden>
-              <p id="telegram-status" role="status"></p>
-              <img id="telegram-qr" alt="QR-код для входа в Telegram" width="240" height="240" hidden>
-              <form id="telegram-password-form" aria-label="Двухэтапная проверка Telegram" hidden>
-                <label for="telegram-password">Пароль двухэтапной проверки</label>
-                <input id="telegram-password" type="password" autocomplete="current-password" required>
-                <div class="theme-actions"><button type="submit">Подтвердить вход</button></div>
-              </form>
-              <div class="theme-actions">
-                <button type="button" id="telegram-login" hidden>Войти по QR-коду</button>
-                <button type="button" id="telegram-lookup" hidden>Проверить тему в Telegram</button>
-                <button type="button" id="telegram-update" hidden>Обновить файл для Desktop</button>
-                <button type="button" id="telegram-publish" hidden>Опубликовать новую тему</button>
-                <button type="button" id="telegram-publication-check" hidden>Проверить публикацию</button>
-                <button type="button" id="telegram-logout" hidden>Отключить Telegram</button>
-              </div>
-              <p id="telegram-result" role="status"></p>
-              <p id="telegram-publication-links" hidden>
-                <a id="telegram-published-theme" target="_blank" rel="noopener">Открыть в Telegram</a>
-                · <a id="telegram-published-editor" target="_blank" rel="noopener">Открыть онлайн-редактор</a>
-              </p>
-              <dialog id="telegram-publish-dialog" aria-labelledby="telegram-publish-title">
-                <h2 id="telegram-publish-title">Опубликовать новую тему</h2>
-                <p id="telegram-publish-target"></p>
-                <form method="dialog" class="theme-actions">
-                  <button value="cancel" autofocus>Отмена</button>
-                  <button value="publish">Опубликовать</button>
-                </form>
-              </dialog>
-              <dialog id="telegram-update-dialog" aria-labelledby="telegram-update-title">
-                <h2 id="telegram-update-title">Обновить тему Telegram</h2>
-                <p id="telegram-update-target"></p>
-                <p>Текущая палитра и обои заменят файл темы для Telegram Desktop.</p>
-                <form method="dialog">
-                  <label id="telegram-rename-option" hidden>
-                    <input type="checkbox" id="telegram-rename"> <span id="telegram-rename-label"></span>
-                  </label>
-                  <div class="theme-actions">
-                    <button value="cancel" autofocus>Отмена</button>
-                    <button value="update">Обновить тему</button>
-                  </div>
-                </form>
-              </dialog>
-            </section>
-          </fieldset>
-          <details class="wallpaper-settings">
-            <summary>Обои чата</summary>
-            <div class="theme-actions">
-              <label for="wallpaper-file">Изображение PNG или JPEG</label>
-              <input type="file" id="wallpaper-file" accept="image/png,image/jpeg">
-              <label><input type="checkbox" id="wallpaper-tiled" disabled> Повторять</label>
-              <button type="button" id="wallpaper-remove" disabled>Убрать обои</button>
-            </div>
-            <p id="wallpaper-status" role="status"></p>
-            <div id="wallpaper-preview" role="img" aria-label="Предпросмотр обоев чата" hidden></div>
-          </details>
-        </div>
+          </div>
+        </details>
         <details class="theme-extra">
           <summary>Онлайн-редактор Telegram</summary>
           <div class="theme-actions">
@@ -132,931 +1714,6 @@
           <dl id="theme-fields"></dl>
         </details>
       </section>
-
-      <section class="scene-tools" aria-labelledby="scene-tools-title">
-        <h2 id="scene-tools-title">Сцены Telegram</h2>
-        <div class="scene-navigation">
-          <label for="scene-group">Группа сцен</label>
-          <select id="scene-group">
-            <option value="all">Все сцены</option>
-            <option value="chats">Чаты</option>
-            <option value="messages">Сообщения</option>
-            <option value="menus">Меню</option>
-            <option value="settings">Настройки</option>
-          </select>
-        </div>
-        <div class="component-search">
-          <label for="component-search">Поиск по компонентам и ключам</label>
-          <input id="component-search" type="search" placeholder="Например, комментарии или boxBg">
-          <p id="no-components" role="status" hidden>Подходящих компонентов нет. Другие ключи можно найти в каталоге.</p>
-        </div>
-      </section>
-      <article class="component-example" data-component="unread-dot" aria-labelledby="component-title">
-        <header class="component-header">
-          <p>Список чатов</p>
-          <h2 id="component-title">Точка непрочитанного</h2>
-        </header>
-        <div class="columns">
-          <section class="properties" aria-labelledby="properties-title">
-            <h3 id="properties-title">Свойства</h3>
-            <label for="state">Состояние чата</label>
-            <select id="state">
-              <option value="normal">Обычный</option>
-              <option value="hover">При наведении</option>
-              <option value="active">Открытый</option>
-              <option value="muted">Заглушённый</option>
-              <option value="muted-hover">Заглушённый при наведении</option>
-              <option value="muted-active">Открытый заглушённый</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-
-          <section class="preview" aria-labelledby="preview-title">
-            <h3 id="preview-title">Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="chat-window">
-                <div class="chat-header"><span class="menu-icon" aria-hidden="true"></span>Чаты</div>
-                <div class="chat-row" data-property="row-bg">
-                  <div class="avatar" aria-hidden="true">С</div>
-                  <div class="chat-text">
-                    <strong data-property="name">Студия</strong>
-                    <span data-property="message">Отправил новую версию</span>
-                  </div>
-                  <div class="chat-meta">
-                    <time datetime="12:48" data-property="time">12:48</time>
-                    <span id="unread-dot" data-property="background"></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="unread-badge" aria-labelledby="unread-badge-title">
-        <header class="component-header">
-          <p>Список чатов</p>
-          <h2 id="unread-badge-title">Счётчик непрочитанных</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="badge-state">Состояние чата</label><select id="badge-state"></select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="scene-row"><strong>Студия</strong><span class="badge" data-property="background"><span data-property="foreground">12</span></span></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="active-button" aria-labelledby="active-button-title">
-        <header class="component-header">
-          <p>Основные цвета</p>
-          <h2 id="active-button-title">Основная кнопка</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="active-button-state">Состояние</label>
-            <select id="active-button-state">
-              <option value="normal">Обычная</option>
-              <option value="hover">При наведении</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="primary-example" data-property="background"><span data-property="foreground">Сохранить</span></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="chat-folder" aria-labelledby="chat-folder-title">
-        <header class="component-header">
-          <p>Список чатов</p>
-          <h2 id="chat-folder-title">Папка чатов</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="chat-folder-state">Состояние</label>
-            <select id="chat-folder-state">
-              <option value="normal">Обычная</option>
-              <option value="active">Открытая</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="folder-example" data-property="background"><span data-property="foreground">Работа</span><span class="folder-badge" data-property="badge"><span data-property="count">5</span></span></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="chat-archive" aria-labelledby="chat-archive-title">
-        <header class="component-header">
-          <p>Список чатов</p>
-          <h2 id="chat-archive-title">Архив</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="chat-archive-state">Состояние</label>
-            <select id="chat-archive-state">
-              <option value="normal">Обычный</option>
-              <option value="hover">При наведении</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="archive-example" data-property="background"><span class="archive-avatar" data-property="avatar">↓</span><strong data-property="foreground">Архив</strong></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="chat-search" aria-labelledby="chat-search-title">
-        <header class="component-header">
-          <p>Список чатов</p>
-          <h2 id="chat-search-title">Поле поиска</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="chat-search-state">Состояние</label>
-            <select id="chat-search-state">
-              <option value="normal">Без фокуса</option>
-              <option value="active">С фокусом</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="search-example" data-property="border"><div class="search-field" data-property="background"><span data-property="foreground">Поиск</span></div></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="reply" aria-labelledby="reply-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="reply-title">Сообщение с ответом</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="reply-state">Состояние</label>
-            <select id="reply-state">
-              <option value="normal">Входящее</option>
-              <option value="selected">Входящее, выделено</option>
-              <option value="outgoing">Исходящее</option>
-              <option value="outgoing-selected">Исходящее, выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="message-example" data-property="background"><div class="quote" data-property="stripe"><strong>Маша</strong><br>Когда будет встреча?</div><p data-property="text">Завтра в 10:00. <span class="message-link" data-property="link">Программа</span></p><time class="message-time" data-property="time" datetime="12:48">12:48</time></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="service-message" aria-labelledby="service-message-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="service-message-title">Служебное сообщение</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="service-message-state">Состояние</label>
-            <select id="service-message-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="service-example" data-property="background"><span data-property="foreground">Маша вступила в группу</span></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="message-status" aria-labelledby="message-status-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="message-status-title">Статус отправки</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="message-status-state">Состояние</label>
-            <select id="message-status-state">
-              <option value="sent">Отправлено</option>
-              <option value="read">Прочитано</option>
-              <option value="pending">Отправляется</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><span class="status-example" data-property="foreground"><span class="status-sent">✓</span><span class="status-read">✓✓</span><span class="status-pending">◷</span></span></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="photo-media" aria-labelledby="photo-media-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="photo-media-title">Фото</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="photo-media-state">Состояние</label>
-            <select id="photo-media-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Сообщение выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="media-loading">
-                <span>Загрузка фото</span>
-                <span class="media-control" data-property="control"><span class="media-ring" data-property="progress" aria-label="Дуга загрузки"></span></span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="video-media" aria-labelledby="video-media-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="video-media-title">Видео</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="video-media-state">Состояние</label>
-            <select id="video-media-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Сообщение выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="media-loading">
-                <span>Загрузка видео</span>
-                <span class="media-control" data-property="control"><span class="media-ring" data-property="progress" aria-label="Дуга загрузки"></span></span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="file-media" aria-labelledby="file-media-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="file-media-title">Документ</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="file-media-state">Состояние</label>
-            <select id="file-media-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Сообщение выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="message-example attachment-example" data-property="background">
-                <span class="media-control" data-property="control"><span class="media-ring" data-property="progress" aria-label="Дуга загрузки"></span></span>
-                <div>
-                  <strong class="attachment-name" data-property="filename">Программа.pdf</strong>
-                  <div class="attachment-detail" data-property="detail">240 КБ / 1,2 МБ</div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="audio-media" aria-labelledby="audio-media-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="audio-media-title">Аудиофайл</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="audio-media-state">Состояние</label>
-            <select id="audio-media-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Сообщение выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="message-example attachment-example" data-property="background">
-                <span class="media-control" data-property="control"><span class="media-ring" data-property="progress" aria-label="Дуга загрузки"></span></span>
-                <div>
-                  <strong class="attachment-name" data-property="filename">Запись встречи.mp3</strong>
-                  <div class="attachment-detail" data-property="detail">1,8 МБ / 4,2 МБ</div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="voice-media" aria-labelledby="voice-media-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="voice-media-title">Голосовое сообщение</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="voice-media-state">Состояние</label>
-            <select id="voice-media-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Сообщение выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="message-example attachment-example" data-property="background">
-                <span class="media-control" data-property="control" aria-label="Фон кнопки воспроизведения">▶</span>
-                <div>
-                  <div class="waveform">
-                    <span class="waveform-played" data-property="played" aria-label="Прослушанный фрагмент"><i style="--bar-height: 7px"></i><i style="--bar-height: 13px"></i><i style="--bar-height: 22px"></i><i style="--bar-height: 15px"></i><i style="--bar-height: 28px"></i><i style="--bar-height: 20px"></i><i style="--bar-height: 9px"></i></span>
-                    <span class="waveform-rest" data-property="rest" aria-label="Оставшийся фрагмент"><i style="--bar-height: 16px"></i><i style="--bar-height: 25px"></i><i style="--bar-height: 19px"></i><i style="--bar-height: 11px"></i><i style="--bar-height: 17px"></i><i style="--bar-height: 24px"></i><i style="--bar-height: 14px"></i><i style="--bar-height: 8px"></i><i style="--bar-height: 16px"></i></span>
-                  </div>
-                  <div class="attachment-detail" data-property="detail">0:12 / 0:28</div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="link-preview" aria-labelledby="link-preview-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="link-preview-title">Предпросмотр ссылки</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="link-preview-state">Состояние</label>
-            <select id="link-preview-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Сообщение выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="message-example" data-property="background">
-                <span class="message-link" data-property="link">example.org/program</span>
-                <div class="web-preview" data-property="text">
-                  <strong>Программа встречи</strong>
-                  <div>Расписание докладов и список участников.</div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="poll" aria-labelledby="poll-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="poll-title">Опрос</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="poll-state">Состояние</label>
-            <select id="poll-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Сообщение выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="message-example poll-example" data-property="background">
-                <div data-property="text"><strong>Когда встречаемся?</strong></div>
-                <div class="poll-results" data-property="result">
-                  <div class="poll-option"><span>75%</span><span>Утром</span></div>
-                  <div class="poll-track"><span style="--result-width: 75%"></span></div>
-                  <div class="poll-option"><span>25%</span><span>Вечером</span></div>
-                  <div class="poll-track"><span style="--result-width: 25%"></span></div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="reaction" aria-labelledby="reaction-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="reaction-title">Реакции на сообщение</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="reaction-state">Состояние</label>
-            <select id="reaction-state">
-              <option value="normal">Обычное</option>
-              <option value="selected">Сообщение выделено</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="message-example" data-property="background">
-                <p data-property="text">Встречаемся в субботу!</p>
-                <div class="reaction-list">
-                  <span class="reaction-chip reaction-idle" data-property="chip">👍 <span data-property="idle-count">3</span></span>
-                  <span class="reaction-chip" data-property="chip">🎉 <span data-property="chosen-count">2</span></span>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="bot-keyboard" aria-labelledby="bot-keyboard-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="bot-keyboard-title">Кнопки бота</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="bot-keyboard">
-                <span class="bot-key bot-key-default" data-property="default"><span data-property="text">Открыть расписание</span></span>
-                <span class="bot-key bot-key-primary" data-property="primary">Подробнее</span>
-                <span class="bot-key bot-key-success" data-property="success">Подтвердить</span>
-                <span class="bot-key bot-key-danger" data-property="danger">Отменить запись</span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="compose" aria-labelledby="compose-title">
-        <header class="component-header">
-          <p>Переписка</p>
-          <h2 id="compose-title">Поле ввода сообщения</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="compose-state">Состояние</label>
-            <select id="compose-state">
-              <option value="normal">Без фокуса</option>
-              <option value="active">С фокусом</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="compose-example" data-property="background"><div class="compose-lines"><span class="compose-placeholder" data-property="placeholder">Сообщение</span><span class="compose-text" data-property="text">Встречаемся завтра</span></div><span class="compose-send" data-property="send">➤</span></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="comments" aria-labelledby="comments-title">
-        <header class="component-header">
-          <p>Канал</p>
-          <h2 id="comments-title">Комментарии под постом</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="message-example" data-property="background"><p data-property="text">Опубликовали программу встречи.</p><div class="comment-label"><span data-property="foreground">3 комментария</span> <span class="comment-dot" data-property="indicator"></span></div></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="menu-action" aria-labelledby="menu-action-title">
-        <header class="component-header">
-          <p>Контекстное меню</p>
-          <h2 id="menu-action-title">Действие меню</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="menu-action-state">Состояние</label>
-            <select id="menu-action-state">
-              <option value="normal">Обычное</option>
-              <option value="hover">При наведении</option>
-              <option value="disabled">Недоступно</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="menu-item" data-property="background"><span data-property="foreground">Копировать текст</span></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="toast" aria-labelledby="toast-title">
-        <header class="component-header">
-          <p>Уведомления</p>
-          <h2 id="toast-title">Всплывающее уведомление</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="toast-example" data-property="background"><span data-property="foreground">Ссылка скопирована</span></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="settings-divider" aria-labelledby="settings-divider-title">
-        <header class="component-header">
-          <p>Настройки</p>
-          <h2 id="settings-divider-title">Разделитель настроек</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame"><div class="settings-example"><p>Основные настройки</p><div class="settings-divider" data-property="background"></div><p>Уведомления и звуки</p></div></div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="profile-button" aria-labelledby="profile-button-title">
-        <header class="component-header">
-          <p>Канал</p>
-          <h2 id="profile-button-title">Кнопка профиля канала</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame profile-previews">
-              <div class="profile-example">
-                <p>Без цветной обложки</p>
-                <strong>Студия</strong>
-                <span class="profile-action" data-property="background">Вступить</span>
-              </div>
-              <div class="profile-example profile-colored">
-                <p>С цветной обложкой</p>
-                <strong>Студия</strong>
-                <span class="profile-action">Вступить</span>
-              </div>
-            </div>
-            <p class="preview-note">С цветной обложкой Telegram вычисляет фон кнопки из цвета обложки и подбирает цвет текста. Здесь показан пример с фиксированной обложкой. Название и действие зависят от профиля и подписки.</p>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="settings-action" aria-labelledby="settings-action-title">
-        <header class="component-header">
-          <p>Настройки</p>
-          <h2 id="settings-action-title">Пункт настроек</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="settings-action-state">Состояние</label>
-            <select id="settings-action-state">
-              <option value="normal">Обычный</option>
-              <option value="hover">При наведении</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="menu-item" data-property="background">
-                <span data-property="foreground">Конфиденциальность</span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="confirm-dialog" aria-labelledby="confirm-dialog-title">
-        <header class="component-header">
-          <p>Диалоговые окна</p>
-          <h2 id="confirm-dialog-title">Окно подтверждения</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="dialog-scene" data-property="overlay">
-                <div class="panel-example" data-property="background">
-                  <strong class="panel-title" data-property="title">Удалить черновик?</strong>
-                  <p data-property="text">Черновик будет удалён.</p>
-                  <div class="dialog-actions">
-                    <span data-property="cancel">Отмена</span>
-                    <span class="dialog-danger" data-property="confirm">Удалить</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="login-screen" aria-labelledby="login-screen-title">
-        <header class="component-header">
-          <p>Вход и блокировка</p>
-          <h2 id="login-screen-title">Экран входа</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="login-screen-state">Состояние</label>
-            <select id="login-screen-state">
-              <option value="normal">Обычное поле</option>
-              <option value="focus">Поле в фокусе</option>
-              <option value="error">Ошибка ввода</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="panel-example" data-property="background">
-                <strong class="panel-title" data-property="title">Ваш номер телефона</strong>
-                <p class="panel-description" data-property="description">Укажите номер телефона.</p>
-                <div class="example-field" data-property="field-bg">
-                  <span data-property="field-text">+1 202 555 0100</span>
-                  <span class="example-field-line" data-property="border"></span>
-                </div>
-                <span class="example-action" data-property="action"><span data-property="action-text">Далее</span></span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="lock-screen" aria-labelledby="lock-screen-title">
-        <header class="component-header">
-          <p>Вход и блокировка</p>
-          <h2 id="lock-screen-title">Экран блокировки</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="lock-screen-state">Состояние</label>
-            <select id="lock-screen-state">
-              <option value="normal">Обычное поле</option>
-              <option value="focus">Поле в фокусе</option>
-              <option value="error">Ошибка ввода</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="panel-example" data-property="background">
-                <strong class="panel-title" data-property="title">Введите код-пароль</strong>
-                <div class="example-field" data-property="field-bg">
-                  <span data-property="field-text">••••</span>
-                  <span class="example-field-line" data-property="border"></span>
-                </div>
-                <p class="panel-error" data-property="error">Неверный код-пароль</p>
-                <span class="example-action" data-property="action"><span data-property="action-text">Разблокировать</span></span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="media-viewer" aria-labelledby="media-viewer-title">
-        <header class="component-header">
-          <p>Медиа</p>
-          <h2 id="media-viewer-title">Окно просмотра медиа</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="media-viewer-state">Состояние</label>
-            <select id="media-viewer-state">
-              <option value="normal">Фото</option>
-              <option value="video">Видео</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="media-viewer" data-property="background">
-                <span class="viewer-download" data-property="control">↓</span>
-                <div class="viewer-placeholder" aria-hidden="true">▧</div>
-                <div class="viewer-caption" data-property="caption-bg"><span data-property="caption">Кадр из поездки</span></div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="video-playback" aria-labelledby="video-playback-title">
-        <header class="component-header">
-          <p>Медиа</p>
-          <h2 id="video-playback-title">Управление видео</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="video-playback-state">Состояние</label>
-            <select id="video-playback-state">
-              <option value="normal">Обычное</option>
-              <option value="hover">При наведении</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="playback-example video-playback">
-                <div class="playback-controls">
-                  <span class="playback-icon" data-property="icon">▶</span>
-                  <span class="playback-time" data-property="time">0:24 / 1:00</span>
-                </div>
-                <div class="playback-track">
-                  <span class="playback-played" data-property="played"></span>
-                  <span class="playback-buffer" data-property="buffer"></span>
-                  <span class="playback-rest" data-property="rest"></span>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="audio-player" aria-labelledby="audio-player-title">
-        <header class="component-header">
-          <p>Медиа</p>
-          <h2 id="audio-player-title">Плеер аудио</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="playback-example audio-player" data-property="background">
-                <strong>Запись встречи</strong>
-                <div class="playback-track">
-                  <span class="playback-played" data-property="played"></span>
-                  <span class="playback-rest" data-property="rest"></span>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="call-panel" aria-labelledby="call-panel-title">
-        <header class="component-header">
-          <p>Звонки</p>
-          <h2 id="call-panel-title">Окно личного звонка</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="call-panel-state">Состояние</label>
-            <select id="call-panel-state">
-              <option value="normal">Входящий</option>
-              <option value="connected">Разговор</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="call-preview" data-property="background">
-                <strong class="call-preview-name" data-property="name">Саша</strong>
-                <span class="call-preview-status" data-property="status"><span class="call-incoming">Входящий звонок</span><span class="call-connected">00:24</span></span>
-                <div class="call-preview-actions">
-                  <span class="call-action call-answer" data-property="answer"><span data-property="icon">☎</span></span>
-                  <span class="call-action call-hangup" data-property="hangup"><span data-property="icon">×</span></span>
-                </div>
-              </div>
-            </div>
-            <p class="preview-note">Показан фон без видео и обложки собеседника.</p>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="message-notification" aria-labelledby="message-notification-title">
-        <header class="component-header">
-          <p>Уведомления</p>
-          <h2 id="message-notification-title">Уведомление о сообщении</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="message-notification" data-property="background">
-                <strong class="notification-name" data-property="name">Саша</strong>
-                <span class="notification-text" data-property="text">Отправил запись встречи.</span>
-              </div>
-            </div>
-            <p class="preview-note">Цвета встроенного уведомления Telegram. Системное уведомление оформляет ОС.</p>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="window-title" aria-labelledby="window-title-title">
-        <header class="component-header">
-          <p>Окно и трей</p>
-          <h2 id="window-title-title">Заголовок окна</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="window-title-state">Состояние</label>
-            <select id="window-title-state">
-              <option value="normal">Активное окно</option>
-              <option value="inactive">Неактивное окно</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="window-title-example" data-property="background">
-                <span>Telegram</span>
-                <span class="window-title-shadow" data-property="shadow"></span>
-              </div>
-            </div>
-            <p class="preview-note">Цвета показаны для рамки, которую рисует Telegram. Вид системной рамки задаёт оконный менеджер. Надпись здесь обозначает окно.</p>
-          </section>
-        </div>
-      </article>
-      <article class="component-example" data-component="tray-counter" aria-labelledby="tray-counter-title">
-        <header class="component-header">
-          <p>Окно и трей</p>
-          <h2 id="tray-counter-title">Счётчик в трее Linux</h2>
-        </header>
-        <div class="columns">
-          <section class="properties">
-            <h3>Свойства</h3>
-            <label for="tray-counter-state">Состояние</label>
-            <select id="tray-counter-state">
-              <option value="normal">Есть незаглушённые непрочитанные</option>
-              <option value="muted">Все непрочитанные заглушены</option>
-            </select>
-            <dl class="binding-properties"></dl>
-          </section>
-          <section class="preview">
-            <h3>Предпросмотр</h3>
-            <div class="preview-frame">
-              <div class="tray-example">
-                <span class="tray-app-symbol" aria-hidden="true">➤</span>
-                <span class="tray-count" data-property="background"><span data-property="foreground">7</span></span>
-              </div>
-            </div>
-            <p class="preview-note">Счётчик появляется, когда в трее включён значок Telegram и есть учитываемые непрочитанные сообщения.</p>
-          </section>
-        </div>
-      </article>
-      <details class="palette-catalog" id="palette-catalog">
-        <summary>Все цвета</summary>
-        <section id="catalog-editor" class="catalog-editor" aria-labelledby="catalog-key" hidden>
-          <h3 id="catalog-key"></h3>
-          <p id="catalog-purpose"></p>
-          <dl>
-            <dt>Исходное значение</dt><dd id="catalog-original"></dd>
-            <dt>Текущее значение</dt><dd id="catalog-current"></dd>
-            <dt>Итоговый цвет</dt><dd id="catalog-resolved"></dd>
-          </dl>
-          <div class="catalog-edit-actions">
-            <div id="catalog-color"></div>
-            <button type="button" id="catalog-restore">Вернуть исходное</button>
-          </div>
-        </section>
-        <p id="no-catalog-keys" hidden>Подходящих ключей нет.</p>
-        <dl id="catalog-keys"></dl>
-      </details>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

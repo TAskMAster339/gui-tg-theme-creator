@@ -40,7 +40,15 @@ export async function readWallpaper(file: Blob): Promise<Wallpaper> {
   return validateWallpaper({ name: bytes[0] === 137 ? "background.png" : "background.jpg", bytes });
 }
 
+export interface CloudThemeVersion {
+  id: string;
+  slug: string;
+  title: string;
+  documentId?: string;
+}
+
 export interface ImportedTheme {
+  cloud?: CloudThemeVersion;
   palette: Palette;
   source: Blob;
   paletteText: string;

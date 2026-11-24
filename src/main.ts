@@ -1,4 +1,3 @@
-import { setupTelegramSession } from "./telegram-session";
 import bindings from "../catalog/bindings.tsv?raw";
 import palette from "../catalog/palette.tsv?raw";
 import coverage from "../catalog/coverage.tsv?raw";
@@ -24,6 +23,8 @@ let activeTheme: ImportedTheme | undefined;
 let currentPalette = basePalette;
 let edited = false;
 let draftWrite = Promise.resolve();
+let draftAccount: number | undefined;
+let draftRevision = 0;
 
 const catalogBindings = bindings.trimEnd().split("\n").slice(1).map((row) => {
   const [key, component, state, property, description, source, implementation] = row.split("\t");
@@ -65,7 +66,8 @@ const examples = [...document.querySelectorAll<HTMLElement>(".component-example"
   card,
   properties: card.querySelector<HTMLDListElement>(".binding-properties")!,
   targets: [...card.querySelectorAll<HTMLElement>("[data-property]")],
-  state: card.querySelector("select"),
+  state: card.querySelector<HTMLSelectElement>(".scene-state select"),
+  propertyPicker: card.querySelector<HTMLSelectElement>(".property-picker")!,
   bindings: catalogBindings.filter(({ component }) => component === card.dataset.component),
   controls: new Map<string, ColorControl>(),
 }));
@@ -137,14 +139,27 @@ function createColorInputs(key: string, label: string) {
   return { picker, hex };
 }
 
+function showProperty(example: typeof examples[number], property: string) {
+  example.propertyPicker.value = property;
+  for (const [id, control] of example.controls) {
+    control.value.hidden = id !== property;
+  }
+  for (const target of example.targets) {
+    target.toggleAttribute("data-editing", target.dataset.property === property && example.controls.has(property));
+  }
+}
+
 function renderControls(example: typeof examples[number]) {
+  const previousProperty = example.propertyPicker.value;
   example.controls.clear();
   example.properties.replaceChildren();
+  example.propertyPicker.replaceChildren();
   const selected = example.state?.value ?? "normal";
   example.card.dataset.state = selected;
   for (const binding of example.bindings.filter(({ state }) => state === selected)) {
     const label = document.createElement("dt");
     label.textContent = binding.description;
+    label.hidden = true;
     const value = document.createElement("dd");
     const link = document.createElement("a");
     link.href = sourceUrl(binding.source);
@@ -152,7 +167,7 @@ function renderControls(example: typeof examples[number]) {
     link.target = "_blank";
     link.rel = "noopener";
     const { picker, hex } = createColorInputs(binding.key, binding.description);
-    value.append(link, picker, hex);
+    value.append(picker, hex, link);
     const linkedComponents = new Set(catalogBindings
       .filter(({ key }) => key === binding.key)
       .map(({ component }) => component));
@@ -163,34 +178,39 @@ function renderControls(example: typeof examples[number]) {
       value.append(usage);
     }
     example.properties.append(label, value);
+    example.propertyPicker.add(new Option(binding.description, binding.property));
     example.controls.set(binding.property, { key: binding.key, label, value, picker, hex });
   }
+  example.propertyPicker.disabled = !example.controls.size;
+  showProperty(example, example.controls.has(previousProperty) ? previousProperty : example.propertyPicker.value);
   for (const target of example.targets) {
     const control = example.controls.get(target.dataset.property ?? "");
+    target.tabIndex = control ? 0 : -1;
     if (control) {
+      target.setAttribute("role", "button");
       target.setAttribute("aria-label", control.label.textContent ?? "");
+    } else {
+      target.removeAttribute("role");
+      target.removeAttribute("aria-label");
     }
   }
 }
 
 for (const example of examples) {
   renderControls(example);
+  example.propertyPicker.addEventListener("change", () => showProperty(example, example.propertyPicker.value));
   example.state?.addEventListener("change", () => {
     renderControls(example);
     updatePreview();
   });
   for (const target of example.targets) {
-    target.tabIndex = 0;
-    target.setAttribute("role", "button");
     const selectProperty = (event: Event) => {
       const control = example.controls.get(target.dataset.property ?? "");
       if (!control) {
         return;
       }
       event.stopPropagation();
-      for (const item of example.controls.values()) {
-        item.value.classList.toggle("selected-property", item === control);
-      }
+      showProperty(example, target.dataset.property ?? "");
       control.hex.focus();
       control.hex.select();
     };
@@ -209,6 +229,7 @@ const fileInput = getElement<HTMLInputElement>("theme-file");
 const resetTheme = getElement<HTMLButtonElement>("reset-theme");
 const exportButton = getElement<HTMLButtonElement>("export-theme");
 const themeStatus = getElement("theme-status");
+const downloadStatus = getElement("download-status");
 const metadataInputs = new Map(
   ["name", "shortname", "wallpaper"].map((key) => [key, getElement<HTMLInputElement>(`cloud-${key}`)]),
 );
@@ -243,7 +264,10 @@ for (const [key, input] of metadataInputs) {
 }
 
 function validateMetadata() {
-  return [...metadataInputs.values()].every((input) => input.reportValidity());
+  const invalid = [...metadataInputs.values()].find((input) => !input.validity.valid);
+  if (!invalid) return true;
+  getElement<HTMLDetailsElement>("theme-settings").open = true;
+  return invalid.reportValidity();
 }
 
 const copyTheme = getElement<HTMLButtonElement>("copy-theme");
@@ -332,8 +356,10 @@ wallpaperInput.addEventListener("change", async () => {
   }
   wallpaperInput.disabled = fileInput.disabled = exportButton.disabled = resetTheme.disabled = true;
   wallpaperTiled.disabled = wallpaperRemove.disabled = true;
+  const revision = draftRevision;
   try {
     const wallpaper = await readWallpaper(file);
+    if (revision !== draftRevision) return;
     rememberEdit();
     wallpaperOverride = wallpaperTiled.checked
       ? { ...wallpaper, name: wallpaper.name.replace(/^background/, "tiled") }
@@ -383,30 +409,58 @@ function loadLibrary() {
   libraryLoading = true;
   const container = getElement("telegram-library");
   container.textContent = "Загружаем подключение Telegram…";
-  void import("./telegram-check.ts").then(({ setupTelegramLibrary }) => {
+  void import("./telegram-library.ts").then(({ setupTelegramLibrary }) => {
     setupTelegramLibrary((theme, name) => {
       if (fileInput.disabled || wallpaperInput.disabled) {
         throw new Error("Дождитесь завершения операции с файлом и откройте тему снова.");
       }
       openImportedTheme(theme, name);
+      if (theme.cloud && !theme.cloud.documentId) {
+        themeStatus.textContent = `У темы «${name}» ещё нет Desktop-версии. Можно сохранить версию на основе базовой палитры.`;
+      }
       myThemes.open = false;
       themeStatus.tabIndex = -1;
       themeStatus.focus();
-    });
+    }, () => {
+      if (!validateThemeExport() || fileInput.disabled || wallpaperInput.disabled) return;
+      const { palette, theme, wallpaper } = snapshot();
+      return {
+        title: palette.fields.get("name") ?? "",
+        slug: palette.fields.get("shortname") ?? "",
+        source: theme?.cloud,
+        exportFile: () => exportTheme(palette, theme, wallpaper, { includeDefaults: true }),
+        onSaved: (version) => {
+          if (activeTheme !== theme || currentPalette !== palette || wallpaperOverride !== wallpaper) return;
+          const fields = palette.withCloudField("name", version.title.replace(/[;\r\n]/g, " "))
+            .withCloudField("shortname", version.slug);
+          const paletteText = theme?.paletteText ?? basePalette.toThemeText({ includeDefaults: true });
+          const savedTheme = theme ? { ...theme, cloud: version } : {
+            source: new Blob([paletteText]), palette: basePalette, paletteText, cloud: version,
+          };
+          if (theme && theme.cloud?.id === version.id) {
+            for (const entry of [...past, ...future]) {
+              if (entry.theme === theme) entry.theme = savedTheme;
+            }
+          }
+          activeTheme = savedTheme;
+          currentPalette = fields;
+          edited = true;
+          showMetadata();
+          showWallpaper();
+        },
+      };
+    }, switchDraftAccount);
   }).catch(() => {
     libraryLoading = false;
     container.textContent = "Не удалось загрузить подключение Telegram. Откройте раздел заново.";
   });
 }
 myThemes.addEventListener("toggle", loadLibrary);
-for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#my-themes"]')) {
-  link.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    myThemes.open = true;
-    // Run after fragment navigation so the disclosure keeps keyboard focus.
-    requestAnimationFrame(() => myThemes.querySelector("summary")?.focus({ preventScroll: true }));
-  });
-}
+getElement("save-cloud").addEventListener("click", () => {
+  if (myThemes.dataset.connected) return;
+  myThemes.open = true;
+  myThemes.querySelector("summary")?.focus();
+});
 if (location.hash === "#my-themes") myThemes.open = true;
 
 fileInput.addEventListener("change", async () => {
@@ -423,8 +477,10 @@ fileInput.addEventListener("change", async () => {
   exportButton.disabled = true;
   resetTheme.disabled = true;
   themeStatus.textContent = "Читаем файл темы…";
+  const revision = draftRevision;
   try {
-    openImportedTheme(await readTheme(file, defaults), file.name);
+    const theme = await readTheme(file, defaults);
+    if (revision === draftRevision) openImportedTheme(theme, file.name);
   } catch (error) {
     themeStatus.textContent = error instanceof Error ? error.message : "Не удалось открыть тему.";
   } finally {
@@ -443,11 +499,22 @@ fileInput.addEventListener("change", async () => {
 function validateThemeExport() {
   if (!validateMetadata()) return false;
   const invalidColor = document.querySelector<HTMLInputElement>(".hex-input:invalid");
-  return invalidColor?.reportValidity() ?? true;
+  if (!invalidColor) return true;
+  const example = examples.find(({ card }) => card.contains(invalidColor));
+  if (example) {
+    const property = [...example.controls].find(([, control]) => control.hex === invalidColor)?.[0];
+    if (property) showProperty(example, property);
+    scenePicker.value = example.card.dataset.component ?? "";
+    showScene();
+  } else {
+    paletteCatalog.open = true;
+  }
+  return invalidColor.reportValidity();
 }
 
 exportButton.addEventListener("click", async () => {
   if (!validateThemeExport()) return;
+  downloadStatus.textContent = "";
   exportButton.disabled = true;
   fileInput.disabled = true;
   const imported = activeTheme;
@@ -463,9 +530,9 @@ exportButton.addEventListener("click", async () => {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    themeStatus.textContent = `Подготовлен файл «${link.download}».`;
+    downloadStatus.textContent = `Подготовлен файл «${link.download}».`;
   } catch (error) {
-    themeStatus.textContent = error instanceof Error ? error.message : "Не удалось сохранить тему.";
+    downloadStatus.textContent = error instanceof Error ? error.message : "Не удалось сохранить тему.";
   } finally {
     fileInput.disabled = false;
     exportButton.disabled = false;
@@ -599,36 +666,54 @@ paletteCatalog.addEventListener("toggle", () => {
     list.append(term, detail);
   }
   updateCatalogEditor();
-  filterSearch();
+  filterCatalog();
 });
 
-const search = getElement<HTMLInputElement>("component-search");
-const sceneGroup = getElement<HTMLSelectElement>("scene-group");
+const search = getElement<HTMLInputElement>("catalog-search");
+const scenePicker = getElement<HTMLSelectElement>("scene-picker");
+const scenePreview = getElement("scene-preview");
+const previewGuide = getElement<HTMLInputElement>("preview-guide");
+function showPreviewGuide() {
+  scenePreview.toggleAttribute("data-show-boundaries", previewGuide.checked);
+}
+previewGuide.addEventListener("change", showPreviewGuide);
+showPreviewGuide();
 const sceneGroups = {
-  chats: ["unread-dot", "unread-badge", "active-button", "chat-folder", "chat-archive", "chat-search"],
-  messages: ["reply", "service-message", "message-status", "photo-media", "video-media", "file-media", "audio-media", "voice-media", "link-preview", "poll", "reaction", "bot-keyboard", "compose", "comments", "message-notification"],
-  menus: ["menu-action", "toast"],
+  "Чаты": ["unread-dot", "unread-badge", "active-button", "chat-folder", "chat-archive", "chat-search", "peer-avatar", "scroll-track"],
+  "Сообщения": ["reply", "compose-reply", "service-message", "unread-separator", "chat-to-bottom", "message-status", "peer-name", "pinned-message", "link-preview", "poll", "reaction", "bot-keyboard", "compose", "channel-join", "comments", "message-notification", "location-pin"],
+  "Медиа и истории": ["round-video", "voice-media", "photo-media", "video-media", "file-media", "audio-media", "shared-attachments", "shared-selection", "media-viewer", "viewer-document", "video-playback", "audio-player", "picture-in-picture", "web-video", "story-ring", "story-playback"],
+  "Звонки": ["call-panel", "group-members", "group-menu", "group-call-bar", "call-leave"],
+  "Меню и диалоги": ["menu-action", "toast", "short-tooltip", "light-dialog-button", "confirm-dialog"],
+  "Окно и трей": ["window-title", "windows-title-controls", "tray-counter"],
 } as const;
-sceneGroup.addEventListener("change", filterSearch);
-document.querySelector('a[href="#palette-catalog"]')?.addEventListener("click", () => { paletteCatalog.open = true; });
 
-
-function filterSearch() {
-  const query = search.value.trim().toLocaleLowerCase();
-  let visible = 0;
-  for (const example of examples) {
-    const title = example.card.querySelector(".component-header")?.textContent ?? "";
-    const matches = example.bindings.some(({ key, description }) =>
-      key.toLocaleLowerCase().includes(query) || description.toLocaleLowerCase().includes(query));
-    const component = example.card.dataset.component ?? "";
-    const group = Object.entries(sceneGroups).find(([, keys]) => (keys as readonly string[]).includes(component))?.[0] ?? "settings";
-    example.card.hidden = (sceneGroup.value !== "all" && sceneGroup.value !== group)
-      || (!title.toLocaleLowerCase().includes(query) && !matches);
-    if (!example.card.hidden) {
-      visible++;
-    }
+const sceneOptions = new Map(examples.map(({ card }) => {
+  const component = card.dataset.component ?? "";
+  return [component, new Option(card.querySelector("h2")?.textContent ?? component, component)] as const;
+}));
+for (const [label, components] of Object.entries(sceneGroups)) {
+  const group = document.createElement("optgroup");
+  group.label = label;
+  for (const component of components) {
+    const option = sceneOptions.get(component);
+    if (option) group.append(option);
+    sceneOptions.delete(component);
   }
-  getElement("no-components").hidden = visible !== 0;
+  scenePicker.append(group);
+}
+const settingsGroup = document.createElement("optgroup");
+settingsGroup.label = "Настройки и другие элементы";
+settingsGroup.append(...sceneOptions.values());
+scenePicker.append(settingsGroup);
+
+function showScene() {
+  for (const { card } of examples) card.hidden = card.dataset.component !== scenePicker.value;
+}
+scenePicker.addEventListener("change", showScene);
+showScene();
+
+function filterCatalog() {
+  const query = search.value.trim().toLocaleLowerCase();
   let catalogMatches = 0;
   for (const term of document.querySelectorAll<HTMLElement>("#catalog-keys dt")) {
     const detail = term.nextElementSibling as HTMLElement;
@@ -639,23 +724,7 @@ function filterSearch() {
   getElement("no-catalog-keys").hidden = catalogMatches > 0;
 }
 
-search.addEventListener("input", () => {
-  if (search.value.trim()) {
-    paletteCatalog.open = true;
-  }
-  filterSearch();
-});
-
-if (location.origin === "http://127.0.0.1:4174") {
-  void setupTelegramSession(
-    getElement<HTMLInputElement>("cloud-shortname"),
-    getElement<HTMLInputElement>("cloud-name"),
-    async () => {
-      if (!validateThemeExport()) return;
-      return exportTheme(currentPalette, activeTheme, wallpaperOverride, { includeDefaults: true });
-    },
-  );
-}
+search.addEventListener("input", filterCatalog);
 
 type Snapshot = {
   palette: Palette;
@@ -700,8 +769,14 @@ function queueDraft() {
   if (!edited) return;
   // Queue each change immediately so refreshing does not lose a debounced edit.
   const pending = snapshot();
-  draftWrite = draftWrite.then(() => saveDraft(pending.palette.fields, pending.theme, pending.wallpaper)).then(() => {}, () => {
-    draftStatus.textContent = "Не удалось сохранить черновик в браузере.";
+  const account = draftAccount;
+  const revision = draftRevision;
+  draftWrite = draftWrite.then(() => saveDraft(account, pending.palette.fields, pending.theme, pending.wallpaper)).then(() => {
+    if (revision === draftRevision) draftStatus.textContent = "";
+  }, () => {
+    if (revision === draftRevision) {
+      draftStatus.textContent = "Черновик не сохранился в браузере. Скачайте файл, чтобы сохранить правки.";
+    }
   });
 }
 
@@ -717,19 +792,39 @@ function moveHistory(from: Snapshot[], to: Snapshot[]) {
 undo.addEventListener("click", () => moveHistory(past, future));
 redo.addEventListener("click", () => moveHistory(future, past));
 
-void (async () => {
+async function restoreDraft() {
+  const revision = draftRevision;
   try {
-    const draft = await loadDraft();
-    if (!draft || edited) return;
+    await draftWrite;
+    if (revision !== draftRevision || edited) return;
+    const draft = await loadDraft(draftAccount);
+    if (!draft || revision !== draftRevision || edited) return;
     const theme = draft.imported ? await readTheme(draft.imported.source, defaults) : undefined;
-    if (edited) return;
-    if (theme && draft.imported) theme.palette = new Palette(defaults, draft.imported.fields);
+    if (revision !== draftRevision || edited) return;
+    if (theme && draft.imported) {
+      theme.palette = new Palette(defaults, draft.imported.fields);
+      theme.cloud = draft.imported.cloud;
+    }
     renderSnapshot({ palette: new Palette(defaults, draft.fields), theme, wallpaper: draft.wallpaper });
     draftStatus.textContent = "Черновик восстановлен.";
   } catch {
-    draftStatus.textContent = "Не удалось восстановить черновик.";
+    if (revision === draftRevision) draftStatus.textContent = "Не удалось восстановить черновик.";
   }
-})();
+}
+
+async function switchDraftAccount(account?: number) {
+  draftAccount = account;
+  draftRevision++;
+  edited = false;
+  past.length = future.length = 0;
+  updateHistory();
+  renderSnapshot({ palette: basePalette });
+  themeStatus.textContent = "Используется базовая палитра Telegram Desktop.";
+  draftStatus.textContent = "";
+  await restoreDraft();
+}
+
+void restoreDraft();
 
 const appearance = getElement<HTMLButtonElement>("editor-appearance");
 function showAppearance(dark: boolean) {

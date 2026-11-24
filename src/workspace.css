@@ -9,6 +9,7 @@
   --border: #1116;
   --muted: #55504a;
   --accent: #990034;
+  --preview-mat: #dce2e9;
   --texture: url("../design/washi-fiber-texture.webp");
   color: var(--ink);
   background: var(--paper);
@@ -21,66 +22,73 @@
   --border: #f7f3e866;
   --muted: #cbc1b4;
   --accent: #ff829f;
+  --preview-mat: #38434f;
   --texture: url("../design/washi-fiber-texture-dark.webp");
 }
 body {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
   min-height: 100vh;
-  background: linear-gradient(color-mix(in srgb,var(--paper) 90%,transparent), color-mix(in srgb,var(--paper) 90%,transparent)), var(--texture);
+  background: linear-gradient(color-mix(in srgb, var(--paper) 94%, transparent), color-mix(in srgb, var(--paper) 94%, transparent)), var(--texture);
 }
 .topbar {
-  position: sticky;
-  top: 0;
-  align-self: start;
-  min-height: 100vh;
-  padding: 1.25rem;
-  align-items: stretch;
-  flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
+  padding: .65rem max(1rem, calc((100% - 44rem) / 2));
   background: #ad003c;
   color: white;
 }
-.topbar nav { display: flex; flex-direction: column; gap: .65rem; }
-.brand, h1, .component-header h2 { font-family: Oswald, system-ui, sans-serif; }
-.brand { font-size: 1.45rem; text-decoration: none; }
-.topbar a { color: inherit; }
-.topbar button { margin-top: auto; }
-main { min-width: 0; margin-block: 2rem; }
-article, .theme-controls, .cloud-metadata, .palette-catalog, .preview-frame {
-  border-color: var(--border);
-  border-radius: 0;
-  background: var(--panel);
-}
-.properties input, .properties select, .theme-controls input, .theme-controls button,
-.component-search input, #scene-group, .palette-catalog button, .palette-catalog input,
-#telegram-library input, #telegram-library button, #telegram-session dialog {
-  color: inherit;
-  background: var(--panel);
-  border-color: var(--border);
-  border-radius: 0;
-}
+.brand, .editor-step > h2 { font-family: Oswald, system-ui, sans-serif; }
+.brand { font-size: clamp(1.15rem, 4vw, 1.6rem); }
 .topbar button { background: transparent; border: 1px solid currentColor; color: inherit; font: inherit; padding: .5rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .topbar :focus-visible { outline-color: white; }
-.scene-navigation { margin: 1.5rem 0; max-width: 20rem; }
-#draft-status:empty { display: none; }
-@media (max-width: 740px) {
-  body { display: block; }
-  .topbar { position: static; min-height: 0; flex-direction: row; align-items: center; padding: .75rem 1rem; }
-  .topbar nav { flex-direction: row; flex-wrap: wrap; }
-  .topbar button { margin: 0; }
+main { width: min(44rem, calc(100% - 2rem)); margin: 1.65rem auto 4rem; }
+.editor-step { padding-block: 1.25rem; }
+.editor-step + .editor-step { border-top: 1px solid var(--border); }
+.editor-step > h2 { font-size: clamp(1.6rem, 4.5vw, 2rem); margin-bottom: .75rem; }
+.editor-step > .theme-actions { margin-top: .75rem; }
+.editor-step button { border-radius: 0; }
+.editor-step summary {
+  min-height: 44px;
+  padding: .6rem .75rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
 }
-
-#my-themes {
-  max-inline-size: none;
-  margin-block: 0 1.25rem;
-  padding: clamp(1rem, 3vw, 2rem);
+.editor-step summary::marker { color: var(--accent); }
+.editor-step summary:hover,
+.editor-step summary:focus-visible {
+  background: color-mix(in srgb, var(--accent) 11%, var(--paper));
+  color: var(--accent);
 }
+.editor-step summary:active { background: color-mix(in srgb, var(--accent) 19%, var(--paper)); }
+.editor-step select, .editor-step :is(input[type="search"], input[type="text"]):not(.hex-input) {
+  color: var(--ink);
+  background: var(--panel);
+  border-color: var(--border);
+  border-radius: 0;
+  min-height: 44px;
+}
+.editor-step .theme-actions button {
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--panel);
+}
+.editor-step .theme-actions button:not(:disabled):hover { border-color: var(--accent); }
+#my-themes { margin-top: .7rem; }
 #my-themes > summary {
-  font: 600 1.35rem Oswald, system-ui, sans-serif;
+  display: list-item;
+  list-style-position: inside;
+  width: fit-content;
+  min-height: 44px;
+  padding: .55rem .8rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
 }
-#my-themes[open] > summary { margin-bottom: 1rem; }
+#my-themes > summary::marker { color: currentColor; }
+#my-themes > summary:is(:hover, :focus-visible) { background: var(--accent); color: var(--paper); }
+#my-themes > summary:active { background: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+#my-themes[open] > summary { margin-bottom: .85rem; }
+#theme-status, #draft-status, #download-status { color: var(--muted); overflow-wrap: anywhere; }
+#draft-status:not(:empty), #download-status:not(:empty) { margin-top: .6rem; }
 #telegram-library .library-heading,
 #telegram-library .library-actions {
   display: flex;
@@ -98,7 +106,6 @@ article, .theme-controls, .cloud-metadata, .palette-catalog, .preview-frame {
 }
 #telegram-library .library-filters {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 1rem;
   max-width: 42rem;
   margin-block: 1rem;
@@ -122,7 +129,6 @@ article, .theme-controls, .cloud-metadata, .palette-catalog, .preview-frame {
 #telegram-library .library-link form { max-width: 38rem; }
 #telegram-library .library-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: .85rem;
   padding: 0;
   margin: 0;
@@ -156,40 +162,15 @@ article, .theme-controls, .cloud-metadata, .palette-catalog, .preview-frame {
 #telegram-library .library-card button { margin-top: auto; }
 #telegram-library #status:not(:empty) { margin-block: 1rem; color: var(--muted); }
 #telegram-library:has(#library:not([hidden])) > :is(p:first-child, #telegram-api-help) { display: none; }
-@media (max-width: 520px) {
-  #telegram-library .library-filters { grid-template-columns: minmax(0, 1fr); }
-}
 
 #telegram-library [hidden] { display: none; }
 #telegram-library :is(#connect, #password-form) { max-inline-size: 32rem; }
 
-.theme-controls,
-.scene-tools {
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--border);
-  background: var(--panel);
-}
-.theme-command-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .85rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
-}
-.theme-command-bar h2, .scene-tools h2 {
-  font: 600 clamp(1.65rem, 3vw, 2.3rem)/1.15 Oswald, system-ui, sans-serif;
-}
-.theme-controls :is(button, input:not([type="checkbox"]), textarea),
-.scene-tools :is(input, select) { min-height: 44px; }
-.theme-controls button:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
-.theme-controls #export-theme {
+#export-theme {
   background: var(--ink);
   color: var(--paper);
   font-weight: 600;
 }
-.theme-controls #export-theme:not(:disabled):hover { background: var(--accent); color: var(--panel); }
 .theme-import {
   position: relative;
   display: inline-grid;
@@ -200,66 +181,83 @@ article, .theme-controls, .cloud-metadata, .palette-catalog, .preview-frame {
   font-size: 1rem;
 }
 .theme-import:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
-.theme-back {
-  display: inline-grid;
-  place-items: center;
-  min-height: 44px;
-  padding: .5rem .8rem;
-  color: var(--accent);
-  text-underline-offset: .2em;
-}
-.theme-back:hover { background: var(--paper); }
 .theme-import:hover { border-color: var(--accent); }
 .theme-import input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .theme-import:has(input:disabled) { opacity: .5; }
-.theme-history { margin-top: 1rem; }
-.theme-controls :is(#theme-status, #draft-status) { margin-top: .65rem; }
-.theme-settings-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.theme-extra, #theme-details { margin-top: .75rem; }
+.theme-extra .theme-actions, #theme-settings .cloud-metadata { margin-top: .65rem; }
+.theme-extra a { color: var(--accent); }
+.theme-extra #copy-theme-text { display: block; width: 100%; color: var(--ink); background: var(--panel); }
+#workspace .palette-catalog { padding: 0; border: 0; background: none; }
+#workspace .component-search { margin-top: .75rem; }
+#catalog-keys {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: start;
-  gap: 1.25rem;
-  margin-block: 1.25rem;
+  gap: .65rem .85rem;
+  max-block-size: 20rem;
+  overflow: auto;
+  padding: .2rem .4rem;
 }
-.theme-settings-grid > * {
-  min-inline-size: 0;
-  max-inline-size: none;
-  margin: 0;
-  padding: 1rem;
-  border: 1px solid var(--border);
+@media (max-width: 520px) {
+  #catalog-keys { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  #catalog-keys dd { margin-bottom: .65rem; }
 }
-.theme-settings-grid legend,
-.theme-controls summary {
-  font-weight: 600;
+
+.component-example { margin-top: .75rem; border-radius: 0; background: var(--panel); }
+.component-example .component-header {
+  border: 0;
+  padding: 0;
 }
-.theme-controls summary { cursor: pointer; }
-.wallpaper-settings .theme-actions { align-items: start; }
+.component-example .component-header h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.component-example .scene-state { padding: .75rem .9rem 0; }
+.component-example .preview, .component-example .properties { padding: .85rem .9rem; }
+.component-example .preview h3 { margin-bottom: .45rem; }
+.component-example .properties { border-top: 1px solid var(--border); }
+.component-example .preview-frame { border-radius: 0; border-color: var(--border); background: var(--preview-mat); }
+.preview-guide {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  width: fit-content;
+  padding-block: .4rem;
+  margin: .35rem 0 0;
+}
+.preview-guide input { accent-color: var(--accent); margin: 0; }
+[data-show-boundaries] .preview [data-editing]:not(:focus-visible) {
+  outline: 2px dashed #14243c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #fff;
+}
+.component-example .binding-properties { margin-top: .65rem; }
+.component-example .binding-properties dd { margin: 0; }
+.component-example .binding-properties dd[hidden] { display: none; }
+.binding-properties .hex-input { color: var(--ink); background: var(--panel); border-color: var(--border); border-radius: 0; }
 .wallpaper-settings .theme-actions > label:first-child { flex-basis: 100%; }
 .wallpaper-settings input[type="file"] { width: 100%; min-inline-size: 0; }
-.wallpaper-settings input::file-selector-button {
-  background: var(--paper);
-  border-radius: 0;
-  min-height: 44px;
-}
+.wallpaper-settings input::file-selector-button { background: var(--panel); color: var(--ink); border-radius: 0; min-height: 44px; }
 #wallpaper-preview { width: 100%; border-radius: 0; }
-.theme-extra, #theme-details {
-  padding-top: .75rem;
-  margin-top: .75rem;
-  border-top: 1px solid var(--border);
+#theme-settings .cloud-metadata { padding: 0; border: 0; background: none; }
+#telegram-library .library-card { border-color: var(--border); border-radius: 0; }
+#cloud-save-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 1.25rem;
 }
-.theme-extra .theme-actions { margin-block: .75rem; }
-.theme-extra a { color: var(--accent); }
-#copy-theme-text { display: block; width: 100%; color: var(--ink); background: var(--paper); }
-.scene-tools {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  align-items: start;
-  gap: 1rem;
-  margin-bottom: 1rem;
+#cloud-save-dialog:modal { overscroll-behavior: contain; }
+#cloud-save-dialog::backdrop {
+  background: #0009;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
-.scene-tools h2 { grid-column: 1 / -1; }
-.scene-tools :is(.scene-navigation, .component-search) { margin: 0; max-width: none; }
-.scene-tools :is(input, select) { width: 100%; }
-@media (max-width: 620px) {
-  .theme-settings-grid, .scene-tools { grid-template-columns: minmax(0, 1fr); }
-}
+#cloud-save-dialog h2 { font-size: 1.75rem; }
+#cloud-save-dialog p { margin-block: .75rem; overflow-wrap: anywhere; }
+#cloud-save-dialog [hidden], #cloud-save-result[hidden], #cloud-save-status:empty { display: none; }
+#cloud-save-status:not(:empty), #cloud-save-result:not([hidden]) { margin-top: .75rem; }
