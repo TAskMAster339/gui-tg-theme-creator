@@ -193,6 +193,36 @@ function iosText(entries: ReadonlyMap<string, string>) {
   return lines.join("\n") + "\n";
 }
 
+function wallpaperLink(value: string | undefined) {
+  if (!value) return undefined;
+  const match = /^(?:https:\/\/)?t\.me\/bg\/([A-Za-z0-9_~-]+)(?:\?[^#]*)?$/.exec(value);
+  if (!match) return undefined;
+  return { slug: match[1], url: new URL(value.startsWith("https://") ? value : `https://${value}`) };
+}
+
+function iosWallpaper(slug: string, params: URLSearchParams) {
+  const colors = (params.get("bg_color") ?? "").split(/[~-]/).filter((value) => /^[a-f0-9]{6}$/i.test(value));
+  const rotation = params.get("rotation");
+  const intensity = params.get("intensity");
+  const modes = (params.get("mode") ?? "").split(/\s+/).filter((mode) => mode === "blur" || mode === "motion");
+  const result = [slug, ...colors];
+  if (intensity && /^-?\d{1,3}$/.test(intensity)) result.push(intensity);
+  else if (rotation) result.push("0");
+  if (rotation && /^\d{1,3}$/.test(rotation)) result.push(rotation);
+  return [...result, ...modes].join(" ");
+}
+
+function macosText(entries: ReadonlyMap<string, string>) {
+  const lines: string[] = [];
+  for (const [key, value] of entries) {
+    const encoded = key !== "bubbleBackground_outgoing" && /^#[0-9a-f]{8}$/i.test(value)
+      ? `${value.slice(0, 7)}:${Number.parseInt(value.slice(7), 16) / 255}`
+      : value;
+    lines.push(`${key} = ${encoded}`);
+  }
+  return lines.join("\n") + "\n";
+}
+
 export function exportPlatformTheme(
   platform: ThemePlatform,
   palette: Palette,
@@ -204,22 +234,26 @@ export function exportPlatformTheme(
   if (platform === "tdesktop") return exportTheme(palette, imported, wallpaper, options);
   const entries = nativeFields(platform, palette, base);
   const name = palette.fields.get("name")?.replace(/[\r\n]/g, " ").trim() || "Telegram";
-  const cloudWallpaper = palette.fields.get("wallpaper");
+  const cloudWallpaper = wallpaperLink(palette.fields.get("wallpaper"));
   const image = wallpaper === undefined ? imported?.wallpaper : wallpaper;
   const contentType = `application/x-tgtheme-${platform}`;
   if (platform === "android") {
     const lines = [...entries].map(([key, value]) => `${key}=${Number.parseInt(argb(value), 16) | 0}`);
-    if (cloudWallpaper && !image) lines.unshift(`WLS=https://${cloudWallpaper.replace(/^https:\/\//, "")}`);
+    if (cloudWallpaper && !image) {
+      const link = new URL("https://attheme.org");
+      link.search = cloudWallpaper.url.search;
+      link.searchParams.set("slug", cloudWallpaper.slug);
+      lines.unshift(`WLS=${link.origin}?${link.searchParams.toString()}`);
+    }
     const parts: BlobPart[] = [lines.join("\n") + "\n"];
     if (image) parts.push("WPS\n", new Uint8Array(image.bytes), "\nWPE\n");
     return Promise.resolve(new Blob(parts, { type: contentType }));
   }
   entries.set("name", name);
   if (platform === "ios") {
-    entries.set("chat_defaultWallpaper", cloudWallpaper?.match(/(?:https:\/\/)?t\.me\/bg\/([^?&#]+)/)?.[1] ?? "builtin");
+    entries.set("chat_defaultWallpaper", cloudWallpaper ? iosWallpaper(cloudWallpaper.slug, cloudWallpaper.url.searchParams) : "builtin");
     return Promise.resolve(new Blob([iosText(entries)], { type: contentType }));
   }
-  if (cloudWallpaper) entries.set("wallpaper", cloudWallpaper.replace(/^https:\/\//, ""));
-  const lines = [...entries].map(([key, value]) => `${key}: ${value}`);
-  return Promise.resolve(new Blob([lines.join("\n") + "\n"], { type: contentType }));
+  if (cloudWallpaper) entries.set("wallpaper", cloudWallpaper.url.href);
+  return Promise.resolve(new Blob([macosText(entries)], { type: contentType }));
 }

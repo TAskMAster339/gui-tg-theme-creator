@@ -1,7 +1,7 @@
 isDark: 0
 tinted: 0
 //Fallback for undefined parameters. Available values=Day, Day Classic, Dark, Tinted Blue, Mojave
-parent: Day Classic
+parent: dayClassic
 basicAccent: #2481CC
 background: #FFFFFF
 text: #000000

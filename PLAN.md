@@ -18,7 +18,7 @@
   - Редактор использует предоставленные стартовые палитры для Android, iOS и macOS. Правки общих ролей переносятся в соответствующие ключи. Специфичные для Desktop ключи остаются в Desktop-экспорте.
   - Проверка: скачать четыре файла, сверить нативную структуру и цвета с прозрачностью. Встроенные обои поддерживаются в Desktop и Android. Для iOS и macOS доступны облачные обои.
   - Chromium скачал все четыре файла с тестовым цветом #12345680. Проверены имена файлов и кодирование прозрачности в каждом формате. Импорт в нативные клиенты остаётся в общей приёмке.
-  - Нативные форматы сверяются с [Android Theme.java](https://github.com/DrKLO/Telegram/blob/master/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java), [iOS PresentationThemeCodable.swift](https://github.com/TelegramMessenger/Telegram-iOS/blob/master/submodules/TelegramPresentationData/Sources/PresentationThemeCodable.swift) и [нативным клиентом macOS](https://github.com/overtake/TelegramSwift).
+  - Форматы сверены с [загрузчиком Android](https://github.com/DrKLO/Telegram/blob/master/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java), [кодеком iOS](https://github.com/TelegramMessenger/Telegram-iOS/blob/master/submodules/TelegramPresentationData/Sources/PresentationThemeCoder.swift) и [загрузчиком macOS](https://github.com/TelegramMessenger/telegram-macos/blob/master/packages/TelegramTheme/Sources/TelegramTheme/ParseAppearanceColors.swift). Проверены десятичный ARGB и ссылка WLS в Android, вложенные записи iOS и разделитель и альфа-канал macOS.
 
 ## Редизайн и библиотека тем
 
@@ -26,7 +26,7 @@
 
 Визуальная основа — общая система **The Shibuya Release Sleeve** из [портфолио](https://github.com/TAskMAster339/TAskMAster339.github.io/blob/main/DESIGN.md) и [taskMaster](https://github.com/TAskMAster339/taskMaster/blob/main/DESIGN.md). Переносим красную навигационную полосу, кремовую бумагу, чёрные чернила, тонкие линии, прямые углы, Oswald для заголовков и IBM Plex Sans для текста. Берём из taskMaster плотность рабочего интерфейса и светлый и тёмный варианты. Оболочка сайта использует эти стили, а сцены Telegram показывают цвета редактируемой темы.
 
-Первый выпуск охватывает Telegram Desktop. Android, iOS и нативный macOS требуют отдельных форматов и визуальных редакторов. В первой итерации уточняем их место в плане и сверяем остальные операции официального редактора, включая переименование, смену короткого имени и удаление.
+Первый выпуск охватывал Telegram Desktop. Поддержка отдельных форматов Android, iOS и нативного macOS описана в T041–T043. Работу над операциями официального редактора, включая переименование, смену короткого имени и удаление, ведём в T030.
 
 Цель первого релиза — **публичный статический сайт без собственного бэкенда**. Хостинг по HTTPS раздаёт сборку Vite. Браузер обращается к Telegram напрямую по MTProto через защищённый WebSocket. Telegram хранит опубликованные темы. Браузер хранит черновики, файлы обоев, настройки и состояние незавершённых публикаций. Импорт и локальное редактирование доступны без входа. [Транспорт Telegram](https://core.telegram.org/mtproto/transports)
 
