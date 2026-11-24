@@ -4,7 +4,7 @@ import coverage from "../catalog/coverage.tsv?raw";
 import extraFields from "../catalog/fields.tsv?raw";
 import statuses from "../catalog/status.tsv?raw";
 import { Palette, readDefaults } from "./palette.ts";
-import { exportTheme, readTheme, readWallpaper, wallpaperBlob, type ImportedTheme, type Wallpaper } from "./theme.ts";
+import { readTheme, readWallpaper, wallpaperBlob, type ImportedTheme, type Wallpaper } from "./theme.ts";
 import { exportPlatformTheme, platforms, type ThemePlatform } from "./platform-themes.ts";
 import { loadDraft, saveDraft } from "./editor-draft.ts";
 import "./style.css";
@@ -426,15 +426,23 @@ function loadLibrary() {
     }, () => {
       if (!validateThemeExport() || fileInput.disabled || wallpaperInput.disabled) return;
       const { palette, theme, wallpaper } = snapshot();
+      const account = draftAccount;
       return {
         title: palette.fields.get("name") ?? "",
         slug: palette.fields.get("shortname") ?? "",
         source: theme?.cloud,
-        exportFile: () => exportTheme(palette, theme, wallpaper, { includeDefaults: true }),
+        hasLocalWallpaper: Boolean(currentWallpaper()),
+        exportFile: (platform: ThemePlatform) =>
+          exportPlatformTheme(platform, palette, basePalette, theme, wallpaper, { includeDefaults: true }),
         onSaved: (version) => {
-          if (activeTheme !== theme || currentPalette !== palette || wallpaperOverride !== wallpaper) return;
-          const fields = palette.withCloudField("name", version.title.replace(/[;\r\n]/g, " "))
-            .withCloudField("shortname", version.slug);
+          if (activeTheme !== theme || draftAccount !== account) return;
+          let fields = currentPalette;
+          if (fields.fields.get("name") === palette.fields.get("name")) {
+            fields = fields.withCloudField("name", version.title.replace(/[;\r\n]/g, " "));
+          }
+          if (fields.fields.get("shortname") === palette.fields.get("shortname")) {
+            fields = fields.withCloudField("shortname", version.slug);
+          }
           const paletteText = theme?.paletteText ?? basePalette.toThemeText({ includeDefaults: true });
           const savedTheme = theme ? { ...theme, cloud: version } : {
             source: new Blob([paletteText]), palette: basePalette, paletteText, cloud: version,

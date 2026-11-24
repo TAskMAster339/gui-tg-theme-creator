@@ -261,3 +261,13 @@ main { width: min(44rem, calc(100% - 2rem)); margin: 1.65rem auto 4rem; }
 #cloud-save-dialog p { margin-block: .75rem; overflow-wrap: anywhere; }
 #cloud-save-dialog [hidden], #cloud-save-result[hidden], #cloud-save-status:empty { display: none; }
 #cloud-save-status:not(:empty), #cloud-save-result:not([hidden]) { margin-top: .75rem; }
+
+#cloud-platforms {
+  min-inline-size: 0;
+  margin: .75rem 0;
+  border: 1px solid var(--border);
+  padding: .5rem .75rem .75rem;
+}
+#cloud-platforms legend { font-weight: 600; }
+#cloud-platforms label { display: inline-block; margin-inline-end: .75rem; padding-block: .3rem; }
+#cloud-platforms p { color: var(--muted); font-size: .9rem; }

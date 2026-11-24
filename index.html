@@ -1681,6 +1681,14 @@
             <label id="cloud-rename-option"><input id="cloud-rename" type="checkbox"> Применить название и короткое имя из редактора</label>
             <p id="cloud-metadata-target" hidden></p>
             <p id="cloud-copy-target" hidden></p>
+            <fieldset id="cloud-platforms">
+              <legend>Платформы для сохранения</legend>
+              <p>Telegram Desktop сохраняется всегда. Отметьте версии, которые хотите добавить или заменить.</p>
+              <label><input type="checkbox" value="android"> Android</label>
+              <label><input type="checkbox" value="ios"> iOS</label>
+              <label><input type="checkbox" value="macos"> macOS</label>
+              <p id="cloud-platform-wallpaper" hidden>Для iOS и macOS встроенные обои можно заменить ссылкой t.me/bg в настройках темы.</p>
+            </fieldset>
             <div class="theme-actions">
               <button value="cancel" autofocus>Отмена</button>
               <button id="cloud-save-copy" value="create">Опубликовать новую тему</button>

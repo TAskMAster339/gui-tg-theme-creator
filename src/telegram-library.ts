@@ -3,6 +3,7 @@ import QRCode from "qrcode";
 import defaultsText from "../catalog/palette.tsv?raw";
 import { beginPublication, clearPublication, loadPendingPublication } from "./editor-draft.ts";
 import { Palette, readDefaults } from "./palette.ts";
+import { nativePlatforms, platforms, type ThemePlatform } from "./platform-themes.ts";
 import libraryMarkup from "./telegram-library.html?raw";
 import { readTheme, type ImportedTheme, type CloudThemeVersion } from "./theme.ts";
 
@@ -23,7 +24,8 @@ interface CloudDraft {
   title: string;
   slug: string;
   source?: CloudThemeVersion;
-  exportFile(): Promise<Blob>;
+  hasLocalWallpaper: boolean;
+  exportFile(platform: ThemePlatform): Promise<Blob>;
   onSaved(version: CloudThemeVersion): void;
 }
 
@@ -255,6 +257,9 @@ export function setupTelegramLibrary(
   const target = document.querySelector("#cloud-save-target")!;
   const metadataTarget = document.querySelector<HTMLElement>("#cloud-metadata-target")!;
   const copyTarget = document.querySelector<HTMLElement>("#cloud-copy-target")!;
+  const platformInputs = new Map(nativePlatforms.map((platform) =>
+    [platform, dialog.querySelector<HTMLInputElement>(`#cloud-platforms [value="${platform}"]`)!]));
+  const cloudWallpaperNote = dialog.querySelector<HTMLElement>("#cloud-platform-wallpaper")!;
   const copy = document.querySelector<HTMLButtonElement>("#cloud-save-copy")!;
   const renameOption = document.querySelector<HTMLElement>("#cloud-rename-option")!;
   const rename = document.querySelector<HTMLInputElement>("#cloud-rename")!;
@@ -313,6 +318,8 @@ export function setupTelegramLibrary(
     }
     update.hidden = renameOption.hidden = !draft.source;
     copy.disabled = publicationBlocked || !draft.title;
+    for (const input of platformInputs.values()) input.checked = !draft.source;
+    cloudWallpaperNote.hidden = !draft.hasLocalWallpaper;
     copy.textContent = draft.source ? "Опубликовать копию" : "Опубликовать новую тему";
     rename.checked = false;
     metadataTarget.hidden = true;
@@ -356,6 +363,7 @@ export function setupTelegramLibrary(
     if (action === "update" && !source) return;
     const title = selected.title.trim();
     const slug = selected.slug.trim();
+    const variants = nativePlatforms.filter((platform) => platformInputs.get(platform)!.checked);
     if ((!source || changeMetadata) && !title) {
       target.textContent = "Укажите название в редакторе и откройте окно сохранения снова.";
       return;
@@ -365,6 +373,31 @@ export function setupTelegramLibrary(
       saveButton.disabled = true;
       result.hidden = true;
       let pending: string | undefined;
+      const uploadVersion = async (platform: ThemePlatform) => {
+        const file = await selected.exportFile(platform);
+        const fileName = `theme.${platforms[platform].extension}`;
+        const upload = await tg.uploadFile({ file, fileName });
+        const uploaded = await tg.call({
+          _: "account.uploadTheme",
+          file: upload.inputFile,
+          fileName,
+          mimeType: `application/x-tgtheme-${platform}`,
+        });
+        if (uploaded._ !== "document") throw new Error("Telegram не принял файл темы.");
+        return {
+          _: "inputDocument" as const, id: uploaded.id, accessHash: uploaded.accessHash, fileReference: uploaded.fileReference,
+        };
+      };
+      const readVersion = async (format: ThemePlatform, theme: tl.TypeInputTheme) => {
+        try {
+          return await tg.call({ _: "account.getTheme", format, theme });
+        } catch (error) {
+          if (error instanceof Error && error.message.includes("THEME_FORMAT_INVALID")) return undefined;
+          throw error;
+        }
+      };
+      const documentIdOf = (theme?: tl.RawTheme) =>
+        theme?.document?._ === "document" ? theme.document.id.toString() : undefined;
       try {
         const assertCurrent = async (version: CloudThemeVersion) => {
           const current = await tg.call({
@@ -380,18 +413,15 @@ export function setupTelegramLibrary(
           return { _: "inputTheme" as const, id: current.id, accessHash: current.accessHash };
         };
         saveStatus.textContent = "Подготавливаем файл темы…";
-        if (source) await assertCurrent(source);
-        const file = await selected.exportFile();
-        const fileName = "theme.tdesktop-theme";
-        const upload = await tg.uploadFile({ file, fileName });
-        const uploaded = await tg.call({
-          _: "account.uploadTheme", file: upload.inputFile, fileName, mimeType: "application/x-tgtheme-tdesktop",
-        });
-        if (uploaded._ !== "document") throw new Error("Telegram не принял файл темы.");
-        const document = {
-          _: "inputDocument" as const, id: uploaded.id, accessHash: uploaded.accessHash, fileReference: uploaded.fileReference,
-        };
-        const documentId = uploaded.id.toString();
+        const existing = new Map<ThemePlatform, string | undefined>();
+        if (source) {
+          const theme = await assertCurrent(source);
+          for (const platform of variants) {
+            existing.set(platform, documentIdOf(await readVersion(platform, theme)));
+          }
+        }
+        const document = await uploadVersion("tdesktop");
+        const documentId = document.id.toString();
         if (!source) {
           try {
             await beginPublication(accountId, documentId);
@@ -414,13 +444,48 @@ export function setupTelegramLibrary(
           throw new Error("Telegram изменил короткое имя темы. Откройте её заново из библиотеки.");
         }
         const version = { id: saved.id.toString(), slug: saved.slug, title: saved.title,
-          documentId: saved.document?._ === "document" ? saved.document.id.toString() : uploaded.id.toString() };
+          documentId: documentIdOf(saved) ?? documentId };
         showSavedLink(saved.slug, source ? "Тема обновлена." : "Тема опубликована.");
         selected.onSaved(version);
         if (pending) {
           await clearPublication(accountId, pending).catch(() => {
             saveStatus.textContent += " Не удалось очистить запись о публикации в браузере.";
           });
+        }
+        if (variants.length) {
+          const theme = { _: "inputTheme" as const, id: saved.id, accessHash: saved.accessHash };
+          const completed = [platforms.tdesktop.label as string];
+          const failed: string[] = [];
+          for (const platform of variants) {
+            const label = platforms[platform].label;
+            saveStatus.textContent = `Сохраняем ${label}… Готово: ${completed.join(", ")}.`;
+            try {
+              const document = await uploadVersion(platform);
+              const current = await readVersion(platform, theme);
+              if (current && (!current.creator || current.id.toString() !== version.id ||
+                  current.title !== version.title || current.slug !== version.slug)) {
+                throw new Error("Тема изменилась. Откройте её из библиотеки заново.");
+              }
+              if (documentIdOf(current) !== existing.get(platform)) {
+                throw new Error("Версия изменилась в Telegram. Откройте тему заново.");
+              }
+              try {
+                const updated = await tg.call({ _: "account.updateTheme", format: platform, theme, document },
+                  { maxRetryCount: 0, timeout: 30_000 });
+                if (updated.id.toString() !== version.id || updated.slug !== version.slug) {
+                  throw new Error("Telegram вернул другую тему.");
+                }
+              } catch (error) {
+                const result = await readVersion(platform, theme).catch(() => undefined);
+                if (documentIdOf(result) !== document.id.toString()) throw error;
+              }
+              completed.push(label);
+            } catch (error) {
+              failed.push(`${label} (${error instanceof Error ? error.message : "ошибка записи"})`);
+            }
+          }
+          showSavedLink(saved.slug, `Сохранены версии: ${completed.join(", ")}.` +
+            (failed.length ? ` Не подтверждены: ${failed.join(", ")}. Откройте сохранение и отметьте эти платформы для повтора.` : ""));
         }
         await listThemes(tg).catch(() => {
           saveStatus.textContent += " Обновите список тем вручную.";
