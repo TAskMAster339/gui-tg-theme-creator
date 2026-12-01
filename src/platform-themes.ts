@@ -283,10 +283,10 @@ const androidExtraKeys = new Set([
   "chat_outBubbleGradient", "chat_outBubbleGradient2", "chat_outBubbleGradient3",
 ]);
 
-function readableOn(foreground: string, background: string) {
+function readableOn(foreground: string, background: string, minimumContrast = 4.5) {
   const fg = relativeLuminance(foreground);
   const bg = relativeLuminance(background);
-  return (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05) >= 4.5
+  return (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05) >= minimumContrast
     ? foreground.slice(0, 7) : contrastingText(background);
 }
 
@@ -493,8 +493,19 @@ export function exportPlatformTheme(
 ): Promise<Blob> {
   if (platform === "tdesktop") {
     const accent = changedColor(palette, base, ["historyLinkInFg", "windowActiveTextFg"]);
-    const themed = accent && palette.color("mediaviewTextLinkFg") === base.color("mediaviewTextLinkFg")
+    let themed = accent && palette.color("mediaviewTextLinkFg") === base.color("mediaviewTextLinkFg")
       ? palette.withColor("mediaviewTextLinkFg", accent) : palette;
+    for (const [icon, circle, text] of [
+      ["historyFileOutIconFg", "msgFileOutBg", "historyTextOutFg"],
+      ["historyFileOutIconFgSelected", "msgFileOutBgSelected", "historyTextOutFgSelected"],
+    ] as const) {
+      const foreground = themed.color(icon);
+      const background = themed.color(circle);
+      if ((foreground !== base.color(icon) || background !== base.color(circle))
+        && readableOn(foreground, background, 3) !== foreground.slice(0, 7)) {
+        themed = themed.withColor(icon, readableOn(themed.color(text), background, 3));
+      }
+    }
     return exportTheme(themed, imported, wallpaper, options);
   }
   const entries = platform === "android" ? androidThemeFields(palette, base)

@@ -812,9 +812,11 @@ msgBotKbOverBgAdd	extra-bot-inline	hover	hover	Подсветка наведен
 msgBotKbIconFg	extra-bot-inline	pressed	glyph	Значок ссылки	Telegram/SourceFiles/ui/chat/chat.style:276	index.html	-
 msgBotKbRippleBg	extra-bot-inline	pressed	ripple	Волна нажатия	Telegram/SourceFiles/history/history_item_components.cpp:1317	index.html	-
 historyFileNameOutFg	extra-audio-file	normal	name	Имя исходящего файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:317	index.html	-
+msgFileOutBg	extra-audio-file	normal	circle	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:287	index.html	-
 historyFileOutIconFg	extra-audio-file	normal	icon	Значок исходящего файла	Telegram/SourceFiles/ui/chat/chat_style.style:62	index.html	-
 historyFileOutRadialFg	extra-audio-file	normal	radial	Дуга загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:323	index.html	-
 historyFileNameOutFgSelected	extra-audio-file	selected	name	Имя выделенного файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:318	index.html	-
+msgFileOutBgSelected	extra-audio-file	selected	circle	Фон кнопки загрузки	Telegram/SourceFiles/ui/chat/chat_style.cpp:288	index.html	-
 historyFileOutIconFgSelected	extra-audio-file	selected	icon	Значок выделенного файла	Telegram/SourceFiles/ui/chat/chat_style.style:63	index.html	-
 historyFileOutRadialFgSelected	extra-audio-file	selected	radial	Дуга загрузки выделенного файла	Telegram/SourceFiles/ui/chat/chat_style.cpp:324	index.html	-
 msgFileThumbLinkInFgSelected	extra-media-quiz	in-selected	explain	Значок пояснения	Telegram/SourceFiles/ui/chat/chat_style.style:184	index.html	-

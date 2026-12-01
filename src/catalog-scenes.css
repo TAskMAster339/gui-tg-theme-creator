@@ -352,7 +352,7 @@
 .finish-pill, .finish-circle, .finish-call-header { color: #fff; }
 .finish-tip { color: var(--tone); border: 1px solid currentColor; }
 .finish-base-pill { background: var(--scene-hover); }
-.finish-circle, .finish-outer-circle, .finish-hangup, .finish-silence, .finish-download {
+.finish-circle, .finish-outer-circle, .finish-hangup, .finish-silence {
   inline-size: 2.55rem;
   block-size: 2.55rem;
   padding: .2rem;
@@ -380,7 +380,26 @@
   display: grid;
   place-items: center;
   position: relative;
-  background: #d4ecf0;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+.finish-download-circle {
+  position: absolute;
+  inset: .5rem;
+  border-radius: 50%;
+  background: var(--example-circle);
+}
+.finish-download-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--example-icon);
+}
+.finish-download-icon svg {
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
 }
 .finish-radial {
   position: absolute;
