@@ -50,7 +50,7 @@ bind("windowBg", "windowBackgroundWhite", "list_plainBg list_itemBlocksBg", "bac
 bind("windowFg", "windowBackgroundWhiteBlackText actionBarDefaultSubmenuItem inappPlayerTitle inappPlayerPerformer actionBarActionModeDefaultIcon", "list_primaryText", "text");
 bind("windowSubTextFg", "windowBackgroundWhiteGrayText actionBarDefaultSubtitle dialogTextGray2", "list_secondaryText", "grayText");
 bind("windowBgOver", "listSelectorSDK21", "list_itemHighlightedBg", "grayForeground");
-bind("windowActiveTextFg", "windowBackgroundWhiteBlueText windowBackgroundWhiteBlueIcon windowBackgroundWhiteLinkText dialogTextLink dialogTextBlue dialogTextBlue2 dialogTextBlue4 windowBackgroundWhiteBlueText4 windowBackgroundWhiteValueText telegram_color_text windowBackgroundWhiteBlueHeader windowBackgroundWhiteBlueText6 profile_tabSelectedText profile_tabSelectedLine chat_fieldOverlayText chat_topPanelTitle chat_topPanelLine chat_replyPanelName", "list_accent root_tabBar_selectedIcon root_tabBar_selectedText root_navBar_button root_navBar_accentText", "basicAccent accent accentIcon link");
+bind("windowActiveTextFg", "windowBackgroundWhiteBlueText windowBackgroundWhiteBlueIcon featuredStickers_addedIcon windowBackgroundWhiteLinkText dialogTextLink dialogTextBlue dialogTextBlue2 dialogTextBlue4 windowBackgroundWhiteBlueText4 windowBackgroundWhiteValueText telegram_color_text windowBackgroundWhiteBlueHeader windowBackgroundWhiteBlueText6 profile_tabSelectedText profile_tabSelectedLine chat_fieldOverlayText chat_topPanelTitle chat_topPanelLine chat_replyPanelName", "list_accent root_tabBar_selectedIcon root_tabBar_selectedText root_navBar_button root_navBar_accentText", "basicAccent accent accentIcon link");
 bind("windowBgActive", "windowBackgroundChecked checkbox checkboxSquareBackground dialogCheckboxSquareBackground chat_attachCheckBoxBackground", "list_check_bg", "");
 bind("windowFgActive", "windowBackgroundCheckText checkboxCheck checkboxSquareCheck dialogCheckboxSquareCheck chat_attachCheckBoxCheck", "list_check_fg", "selectText");
 bind("windowBgRipple", "dialogButtonSelector actionBarDefaultSelector actionBarTabSelector", "list_controlSecondary", "");
@@ -82,7 +82,7 @@ bind("dialogsTextFgService", "chats_actionMessage chats_attachMessage chats_name
 bind("dialogsTextFg", "chats_message chats_message_threeLines chats_messageArchived chats_nameMessageArchived chats_nameMessageArchived_threeLines", "chatList_messageText", "");
 bind("dialogsDateFg", "chats_date chats_date_bold chats_pinnedIcon", "chatList_dateText", "");
 bind("dialogsDraftFg", "chats_draft", "chatList_messageDraftText", "");
-bind("dialogsUnreadBg", "chats_unreadCounter chat_goDownButtonCounterBackground", "chatList_unreadBadgeActiveBg", "badge");
+bind("dialogsUnreadBg", "chats_unreadCounter chats_archiveBackground chat_goDownButtonCounterBackground", "chatList_unreadBadgeActiveBg", "badge");
 bind("dialogsUnreadBgMuted", "chats_unreadCounterMuted", "chatList_unreadBadgeInactiveBg", "badgeMuted");
 bind("dialogsUnreadFg", "chats_unreadCounterText chat_goDownButtonCounter", "chatList_unreadBadgeActiveText chatList_unreadBadgeInactiveText", "");
 bind("dialogsOnlineBadgeFg", "chats_onlineCircle", "chatList_onlineDot", "");
@@ -389,6 +389,8 @@ export function androidThemeFields(palette: Palette, base: Palette) {
   if (accent) {
     // Older exports may carry the stock Android blue for controls that had no Desktop binding.
     for (const [key, color] of [
+      ["featuredStickers_addedIcon", accent],
+      ["chats_archiveBackground", entries.get("chats_unreadCounter") ?? accent],
       ["windowBackgroundWhiteBlueText4", accent],
       ["windowBackgroundWhiteValueText", accent],
       ["player_progress", changedColor(palette, base, ["sliderBgActive"]) ?? native.get("windowBackgroundChecked") ?? accent],
