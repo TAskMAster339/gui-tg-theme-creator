@@ -64,7 +64,7 @@ bind("activeLineFgError", "windowBackgroundWhiteRedText text_RedRegular", "list_
 bind("shadowFg", "windowBackgroundGrayShadow", "", "");
 bind("menuBg", "actionBarDefaultSubmenuBackground", "contextMenu_background", "");
 bind("menuBgOver", "dialogBackgroundGray", "contextMenu_itemHighlightedBg", "");
-bind("menuIconFg", "actionBarDefaultSubmenuItemIcon windowBackgroundWhiteGrayIcon", "", "grayIcon");
+bind("menuIconFg", "actionBarDefaultSubmenuItemIcon windowBackgroundWhiteGrayIcon chat_muteIcon", "", "grayIcon");
 bind("menuSeparatorFg", "divider", "contextMenu_itemSeparator", "border");
 bind("boxBg", "dialogBackground", "actionSheet_itemBg", "");
 bind("boxTextFg", "dialogTextBlack", "", "");
@@ -332,6 +332,24 @@ export function androidThemeFields(palette: Palette, base: Palette) {
     }
   };
 
+  // Expanded profiles use separate avatar keys over the profile surface.
+  const profileBg = entries.get("windowBackgroundGray") ?? listBg;
+  for (const [key, fallback] of [
+    ["avatar_subtitleInProfileBlue", entries.get("windowBackgroundWhiteGrayText")!],
+    ["avatar_actionBarIconBlue", entries.get("actionBarDefaultIcon")!],
+  ] as const) {
+    const color = entries.get(key) ?? fallback;
+    if (listChanged && readableOn(color, profileBg) !== color.slice(0, 7)) {
+      entries.set(key, readableOn(fallback, profileBg));
+    }
+  }
+  if (icon && entries.get("chat_muteIcon") === templates.android.get("chat_muteIcon")) {
+    entries.set("chat_muteIcon", icon);
+  }
+  if (listChanged && entries.get("chat_muteIcon") === templates.android.get("chat_muteIcon")) {
+    entries.set("chat_muteIcon", entries.get("windowBackgroundWhiteGrayText")!);
+  }
+
   if (barChanged || accent) {
     const selected = readableOn(accent ?? entries.get("actionBarDefaultTitle")!, bar);
     fill(["actionBarTabActiveText", "actionBarTabLine", "chats_tabUnreadActiveBackground"], selected);
@@ -447,7 +465,12 @@ export function exportPlatformTheme(
   wallpaper?: Wallpaper | null,
   options?: { includeDefaults?: boolean },
 ): Promise<Blob> {
-  if (platform === "tdesktop") return exportTheme(palette, imported, wallpaper, options);
+  if (platform === "tdesktop") {
+    const accent = changedColor(palette, base, ["historyLinkInFg", "windowActiveTextFg"]);
+    const themed = accent && palette.color("mediaviewTextLinkFg") === base.color("mediaviewTextLinkFg")
+      ? palette.withColor("mediaviewTextLinkFg", accent) : palette;
+    return exportTheme(themed, imported, wallpaper, options);
+  }
   const entries = platform === "android" ? androidThemeFields(palette, base)
     : platform === "macos" ? macosThemeFields(palette, base) : nativeFields(platform, palette, base);
   const name = palette.fields.get("name")?.replace(/[\r\n]/g, " ").trim() || "Telegram";
