@@ -50,7 +50,7 @@ bind("windowBg", "windowBackgroundWhite", "list_plainBg list_itemBlocksBg", "bac
 bind("windowFg", "windowBackgroundWhiteBlackText actionBarDefaultSubmenuItem", "list_primaryText", "text");
 bind("windowSubTextFg", "windowBackgroundWhiteGrayText actionBarDefaultSubtitle dialogTextGray2", "list_secondaryText", "grayText");
 bind("windowBgOver", "listSelectorSDK21", "list_itemHighlightedBg", "grayForeground");
-bind("windowActiveTextFg", "windowBackgroundWhiteBlueText windowBackgroundWhiteBlueIcon windowBackgroundWhiteLinkText dialogTextLink dialogTextBlue dialogTextBlue2 dialogTextBlue4 telegram_color_text windowBackgroundWhiteBlueHeader windowBackgroundWhiteBlueText6 profile_tabSelectedText profile_tabSelectedLine chat_fieldOverlayText chat_topPanelTitle chat_topPanelLine chat_replyPanelName", "list_accent root_tabBar_selectedIcon root_tabBar_selectedText root_navBar_button root_navBar_accentText", "basicAccent accent accentIcon link");
+bind("windowActiveTextFg", "windowBackgroundWhiteBlueText windowBackgroundWhiteBlueIcon windowBackgroundWhiteLinkText dialogTextLink dialogTextBlue dialogTextBlue2 dialogTextBlue4 windowBackgroundWhiteBlueText4 windowBackgroundWhiteValueText telegram_color_text windowBackgroundWhiteBlueHeader windowBackgroundWhiteBlueText6 profile_tabSelectedText profile_tabSelectedLine chat_fieldOverlayText chat_topPanelTitle chat_topPanelLine chat_replyPanelName", "list_accent root_tabBar_selectedIcon root_tabBar_selectedText root_navBar_button root_navBar_accentText", "basicAccent accent accentIcon link");
 bind("windowBgActive", "windowBackgroundChecked checkbox checkboxSquareBackground dialogCheckboxSquareBackground chat_attachCheckBoxBackground", "list_check_bg", "");
 bind("windowFgActive", "windowBackgroundCheckText checkboxCheck checkboxSquareCheck dialogCheckboxSquareCheck chat_attachCheckBoxCheck", "list_check_fg", "selectText");
 bind("windowBgRipple", "dialogButtonSelector actionBarDefaultSelector actionBarTabSelector", "list_controlSecondary", "");
@@ -65,7 +65,7 @@ bind("shadowFg", "windowBackgroundGrayShadow", "", "");
 bind("menuBg", "actionBarDefaultSubmenuBackground", "contextMenu_background", "");
 bind("menuBgOver", "dialogBackgroundGray", "contextMenu_itemHighlightedBg", "");
 bind("menuIconFg", "actionBarDefaultSubmenuItemIcon windowBackgroundWhiteGrayIcon", "", "grayIcon");
-bind("menuSeparatorFg", "divider actionBarDefaultSubmenuSeparator", "contextMenu_itemSeparator", "border");
+bind("menuSeparatorFg", "divider", "contextMenu_itemSeparator", "border");
 bind("boxBg", "dialogBackground", "actionSheet_itemBg", "");
 bind("boxTextFg", "dialogTextBlack", "", "");
 bind("boxTextFgGood", "windowBackgroundWhiteGreenText", "list_freeTextSuccess", "greenUI");
@@ -121,7 +121,7 @@ bind("historyComposeAreaBg", "chat_messagePanelBackground", "chat_inputPanel_pan
 bind("historyComposeAreaFg", "chat_messagePanelText chat_topPanelMessage", "chat_inputPanel_inputText_v2", "");
 bind("historyComposeAreaFgService", "chat_messagePanelHint", "chat_inputPanel_inputPlaceholder_v2", "");
 bind("historyComposeIconFg", "chat_messagePanelIcons", "chat_inputPanel_panelControl_v2 chat_inputPanel_inputControl_v2", "");
-bind("historySendIconFg", "chat_messagePanelSend telegram_color chat_messagePanelVoiceBackground", "chat_inputPanel_panelControlAccent", "");
+bind("historySendIconFg", "chat_messagePanelSend telegram_color chat_messagePanelVoiceBackground dialogFloatingButton", "chat_inputPanel_panelControlAccent", "");
 bind("msgWaveformInActive", "chat_inVoiceSeekbarFill chat_inAudioSeekbarFill", "", "waveformForegroundBubble_incoming");
 bind("msgWaveformInInactive", "chat_inVoiceSeekbar chat_inAudioSeekbar", "", "waveformBackgroundBubble_incoming");
 bind("msgWaveformOutActive", "chat_outVoiceSeekbarFill chat_outAudioSeekbarFill", "", "waveformForegroundBubble_outgoing");
@@ -154,7 +154,8 @@ bind("historyPeer8UserpicBg2", "avatar_background2Orange", "", "peerAvatarOrange
 bind("emojiPanBg", "chat_emojiPanelBackground", "chat_inputMediaPanel_stickersBg", "");
 bind("emojiIconFg", "chat_emojiPanelIcon", "chat_inputMediaPanel_panelIcon", "");
 bind("emojiPanHeaderFg", "chat_emojiPanelStickerSetName", "chat_inputMediaPanel_stickersSectionText", "");
-bind("sliderBgActive", "switchTrackChecked switch2TrackChecked switchTrackBlueChecked", "", "");
+bind("sliderBgActive", "switchTrackChecked switch2TrackChecked switchTrackBlueChecked player_progress", "", "");
+bind("sliderBgInactive", "player_progressBackground", "", "");
 bind("mediaPlayerActiveFg", "inappPlayerPlayPause", "", "");
 bind("historyPeer1NameFg", "avatar_nameInMessageRed", "", "");
 bind("historyPeer2NameFg", "avatar_nameInMessageGreen", "", "");
@@ -313,6 +314,9 @@ export function androidThemeFields(palette: Palette, base: Palette) {
     if (color && !entries.has(current)) entries.set(current, color);
   }
 
+  // Android uses a wide colored gap for menu groups. Keep grid and list dividers separate.
+  entries.set("actionBarDefaultSubmenuSeparator", entries.get("actionBarDefaultSubmenuBackground")!);
+
   const defaultBar = templates.android.get("actionBarDefault")!;
   const bar = entries.get("actionBarDefault")!;
   const barChanged = bar !== defaultBar;
@@ -341,6 +345,15 @@ export function androidThemeFields(palette: Palette, base: Palette) {
     fill(["actionBarDefaultIcon", "actionBarDefaultSearch", "actionBarDefaultSearchPlaceholder"], foreground);
   }
   if (accent) {
+    // Older exports may carry the stock Android blue for controls that had no Desktop binding.
+    for (const [key, color] of [
+      ["windowBackgroundWhiteBlueText4", accent],
+      ["windowBackgroundWhiteValueText", accent],
+      ["player_progress", changedColor(palette, base, ["sliderBgActive"]) ?? native.get("windowBackgroundChecked") ?? accent],
+      ["dialogFloatingButton", changedColor(palette, base, ["historySendIconFg"]) ?? native.get("chat_messagePanelSend") ?? accent],
+    ] as const) {
+      if (entries.get(key) === templates.android.get(key)) entries.set(key, color);
+    }
     if (!entries.has("telegram_color")) fill(["telegram_color"], entries.get("chat_messagePanelSend") ?? accent);
     if (!entries.has("telegram_color_text")) fill(["telegram_color_text"], accent);
   }
