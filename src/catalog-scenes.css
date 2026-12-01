@@ -228,6 +228,7 @@
 .sample-emoji-category { color: var(--example-category); }
 .sample-emoji-subcategory { color: var(--example-subcategory); }
 
+.sample-viewer-colors { inline-size: min(100%, 28rem); }
 .sample-viewer-mat { position: relative; min-block-size: 10rem; overflow: clip; background: var(--example-transparency); }
 .sample-viewer-checker { position: absolute; inset: 0; background: repeating-conic-gradient(var(--example-checker) 0 25%, transparent 0 50%) 0 / 18px 18px; }
 .sample-viewer-circle, .sample-viewer-menu, .sample-viewer-saved, .sample-viewer-link { position: absolute; }
@@ -237,7 +238,7 @@
 .sample-viewer-speed { display: block; block-size: .25rem; margin: .2rem 0; background: var(--example-row); }
 .sample-viewer-saved { inset: auto auto .6rem .55rem; border-radius: .35rem; padding: .32rem .42rem; background: var(--example-save); color: white; }
 .sample-viewer-saved-text { color: var(--example-save-text); }
-.sample-viewer-link { inset: auto .65rem .6rem auto; text-decoration: underline; color: var(--example-link); }
+.sample-viewer-link { inset: auto .65rem 3.2rem auto; padding: .25rem .4rem; background: #202b35; text-decoration: underline; color: var(--example-link); }
 
 .sample-monitor { max-inline-size: 23rem; padding: .45rem; border-radius: .5rem; background: var(--example-monitor); }
 .sample-monitor-screen { padding: .75rem .5rem 2.5rem; background: var(--example-screen); }

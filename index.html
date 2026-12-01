@@ -37,7 +37,13 @@
         <div id="scene-tools">
         <div class="scene-navigation">
           <label for="scene-picker">Что вы хотите изменить?</label>
-          <select id="scene-picker"></select>
+          <div class="scene-picker-controls">
+            <select id="scene-picker"></select>
+            <div class="scene-picker-steps" role="group" aria-label="Переключение сцен">
+              <button type="button" id="scene-previous" aria-label="Предыдущая сцена">Назад</button>
+              <button type="button" id="scene-next" aria-label="Следующая сцена">Далее</button>
+            </div>
+          </div>
         </div>
         <label class="preview-guide" for="preview-guide">
           <input type="checkbox" id="preview-guide" checked>

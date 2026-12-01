@@ -57,9 +57,9 @@ bind("windowBgRipple", "dialogButtonSelector", "list_controlSecondary", "");
 bind("windowBoldFg", "profile_title", "chatList_authorName", "darkGrayText");
 bind("windowSubTextFgOver", "windowBackgroundWhiteHintText", "list_placeholderText", "");
 bind("windowFgOver", "", "chatList_messageHighlightedText", "");
-bind("activeButtonFg", "chats_actionIcon", "chat_inputPanel_actionControlFg", "");
-bind("activeButtonBg", "chats_actionBackground", "chat_inputPanel_actionControlBg", "");
-bind("activeButtonBgOver", "chats_actionPressedBackground", "", "");
+bind("activeButtonFg", "chats_actionIcon featuredStickers_buttonText", "chat_inputPanel_actionControlFg", "");
+bind("activeButtonBg", "chats_actionBackground featuredStickers_addButton", "chat_inputPanel_actionControlBg", "");
+bind("activeButtonBgOver", "chats_actionPressedBackground featuredStickers_addButtonPressed", "", "");
 bind("activeLineFgError", "windowBackgroundWhiteRedText", "list_freeTextError", "redUI");
 bind("shadowFg", "windowBackgroundGrayShadow", "", "");
 bind("menuBg", "actionBarDefaultSubmenuBackground", "contextMenu_background", "");
@@ -78,6 +78,7 @@ bind("dialogsBg", "chats_menuBackground", "chatList_bg chatList_itemBg", "");
 bind("dialogsBgOver", "", "chatList_itemHighlightedBg", "");
 bind("dialogsBgActive", "chats_tabletSelectedOverlay", "chatList_itemSelectedBg", "accentSelect");
 bind("dialogsNameFg", "chats_name", "chatList_title", "");
+bind("dialogsTextFgService", "chats_actionMessage", "", "");
 bind("dialogsTextFg", "chats_message", "chatList_messageText", "");
 bind("dialogsDateFg", "chats_date", "chatList_dateText", "");
 bind("dialogsDraftFg", "chats_draft", "chatList_messageDraftText", "");
@@ -144,6 +145,8 @@ bind("historyPeer5UserpicBg", "avatar_backgroundViolet", "", "peerAvatarVioletTo
 bind("historyPeer5UserpicBg2", "avatar_background2Violet", "", "peerAvatarVioletBottom");
 bind("historyPeer6UserpicBg", "", "", "peerAvatarPinkTop");
 bind("historyPeer6UserpicBg2", "", "", "peerAvatarPinkBottom");
+bind("historyPeerSavedMessagesBg", "avatar_backgroundSaved", "", "");
+bind("historyPeerSavedMessagesBg2", "avatar_background2Saved", "", "");
 bind("historyPeer7UserpicBg", "avatar_backgroundCyan", "", "peerAvatarCyanTop");
 bind("historyPeer7UserpicBg2", "avatar_background2Cyan", "", "peerAvatarCyanBottom");
 bind("historyPeer8UserpicBg", "", "", "peerAvatarOrangeTop");
@@ -190,7 +193,7 @@ function relativeLuminance(color: string) {
   return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
 }
 
-export function contrastingMacText(background: string) {
+export function contrastingText(background: string) {
   return relativeLuminance(background) > .179 ? "#000000" : "#FFFFFF";
 }
 
@@ -225,6 +228,40 @@ function nativeFields(platform: NativePlatform, palette: Palette, base: Palette,
   for (const [key, desktopKey] of colorSources[platform]) {
     if (!base.declaration(desktopKey)) throw new Error(`Неизвестный ключ Desktop: ${desktopKey}`);
     if (palette.color(desktopKey) !== base.color(desktopKey)) entries.set(key, palette.color(desktopKey));
+  }
+  return entries;
+}
+
+export function androidThemeFields(palette: Palette, base: Palette) {
+  const entries = nativeFields("android", palette, base);
+  // FilterTabsView uses the action-bar color behind tab counters.
+  const background = entries.get("actionBarDefault")!;
+  const backgroundChanged = background !== templates.android.get("actionBarDefault");
+  const accent = changedColor(palette, base, ["windowActiveTextFg", "activeButtonBg", "dialogsBgActive"]);
+  const muted = changedColor(palette, base, ["windowSubTextFg"]);
+  const icon = changedColor(palette, base, ["menuIconFg", "dialogsMenuIconFg"]);
+  const readable = (foreground: string) => {
+    const fg = relativeLuminance(foreground);
+    const bg = relativeLuminance(background);
+    return (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05) >= 4.5
+      ? foreground.slice(0, 7) : contrastingText(background);
+  };
+  if (backgroundChanged || accent) {
+    const selected = readable(accent ?? entries.get("actionBarDefaultTitle")!);
+    entries.set("actionBarTabActiveText", selected);
+    entries.set("actionBarTabLine", selected);
+    entries.set("chats_tabUnreadActiveBackground", selected);
+  }
+  if (backgroundChanged || muted) {
+    const unselected = readable(muted ?? palette.color("windowSubTextFg"));
+    entries.set("actionBarTabUnactiveText", unselected);
+    entries.set("chats_tabUnreadUnactiveBackground", unselected);
+  }
+  if (backgroundChanged || icon) {
+    const foreground = readable(icon ?? entries.get("actionBarDefaultTitle")!);
+    entries.set("actionBarDefaultIcon", foreground);
+    entries.set("actionBarDefaultSearch", foreground);
+    entries.set("actionBarDefaultSearchPlaceholder", foreground);
   }
   return entries;
 }
@@ -297,7 +334,8 @@ export function exportPlatformTheme(
   options?: { includeDefaults?: boolean },
 ): Promise<Blob> {
   if (platform === "tdesktop") return exportTheme(palette, imported, wallpaper, options);
-  const entries = platform === "macos" ? macosThemeFields(palette, base) : nativeFields(platform, palette, base);
+  const entries = platform === "android" ? androidThemeFields(palette, base)
+    : platform === "macos" ? macosThemeFields(palette, base) : nativeFields(platform, palette, base);
   const name = palette.fields.get("name")?.replace(/[\r\n]/g, " ").trim() || "Telegram";
   const cloudWallpaper = wallpaperLink(palette.fields.get("wallpaper"));
   const image = wallpaper === undefined ? imported?.wallpaper : wallpaper;

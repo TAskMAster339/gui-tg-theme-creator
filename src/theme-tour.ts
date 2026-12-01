@@ -1,5 +1,5 @@
 import type { Palette } from "./palette.ts";
-import { contrastingMacText, macosThemeFields, platformColor, type ThemePlatform } from "./platform-themes.ts";
+import { androidThemeFields, contrastingText, macosThemeFields, platformColor, type ThemePlatform } from "./platform-themes.ts";
 import "./theme-tour.css";
 
 import { tourChats, type TourMessage } from "./tour-fixtures.ts";
@@ -40,6 +40,19 @@ const roles = {
   "verify-bg": "dialogsVerifiedIconBg", "verify-fg": "dialogsVerifiedIconFg",
 };
 
+const androidRoles = {
+  "list-bg": "windowBackgroundWhite",
+  "list-service": "chats_actionMessage",
+  "folder-active": "actionBarTabActiveText",
+  "folder-inactive": "actionBarTabUnactiveText",
+  "folder-line": "actionBarTabLine",
+  "bar-icon": "actionBarDefaultIcon",
+  "open-bg": "featuredStickers_addButton",
+  "open-text": "featuredStickers_buttonText",
+  "saved-top": "avatar_backgroundSaved",
+  "saved-bottom": "avatar_background2Saved",
+} as const;
+
 const macosRoles = {
   "list-bg": "background", "list-title": "text", "list-text": "grayText",
   "row-over": "grayForeground", "row-active": "accentSelect",
@@ -77,9 +90,9 @@ function resolveMacosRoles(fields: ReadonlyMap<string, string>) {
   for (const [role, key] of Object.entries(macosRoles)) values[role] = fields.get(key)!;
   const outgoing = fields.get("bubbleBackground_outgoing")!;
   values["out-bg"] = outgoing.includes(",") ? `linear-gradient(145deg, ${outgoing})` : outgoing;
-  values["active-title"] = values["active-text"] = contrastingMacText(values["row-active"]);
-  values["badge-text"] = contrastingMacText(values["badge"]);
-  values["badge-muted-text"] = contrastingMacText(values["badge-muted"]);
+  values["active-title"] = values["active-text"] = contrastingText(values["row-active"]);
+  values["badge-text"] = contrastingText(values["badge"]);
+  values["badge-muted-text"] = contrastingText(values["badge-muted"]);
   return values;
 }
 
@@ -341,7 +354,10 @@ export function setupThemeTour(
       name.append(verified);
     }
     const details = element("span", "tour-row-details");
-    details.append(name, element("span", "tour-row-text", chat.summary));
+    const summary = element("span", "tour-row-text", chat.summary);
+    if (chat.serviceSummary) summary.classList.add("tour-row-service");
+    if (chat.saved) face.classList.add("tour-avatar-saved");
+    details.append(name, summary);
     const tail = element("span", "tour-row-tail");
     tail.append(element("time", "tour-row-time", chat.date));
     if (chat.unread) tail.append(element("span", chat.muted ? "tour-badge muted" : "tour-badge", String(chat.unread)));
@@ -350,6 +366,7 @@ export function setupThemeTour(
       pin.append(icon("pin"));
       tail.append(pin);
     }
+    if (chat.openAction) tail.append(element("span", "tour-row-open", "Открыть"));
     const button = element("button", "tour-chat");
     button.type = "button";
     button.append(face, details, tail);
@@ -451,6 +468,11 @@ export function setupThemeTour(
       const source = platform !== "tdesktop" && role === "active-title" ? roles["list-title"]
         : platform !== "tdesktop" && role === "active-text" ? roles["list-text"] : key;
       stage.style.setProperty(`--tour-${role}`, macosColors?.[role] ?? platformColor(platform, source, palette, base));
+    }
+    const android = platform === "android" ? androidThemeFields(palette, base) : undefined;
+    for (const [role, key] of Object.entries(androidRoles)) {
+      if (android) stage.style.setProperty(`--tour-${role}`, android.get(key) ?? "");
+      else if (role !== "list-bg") stage.style.removeProperty(`--tour-${role}`);
     }
     stage.style.setProperty("--tour-thread-bg", macosColors?.["thread-bg"] ?? "");
     stage.style.setProperty("--tour-badge-muted-text", macosColors?.["badge-muted-text"] ?? "");

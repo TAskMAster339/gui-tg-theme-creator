@@ -58,6 +58,20 @@ for (const option of state.options) {
   badgeState.add(new Option(option.text, option.value));
 }
 
+const sceneMemoryKey = "editor-scene-position";
+let sceneMemory: {
+  component?: string;
+  selections?: Record<string, { state?: string; property?: string }>;
+} = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(sceneMemoryKey) ?? "{}");
+  if (saved && typeof saved === "object") sceneMemory = saved;
+} catch { /* The editor also works without storage. */ }
+
+function saveSceneMemory() {
+  try { localStorage.setItem(sceneMemoryKey, JSON.stringify(sceneMemory)); } catch { /* Keep the current selection in memory. */ }
+}
+
 interface ColorControl {
   key: string;
   label: HTMLElement;
@@ -144,7 +158,14 @@ function createColorInputs(key: string, label: string) {
   return { picker, hex };
 }
 
-function showProperty(example: typeof examples[number], property: string) {
+function showProperty(example: typeof examples[number], property: string, remember = true) {
+  const component = example.card.dataset.component!;
+  if (remember) {
+    sceneMemory.component = component;
+    sceneMemory.selections ??= {};
+    sceneMemory.selections[component] = { state: example.state?.value, property };
+    saveSceneMemory();
+  }
   example.propertyPicker.value = property;
   for (const [id, control] of example.controls) {
     control.value.hidden = id !== property;
@@ -154,8 +175,7 @@ function showProperty(example: typeof examples[number], property: string) {
   }
 }
 
-function renderControls(example: typeof examples[number]) {
-  const previousProperty = example.propertyPicker.value;
+function renderControls(example: typeof examples[number], preferredProperty = example.propertyPicker.value) {
   for (const property of example.controls.keys()) example.card.style.removeProperty(`--example-${property}`);
   example.controls.clear();
   example.properties.replaceChildren();
@@ -188,7 +208,7 @@ function renderControls(example: typeof examples[number]) {
     example.controls.set(binding.property, { key: binding.key, label, value, picker, hex });
   }
   example.propertyPicker.disabled = !example.controls.size;
-  showProperty(example, example.controls.has(previousProperty) ? previousProperty : example.propertyPicker.value);
+  showProperty(example, example.controls.has(preferredProperty) ? preferredProperty : example.propertyPicker.value, false);
   for (const target of example.targets) {
     const control = example.controls.get(target.dataset.property ?? "");
     target.tabIndex = control ? 0 : -1;
@@ -203,10 +223,15 @@ function renderControls(example: typeof examples[number]) {
 }
 
 for (const example of examples) {
-  renderControls(example);
+  const saved = sceneMemory.selections?.[example.card.dataset.component!];
+  if (example.state && Array.from(example.state.options).some(({ value }) => value === saved?.state)) {
+    example.state.value = saved!.state!;
+  }
+  renderControls(example, saved?.property);
   example.propertyPicker.addEventListener("change", () => showProperty(example, example.propertyPicker.value));
   example.state?.addEventListener("change", () => {
     renderControls(example);
+    showProperty(example, example.propertyPicker.value);
     updatePreview();
   });
   for (const target of example.targets) {
@@ -735,7 +760,17 @@ settingsGroup.label = "Настройки и другие элементы";
 settingsGroup.append(...sceneOptions.values());
 scenePicker.append(settingsGroup);
 
+const previousScene = getElement<HTMLButtonElement>("scene-previous");
+const nextScene = getElement<HTMLButtonElement>("scene-next");
+if (Array.from(scenePicker.options).some(({ value }) => value === sceneMemory.component)) {
+  scenePicker.value = sceneMemory.component!;
+}
+
 function showScene() {
+  sceneMemory.component = scenePicker.value;
+  saveSceneMemory();
+  previousScene.setAttribute("aria-disabled", String(scenePicker.selectedIndex === 0));
+  nextScene.setAttribute("aria-disabled", String(scenePicker.selectedIndex === scenePicker.length - 1));
   for (const { card } of examples) card.hidden = card.dataset.component !== scenePicker.value;
 }
 function showBindingScene(binding: typeof catalogBindings[number]) {
@@ -753,6 +788,13 @@ function showBindingScene(binding: typeof catalogBindings[number]) {
   example.card.scrollIntoView({ block: "nearest" });
 }
 
+for (const [button, step] of [[previousScene, -1], [nextScene, 1]] as const) {
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-disabled") === "true") return;
+    scenePicker.selectedIndex += step;
+    showScene();
+  });
+}
 scenePicker.addEventListener("change", showScene);
 showScene();
 

@@ -14,6 +14,9 @@ interface TourChat {
   avatar: string;
   tone: number;
   summary: string;
+  serviceSummary?: boolean;
+  openAction?: boolean;
+  saved?: boolean;
   status: string;
   date: string;
   unread?: number;
@@ -27,7 +30,7 @@ interface TourChat {
 export const tourChats: TourChat[] = [
   {
     name: "Лена Морозова", avatar: "ЛМ", tone: 4, summary: "Видеосообщение", status: "в сети", date: "16:46",
-    pinned: true, story: "Вечером у воды.",
+    pinned: true, serviceSummary: true, story: "Вечером у воды.",
     messages: [
       { text: "У причала сейчас совсем тихо. Встретимся здесь?", time: "16:42", reaction: true },
       { text: "Буду в шесть. Захвачу термос.", time: "16:43", outgoing: true, quote: "Встретимся здесь?" },
@@ -70,11 +73,11 @@ export const tourChats: TourChat[] = [
     messages: [{ time: "13:50", media: "voice" }, { text: "Услышались!", time: "13:51", outgoing: true }],
   },
   {
-    name: "Мастерская", avatar: "М", tone: 1, summary: "Новая версия макета", status: "3 участника", date: "12:07",
+    name: "Мастерская", avatar: "М", tone: 1, summary: "Новая версия макета", status: "3 участника", date: "12:07", openAction: true,
     messages: [{ text: "Макет готов к просмотру.", time: "12:07", file: "Макет.pdf" }],
   },
   {
-    name: "Заметки", avatar: "З", tone: 7, summary: "Идеи для следующей поездки", status: "Личная папка", date: "Ср",
+    name: "Избранное", avatar: "И", saved: true, tone: 7, summary: "Идеи для следующей поездки", status: "Личная папка", date: "Ср",
     messages: [{ text: "Идеи для следующей поездки", time: "09:04", outgoing: true }],
   },
   {

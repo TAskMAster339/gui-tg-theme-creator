@@ -288,3 +288,20 @@ main { width: min(44rem, calc(100% - 2rem)); margin: 1.65rem auto 4rem; }
   background: var(--panel);
   font: inherit;
 }
+
+.scene-picker-controls, .scene-picker-steps {
+  display: flex;
+  gap: .45rem;
+}
+.scene-picker-controls { flex-wrap: wrap; }
+.scene-picker-controls select { flex: 1 1 16rem; min-inline-size: 0; }
+.scene-picker-steps button {
+  min-block-size: 44px;
+  padding-inline: .75rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font: inherit;
+}
+.scene-picker-steps button[aria-disabled="true"] { opacity: .5; cursor: default; }
+.scene-picker-steps button[aria-disabled="false"]:hover { border-color: var(--accent); }
