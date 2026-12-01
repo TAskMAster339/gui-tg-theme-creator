@@ -463,13 +463,13 @@ export function setupThemeTour(
     stage.dataset.platform = platform;
     const macos = platform === "macos" ? macosThemeFields(palette, base) : undefined;
     const macosColors = macos ? resolveMacosRoles(macos) : undefined;
+    const android = platform === "android" ? androidThemeFields(palette, base) : undefined;
     stage.toggleAttribute("data-macos-dark", macos?.get("isDark") === "1");
     for (const [role, key] of Object.entries(roles)) {
       const source = platform !== "tdesktop" && role === "active-title" ? roles["list-title"]
         : platform !== "tdesktop" && role === "active-text" ? roles["list-text"] : key;
-      stage.style.setProperty(`--tour-${role}`, macosColors?.[role] ?? platformColor(platform, source, palette, base));
+      stage.style.setProperty(`--tour-${role}`, macosColors?.[role] ?? platformColor(platform, source, palette, base, android));
     }
-    const android = platform === "android" ? androidThemeFields(palette, base) : undefined;
     for (const [role, key] of Object.entries(androidRoles)) {
       if (android) stage.style.setProperty(`--tour-${role}`, android.get(key) ?? "");
       else if (role !== "list-bg") stage.style.removeProperty(`--tour-${role}`);
@@ -479,9 +479,9 @@ export function setupThemeTour(
     for (const tone of Object.keys(macosAvatarNames).map(Number)) {
       const avatar = macosAvatarNames[tone];
       stage.style.setProperty(`--tour-avatar-${tone}-top`,
-        macos?.get(`peerAvatar${avatar}Top`) ?? platformColor(platform, `historyPeer${tone}UserpicBg`, palette, base));
+        macos?.get(`peerAvatar${avatar}Top`) ?? platformColor(platform, `historyPeer${tone}UserpicBg`, palette, base, android));
       stage.style.setProperty(`--tour-avatar-${tone}-bottom`,
-        macos?.get(`peerAvatar${avatar}Bottom`) ?? platformColor(platform, `historyPeer${tone}UserpicBg2`, palette, base));
+        macos?.get(`peerAvatar${avatar}Bottom`) ?? platformColor(platform, `historyPeer${tone}UserpicBg2`, palette, base, android));
     }
     thread.style.setProperty("--tour-wallpaper", wallpaperUrl ? `url("${wallpaperUrl}")` : "");
     thread.classList.toggle("has-wallpaper", Boolean(wallpaperUrl));

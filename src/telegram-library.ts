@@ -259,6 +259,13 @@ export function setupTelegramLibrary(
   const copyTarget = document.querySelector<HTMLElement>("#cloud-copy-target")!;
   const platformInputs = new Map(nativePlatforms.map((platform) =>
     [platform, dialog.querySelector<HTMLInputElement>(`#cloud-platforms [value="${platform}"]`)!]));
+  const androidSettings = dialog.querySelector<HTMLElement>("#cloud-android-settings")!;
+  const replaceAndroidSettings = dialog.querySelector<HTMLInputElement>("#cloud-replace-android-settings")!;
+  const androidInput = platformInputs.get("android")!;
+  androidInput.addEventListener("change", () => {
+    androidSettings.hidden = !draft?.source || !androidInput.checked;
+    if (androidSettings.hidden) replaceAndroidSettings.checked = false;
+  });
   const cloudWallpaperNote = dialog.querySelector<HTMLElement>("#cloud-platform-wallpaper")!;
   const copy = document.querySelector<HTMLButtonElement>("#cloud-save-copy")!;
   const renameOption = document.querySelector<HTMLElement>("#cloud-rename-option")!;
@@ -319,6 +326,8 @@ export function setupTelegramLibrary(
     update.hidden = renameOption.hidden = !draft.source;
     copy.disabled = publicationBlocked || !draft.title;
     for (const input of platformInputs.values()) input.checked = !draft.source;
+    androidSettings.hidden = true;
+    replaceAndroidSettings.checked = false;
     cloudWallpaperNote.hidden = !draft.hasLocalWallpaper;
     copy.textContent = draft.source ? "Опубликовать копию" : "Опубликовать новую тему";
     rename.checked = false;
@@ -364,6 +373,7 @@ export function setupTelegramLibrary(
     const title = selected.title.trim();
     const slug = selected.slug.trim();
     const variants = nativePlatforms.filter((platform) => platformInputs.get(platform)!.checked);
+    const allowReplacingAndroidSettings = replaceAndroidSettings.checked;
     if ((!source || changeMetadata) && !title) {
       target.textContent = "Укажите название в редакторе и откройте окно сохранения снова.";
       return;
@@ -445,7 +455,9 @@ export function setupTelegramLibrary(
         }
         const version = { id: saved.id.toString(), slug: saved.slug, title: saved.title,
           documentId: documentIdOf(saved) ?? documentId };
-        showSavedLink(saved.slug, source ? "Тема обновлена." : "Тема опубликована.");
+        showSavedLink(saved.slug, variants.length
+          ? "Desktop сохранён. Проверяем выбранные версии."
+          : source ? "Тема обновлена." : "Тема опубликована.");
         selected.onSaved(version);
         if (pending) {
           await clearPublication(accountId, pending).catch(() => {
@@ -454,6 +466,7 @@ export function setupTelegramLibrary(
         }
         if (variants.length) {
           const theme = { _: "inputTheme" as const, id: saved.id, accessHash: saved.accessHash };
+          const themeBySlug = { _: "inputThemeSlug" as const, slug: version.slug };
           const completed = [platforms.tdesktop.label as string];
           const failed: string[] = [];
           for (const platform of variants) {
@@ -461,7 +474,7 @@ export function setupTelegramLibrary(
             saveStatus.textContent = `Сохраняем ${label}… Готово: ${completed.join(", ")}.`;
             try {
               const document = await uploadVersion(platform);
-              const current = await readVersion(platform, theme);
+              const current = await readVersion(platform, platform === "android" ? themeBySlug : theme);
               if (current && (!current.creator || current.id.toString() !== version.id ||
                   current.title !== version.title || current.slug !== version.slug)) {
                 throw new Error("Тема изменилась. Откройте её из библиотеки заново.");
@@ -469,15 +482,37 @@ export function setupTelegramLibrary(
               if (documentIdOf(current) !== existing.get(platform)) {
                 throw new Error("Версия изменилась в Telegram. Откройте тему заново.");
               }
+              const hasAndroidSettings = platform === "android" && Boolean(current?.settings?.length);
+              if (hasAndroidSettings && !allowReplacingAndroidSettings) {
+                throw new Error("Android открывает облачную цветовую схему. Разрешите её замену в окне сохранения или опубликуйте копию.");
+              }
+
+              let updateError: unknown;
               try {
-                const updated = await tg.call({ _: "account.updateTheme", format: platform, theme, document },
-                  { maxRetryCount: 0, timeout: 30_000 });
+                const updated = await tg.call({
+                  _: "account.updateTheme", format: platform, theme, document,
+                  ...(hasAndroidSettings ? { settings: [] } : {}),
+                }, { maxRetryCount: 0, timeout: 30_000 });
                 if (updated.id.toString() !== version.id || updated.slug !== version.slug) {
                   throw new Error("Telegram вернул другую тему.");
                 }
               } catch (error) {
-                const result = await readVersion(platform, theme).catch(() => undefined);
-                if (documentIdOf(result) !== document.id.toString()) throw error;
+                updateError = error;
+                if (platform !== "android") {
+                  const result = await readVersion(platform, theme).catch(() => undefined);
+                  if (documentIdOf(result) !== document.id.toString()) throw error;
+                }
+              }
+              if (platform === "android") {
+                // Android opens themes by slug and prioritizes settings over the document.
+                const confirmed = await readVersion("android", themeBySlug);
+                if (confirmed?.settings?.length) {
+                  throw new Error("По ссылке всё ещё открывается облачная цветовая схема. Скачайте файл Android или опубликуйте копию.",
+                    { cause: updateError });
+                }
+                if (confirmed?.id.toString() !== version.id || documentIdOf(confirmed) !== document.id.toString()) {
+                  throw new Error("Telegram ещё не отдаёт новый файл Android по ссылке.", { cause: updateError });
+                }
               }
               completed.push(label);
             } catch (error) {
