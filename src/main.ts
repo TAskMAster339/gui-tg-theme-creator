@@ -100,7 +100,25 @@ const percent = new Intl.NumberFormat("ru", { style: "percent", maximumFractionD
 getElement("palette-coverage-count").textContent =
   `${previewKeys.size} из ${defaults.size} · ${percent.format(previewKeys.size / defaults.size)}`;
 
+const scenePreview = getElement("scene-preview");
+const sceneColors = {
+  surface: "windowBg",
+  text: "windowFg",
+  hover: "windowBgOver",
+  border: "menuSeparatorFg",
+  "menu-hover": "menuBgOver",
+  "incoming": "msgInBg",
+  "outgoing": "msgOutBg",
+  "incoming-text": "historyTextInFg",
+  "active-text": "windowFgActive",
+  "avatar-text": "historyPeerUserpicFg",
+  avatar: "historyPeer4UserpicBg",
+} as const;
+
 function updatePreview() {
+  for (const [role, key] of Object.entries(sceneColors)) {
+    scenePreview.style.setProperty(`--scene-${role}`, currentPalette.color(key));
+  }
   updateThemeTour?.();
   for (const example of examples) {
     for (const [property, control] of example.controls) {
@@ -725,7 +743,6 @@ paletteCatalog.addEventListener("toggle", () => {
 
 const search = getElement<HTMLInputElement>("catalog-search");
 const scenePicker = getElement<HTMLSelectElement>("scene-picker");
-const scenePreview = getElement("scene-preview");
 const previewGuide = getElement<HTMLInputElement>("preview-guide");
 function showPreviewGuide() {
   scenePreview.toggleAttribute("data-show-boundaries", previewGuide.checked);

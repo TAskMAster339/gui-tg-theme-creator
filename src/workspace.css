@@ -225,7 +225,7 @@ main { width: min(44rem, calc(100% - 2rem)); margin: 1.65rem auto 4rem; }
 .component-example .preview, .component-example .properties { padding: .85rem .9rem; }
 .component-example .preview h3 { margin-bottom: .45rem; }
 .component-example .properties { border-top: 1px solid var(--border); }
-.component-example .preview-frame { border-radius: 0; border-color: var(--border); background: var(--preview-mat); }
+.component-example .preview-frame { border-radius: 0; border-color: var(--border); background: color-mix(in srgb, var(--scene-surface) 94%, var(--scene-text)); }
 .preview-guide {
   display: flex;
   align-items: center;

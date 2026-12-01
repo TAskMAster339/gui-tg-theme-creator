@@ -47,7 +47,7 @@ function bind(desktop: string, android: string, ios: string, macos: string) {
 }
 
 bind("windowBg", "windowBackgroundWhite", "list_plainBg list_itemBlocksBg", "background");
-bind("windowFg", "windowBackgroundWhiteBlackText actionBarDefaultSubmenuItem", "list_primaryText", "text");
+bind("windowFg", "windowBackgroundWhiteBlackText actionBarDefaultSubmenuItem inappPlayerTitle inappPlayerPerformer actionBarActionModeDefaultIcon", "list_primaryText", "text");
 bind("windowSubTextFg", "windowBackgroundWhiteGrayText actionBarDefaultSubtitle dialogTextGray2", "list_secondaryText", "grayText");
 bind("windowBgOver", "listSelectorSDK21", "list_itemHighlightedBg", "grayForeground");
 bind("windowActiveTextFg", "windowBackgroundWhiteBlueText windowBackgroundWhiteBlueIcon windowBackgroundWhiteLinkText dialogTextLink dialogTextBlue dialogTextBlue2 dialogTextBlue4 windowBackgroundWhiteBlueText4 windowBackgroundWhiteValueText telegram_color_text windowBackgroundWhiteBlueHeader windowBackgroundWhiteBlueText6 profile_tabSelectedText profile_tabSelectedLine chat_fieldOverlayText chat_topPanelTitle chat_topPanelLine chat_replyPanelName", "list_accent root_tabBar_selectedIcon root_tabBar_selectedText root_navBar_button root_navBar_accentText", "basicAccent accent accentIcon link");
@@ -90,7 +90,7 @@ bind("dialogsVerifiedIconBg", "chats_verifiedBackground", "chatList_verifiedIcon
 bind("dialogsVerifiedIconFg", "chats_verifiedCheck", "chatList_verifiedIconFg", "");
 bind("dialogsSendingIconFg", "chats_sentClock", "chatList_pendingIndicator", "");
 bind("dialogsSentIconFg", "chats_sentCheck chats_sentReadCheck", "chatList_checkmark", "");
-bind("topBarBg", "actionBarDefault", "root_navBar_background root_navBar_opaqueBackground", "");
+bind("topBarBg", "actionBarDefault actionBarActionModeDefault", "root_navBar_background root_navBar_opaqueBackground", "");
 bind("windowBoldFgOver", "actionBarDefaultTitle telegram_color_dialogsLogo", "root_navBar_primaryText", "");
 bind("historyTextInFg", "chat_messageTextIn chat_inReplyMessageText chat_inAudioPerfomerText", "chat_message_incoming_primaryText", "textBubble_incoming");
 bind("historyTextOutFg", "chat_messageTextOut chat_outReplyMessageText chat_outAudioPerfomerText", "chat_message_outgoing_primaryText", "textBubble_outgoing");
@@ -154,8 +154,9 @@ bind("historyPeer8UserpicBg2", "avatar_background2Orange", "", "peerAvatarOrange
 bind("emojiPanBg", "chat_emojiPanelBackground", "chat_inputMediaPanel_stickersBg", "");
 bind("emojiIconFg", "chat_emojiPanelIcon", "chat_inputMediaPanel_panelIcon", "");
 bind("emojiPanHeaderFg", "chat_emojiPanelStickerSetName", "chat_inputMediaPanel_stickersSectionText", "");
-bind("sliderBgActive", "switchTrackChecked switch2TrackChecked switchTrackBlueChecked player_progress", "", "");
+bind("sliderBgActive", "switchTrackChecked switch2TrackChecked switchTrackBlueChecked radioBackgroundChecked player_progress", "", "");
 bind("sliderBgInactive", "player_progressBackground", "", "");
+bind("mediaPlayerBg", "inappPlayerBackground", "", "");
 bind("mediaPlayerActiveFg", "inappPlayerPlayPause", "", "");
 bind("historyPeer1NameFg", "avatar_nameInMessageRed", "", "");
 bind("historyPeer2NameFg", "avatar_nameInMessageGreen", "", "");
@@ -362,6 +363,29 @@ export function androidThemeFields(palette: Palette, base: Palette) {
     const foreground = readableOn(icon ?? entries.get("actionBarDefaultTitle")!, bar);
     fill(["actionBarDefaultIcon", "actionBarDefaultSearch", "actionBarDefaultSearchPlaceholder"], foreground);
   }
+  if (listChanged) {
+    for (const key of ["inappPlayerBackground", "actionBarActionModeDefault"]) {
+      if (entries.get(key) === templates.android.get(key)) entries.set(key, barChanged ? bar : listBg);
+    }
+    // A translucent panel also picks up the color of the chat underneath.
+    for (const [key, surface] of [
+      ["inappPlayerTitle", "inappPlayerBackground"],
+      ["inappPlayerPerformer", "inappPlayerBackground"],
+      ["actionBarActionModeDefaultIcon", "actionBarActionModeDefault"],
+    ] as const) {
+      const foreground = entries.get(key)!;
+      const fillColor = entries.get(surface)!;
+      const background = fillColor.length === 7 ? fillColor : listBg;
+      if (readableOn(foreground, background) !== foreground.slice(0, 7)) {
+        entries.set(key, readableOn(entries.get("windowBackgroundWhiteBlackText")!, background));
+      }
+    }
+  }
+  if (accent && entries.get("radioBackgroundChecked") === templates.android.get("radioBackgroundChecked")) {
+    entries.set("radioBackgroundChecked", changedColor(palette, base, ["sliderBgActive"])
+      ?? native.get("windowBackgroundChecked") ?? accent);
+  }
+
   if (accent) {
     // Older exports may carry the stock Android blue for controls that had no Desktop binding.
     for (const [key, color] of [
